@@ -14,7 +14,7 @@ const TONE_CLASS: Record<Tone, { box: string; title: string; body: string }> = {
   warn: { box: 'bg-warn-soft', title: 'text-warn-ink', body: 'text-warn-ink' },
   danger: { box: 'bg-danger-soft', title: 'text-danger-ink', body: 'text-danger-ink' },
   ok: { box: 'bg-ok-soft', title: 'text-ok-ink', body: 'text-ok-ink' },
-  neutral: { box: 'bg-border', title: 'text-text', body: 'text-muted' },
+  neutral: { box: 'bg-soft', title: 'text-text', body: 'text-muted' },
   surface: { box: 'border border-border bg-surface', title: 'text-text', body: 'text-muted' },
 }
 

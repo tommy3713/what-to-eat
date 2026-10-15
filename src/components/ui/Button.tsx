@@ -12,7 +12,7 @@ type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
 const VARIANT_CLASS: Record<Variant, string> = {
   primary: 'bg-primary text-white active:bg-primary-pressed',
   outline: 'border-[1.5px] border-primary bg-surface text-text active:bg-primary-tint',
-  soft: 'bg-border text-text active:bg-chip',
+  soft: 'bg-soft text-text active:bg-border',
 }
 
 export function Button({

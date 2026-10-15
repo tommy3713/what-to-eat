@@ -18,6 +18,8 @@ export default {
         text: '#1B2421',
         muted: '#5E6B64',
         chip: '#F0F2EC',
+        soft: '#E9ECE5',
+        divider: '#EEF0EA',
         // 狀態色：DEFAULT＝點、soft＝底、ink＝字
         danger: { DEFAULT: '#C23B3B', soft: '#FDECEC', ink: '#A12626' },
         warn: { DEFAULT: '#D9731A', soft: '#FFF1DF', ink: '#8A4A00' },
