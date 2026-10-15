@@ -2,7 +2,16 @@ import { Bell } from 'lucide-react'
 import { Button } from '../../components/ui/Button'
 import { Notice } from '../../components/ui/Notice'
 import type { PushResult } from './use-send-test-push'
-import { useSendTestPush } from './use-send-test-push'
+import { testPushErrorMessage, useSendTestPush } from './use-send-test-push'
+
+function ErrorNotice({ error }: { error: unknown }) {
+  const { title, detail } = testPushErrorMessage(error)
+  return (
+    <Notice tone="danger" title={title}>
+      {detail}
+    </Notice>
+  )
+}
 
 function ResultNotice({ result }: { result: PushResult }) {
   if (result.sent === 0 && result.failed === 0) {
@@ -34,7 +43,7 @@ export function PushTestSection() {
       </Button>
       <span className="text-[13px] text-muted">測試通知不會開啟點餐單。</span>
       {sendTest.isSuccess && <ResultNotice result={sendTest.data} />}
-      {sendTest.isError && <Notice tone="danger" title="發送失敗，請檢查網路後再試一次。" />}
+      {sendTest.isError && <ErrorNotice error={sendTest.error} />}
     </section>
   )
 }
