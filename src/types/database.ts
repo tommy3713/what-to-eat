@@ -57,6 +57,74 @@ export type Database = {
         }
         Relationships: []
       }
+      ingredients: {
+        Row: {
+          category: string
+          created_at: string
+          default_shelf_life_days: number | null
+          id: string
+          is_seasoning: boolean
+          name: string
+          unit: string
+        }
+        Insert: {
+          category: string
+          created_at?: string
+          default_shelf_life_days?: number | null
+          id?: string
+          is_seasoning?: boolean
+          name: string
+          unit: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          default_shelf_life_days?: number | null
+          id?: string
+          is_seasoning?: boolean
+          name?: string
+          unit?: string
+        }
+        Relationships: []
+      }
+      inventory_items: {
+        Row: {
+          created_at: string
+          expires_on: string
+          id: string
+          ingredient_id: string
+          purchased_on: string
+          quantity: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          expires_on: string
+          id?: string
+          ingredient_id: string
+          purchased_on?: string
+          quantity: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          expires_on?: string
+          id?: string
+          ingredient_id?: string
+          purchased_on?: string
+          quantity?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "inventory_items_ingredient_id_fkey"
+            columns: ["ingredient_id"]
+            isOneToOne: false
+            referencedRelation: "ingredients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           created_at: string

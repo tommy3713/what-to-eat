@@ -1,7 +1,7 @@
 import clsx from 'clsx'
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 
-type Variant = 'primary' | 'outline' | 'soft'
+type Variant = 'primary' | 'outline' | 'soft' | 'danger' | 'soft-danger'
 
 type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: Variant
@@ -13,6 +13,8 @@ const VARIANT_CLASS: Record<Variant, string> = {
   primary: 'bg-primary text-white active:bg-primary-pressed',
   outline: 'border-[1.5px] border-primary bg-surface text-text active:bg-primary-tint',
   soft: 'bg-soft text-text active:bg-border',
+  danger: 'bg-danger text-white active:bg-danger-ink',
+  'soft-danger': 'bg-soft text-danger-ink active:bg-border',
 }
 
 export function Button({

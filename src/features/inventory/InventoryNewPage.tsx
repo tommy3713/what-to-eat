@@ -1,0 +1,162 @@
+import { useState } from 'react'
+import type { FormEvent } from 'react'
+import { useNavigate, useSearchParams } from 'react-router'
+import { BackHeader } from '../../components/ui/BackHeader'
+import { BottomBar } from '../../components/ui/BottomBar'
+import { Button } from '../../components/ui/Button'
+import { InlineStatus } from '../../components/ui/InlineStatus'
+import { addDays } from '../../lib/date'
+import { parseQuantity } from '../../lib/quantity'
+import { BatchFields } from './BatchFields'
+import { IngredientForm } from './IngredientForm'
+import { IngredientPicker } from './IngredientPicker'
+import type { Ingredient } from './use-ingredients'
+import { useIngredients } from './use-ingredients'
+import { useAddInventory } from './use-inventory'
+import { useToday } from './use-today'
+
+type Mode = { kind: 'stock' } | { kind: 'ingredient'; editing?: Ingredient }
+
+function defaultExpiry(ingredient: Ingredient | undefined, purchasedOn: string): string {
+  const days = ingredient?.default_shelf_life_days
+  return days == null || purchasedOn === '' ? '' : addDays(purchasedOn, days)
+}
+
+/** /chef/inventory/new：選品項 → 數量 → 期限依預設天數自動帶入，可改 */
+export function InventoryNewPage() {
+  const today = useToday()
+  const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
+  const ingredients = useIngredients()
+  const add = useAddInventory()
+
+  const [mode, setMode] = useState<Mode>({ kind: 'stock' })
+  const [selectedId, setSelectedId] = useState<string | null>(searchParams.get('ingredient_id'))
+  const [quantity, setQuantity] = useState('')
+  const [quantityTouched, setQuantityTouched] = useState(false)
+  const [purchasedOn, setPurchasedOn] = useState(today)
+  const [expiresOn, setExpiresOn] = useState<string | null>(null)
+
+  const selected = ingredients.data?.find((i) => i.id === selectedId)
+  // 尚未手動改過期限時，一律依購買日＋預設天數帶入
+  const autoExpiry = expiresOn === null
+  const effectiveExpiry = expiresOn ?? defaultExpiry(selected, purchasedOn)
+  const parsedQuantity = parseQuantity(quantity)
+  const valid = selected !== undefined && parsedQuantity !== null && purchasedOn !== '' && effectiveExpiry !== ''
+
+  function select(ingredient: Ingredient) {
+    if (ingredient.id === selectedId) return
+    setSelectedId(ingredient.id)
+    setQuantity('')
+    setQuantityTouched(false)
+    setExpiresOn(null)
+  }
+
+  function handleSubmit(e: FormEvent) {
+    e.preventDefault()
+    if (!valid) {
+      setQuantityTouched(true)
+      return
+    }
+    add.mutate(
+      { ingredient_id: selected.id, quantity: parsedQuantity, purchased_on: purchasedOn, expires_on: effectiveExpiry },
+      { onSuccess: () => navigate('/chef/inventory') },
+    )
+  }
+
+  if (mode.kind === 'ingredient') {
+    return (
+      <IngredientForm
+        ingredient={mode.editing}
+        onCancel={() => setMode({ kind: 'stock' })}
+        onDone={(saved) => {
+          setMode({ kind: 'stock' })
+          setSelectedId(saved.id)
+          setExpiresOn(null)
+        }}
+      />
+    )
+  }
+
+  const shelfLife = selected?.default_shelf_life_days
+  const hint = !selected
+    ? null
+    : !autoExpiry
+      ? null
+      : shelfLife == null
+        ? '這個品項沒有預設保存天數，請選擇有效期限'
+        : `依預設 ${shelfLife} 天自動帶入，可直接修改`
+
+  return (
+    <form onSubmit={handleSubmit} className="flex min-h-dvh flex-col pt-safe-top">
+      <BackHeader title="入庫" to="/chef/inventory" backLabel="返回冰箱" />
+
+      <div className="flex-1 pb-6">
+        <h2 className="mx-5 mt-3 text-[13px] font-bold text-muted">① 選品項</h2>
+        <div className="mx-5 mt-1">
+          {ingredients.isPending ? (
+            <InlineStatus kind="loading" />
+          ) : ingredients.isError ? (
+            <InlineStatus kind="error" message="讀取品項失敗。" onRetry={() => void ingredients.refetch()} />
+          ) : (
+            <IngredientPicker
+              ingredients={ingredients.data}
+              selectedId={selectedId}
+              onSelect={select}
+              onAdd={() => setMode({ kind: 'ingredient' })}
+            />
+          )}
+        </div>
+
+        <h2 className="mx-5 mt-5 text-[13px] font-bold text-muted">② 數量與日期</h2>
+        {selected ? (
+          <div className="mx-5 mt-2 flex flex-col gap-4 rounded-2xl border border-border bg-surface p-4">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-lg font-bold">{selected.name}</span>
+              <span className="flex items-center gap-1 text-xs text-muted">
+                {selected.category}・單位 {selected.unit}
+                <button
+                  type="button"
+                  onClick={() => setMode({ kind: 'ingredient', editing: selected })}
+                  className="-my-3 flex min-h-[44px] items-center px-2 font-bold text-text underline"
+                >
+                  編輯品項
+                </button>
+              </span>
+            </div>
+            <BatchFields
+              unit={selected.unit}
+              quantity={quantity}
+              onQuantity={(v) => {
+                setQuantity(v)
+                setQuantityTouched(true)
+              }}
+              quantityInvalid={quantityTouched && parsedQuantity === null}
+              purchasedOn={purchasedOn}
+              onPurchasedOn={setPurchasedOn}
+              expiresOn={effectiveExpiry}
+              onExpiresOn={setExpiresOn}
+              today={today}
+              hint={hint}
+            />
+          </div>
+        ) : (
+          <p className="mx-5 mt-2 rounded-2xl border border-dashed border-border px-4 py-6 text-center text-sm text-muted">
+            先從上面選一個品項
+          </p>
+        )}
+      </div>
+
+      <BottomBar>
+        {add.isError && (
+          <p role="alert" className="text-[13px] text-danger-ink">
+            入庫失敗，請再試一次。
+          </p>
+        )}
+        <Button type="submit" disabled={!selected} loading={add.isPending}>
+          {add.isPending ? '加入中…' : '加入冰箱'}
+        </Button>
+      </BottomBar>
+    </form>
+  )
+}

@@ -11,7 +11,7 @@
    supabase init            # 只會產生 supabase/config.toml；問到 Deno 設定可選 No
    supabase login
    supabase link --project-ref <你的 project ref>
-   supabase db push         # 套用 supabase/migrations/
+   supabase db push --include-seed   # 套用 supabase/migrations/ 與預設食材 seed.sql（可重複執行）
    supabase gen types typescript --linked > src/types/database.ts
    ```
 3. 在 Dashboard 的 SQL Editor 寫入白名單（email 一律小寫）：
