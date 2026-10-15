@@ -58,31 +58,25 @@ function printPlan(plan: ImportPlan): void {
   for (const name of plan.skippedRecipes) console.log(`  - ${name}`)
 }
 
-/** 每道食譜原子寫入：食材關聯寫入失敗就刪掉剛建立的食譜 */
+/** 每道食譜原子寫入：資料庫函式 save_recipe 在同一個交易內寫入食譜與食材關聯 */
 async function insertRecipe(db: Client, recipe: PlannedRecipe, idByName: Map<string, string>): Promise<void> {
-  const { data, error } = await db
-    .from('recipes')
-    .insert({ name: recipe.name, description: recipe.description, category: recipe.category, steps: recipe.steps })
-    .select('id')
-    .single()
-  if (error) throw error
-
-  const lines = [
-    ...recipe.ingredients.map((i) => ({ ingredient_id: idByName.get(i.name), quantity: i.quantity })),
-    ...recipe.seasonings.map((name) => ({ ingredient_id: idByName.get(name), quantity: null })),
-  ]
-  const rows = lines.map((line) => {
-    if (!line.ingredient_id) throw new Error('食材對應失敗')
-    return { recipe_id: data.id, ingredient_id: line.ingredient_id, quantity: line.quantity }
-  })
-  if (rows.length === 0) return
-
-  const { error: linesError } = await db.from('recipe_ingredients').insert(rows)
-  if (linesError) {
-    const { error: rollbackError } = await db.from('recipes').delete().eq('id', data.id)
-    if (rollbackError) throw new Error(`${linesError.message}；而且撤銷失敗，請手動刪除食譜「${recipe.name}」`)
-    throw linesError
+  const lookup = (name: string) => {
+    const id = idByName.get(name)
+    if (!id) throw new Error(`找不到食材「${name}」的 id`)
+    return id
   }
+  const lines = [
+    ...recipe.ingredients.map((i) => ({ ingredient_id: lookup(i.name), quantity: i.quantity })),
+    ...recipe.seasonings.map((name) => ({ ingredient_id: lookup(name), quantity: null })),
+  ]
+  const { error } = await db.rpc('save_recipe', {
+    p_name: recipe.name,
+    p_description: recipe.description ?? undefined,
+    p_category: recipe.category,
+    p_steps: recipe.steps,
+    p_lines: lines,
+  })
+  if (error) throw error
 }
 
 async function apply(db: Client, plan: ImportPlan): Promise<void> {

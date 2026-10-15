@@ -67,52 +67,21 @@ export type RecipeInput = {
   lines: { ingredient_id: string; quantity: number | null }[]
 }
 
-/**
- * 新增或修改食譜與食材。
- * 新增：先建食譜再寫食材，食材寫入失敗就刪掉剛建的食譜，避免留下沒有食材的半成品。
- * 修改：先 upsert 新的食材組合，再刪掉被移除的，任一步失敗都不會讓食譜變成沒有食材。
- */
+/** 新增或修改食譜與食材：由資料庫函式 save_recipe 在同一個交易內寫入，不會留下半成品 */
 export function useSaveRecipe() {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: async ({ id, input }: { id?: string; input: RecipeInput }): Promise<string> => {
-      const values = {
-        name: input.name,
-        description: input.description,
-        category: input.category,
-        steps: input.steps,
-      }
-
-      if (!id) {
-        const { data, error } = await supabase.from('recipes').insert(values).select('id').single()
-        if (error) throw error
-        if (input.lines.length > 0) {
-          const { error: linesError } = await supabase
-            .from('recipe_ingredients')
-            .insert(input.lines.map((line) => ({ ...line, recipe_id: data.id })))
-          if (linesError) {
-            await supabase.from('recipes').delete().eq('id', data.id)
-            throw linesError
-          }
-        }
-        return data.id
-      }
-
-      const { error } = await supabase.from('recipes').update(values).eq('id', id)
+      const { data, error } = await supabase.rpc('save_recipe', {
+        p_id: id,
+        p_name: input.name,
+        p_description: input.description ?? undefined,
+        p_category: input.category,
+        p_steps: input.steps,
+        p_lines: input.lines,
+      })
       if (error) throw error
-      if (input.lines.length > 0) {
-        const { error: upsertError } = await supabase
-          .from('recipe_ingredients')
-          .upsert(input.lines.map((line) => ({ ...line, recipe_id: id })))
-        if (upsertError) throw upsertError
-      }
-      let remove = supabase.from('recipe_ingredients').delete().eq('recipe_id', id)
-      if (input.lines.length > 0) {
-        remove = remove.not('ingredient_id', 'in', `(${input.lines.map((l) => l.ingredient_id).join(',')})`)
-      }
-      const { error: removeError } = await remove
-      if (removeError) throw removeError
-      return id
+      return data
     },
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: RECIPES_KEY })

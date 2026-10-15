@@ -259,6 +259,17 @@ export type Database = {
     }
     Functions: {
       is_chef: { Args: never; Returns: boolean }
+      save_recipe: {
+        Args: {
+          p_category: string
+          p_description?: string
+          p_id?: string
+          p_lines: Json
+          p_name: string
+          p_steps: Json
+        }
+        Returns: string
+      }
     }
     Enums: {
       user_role: "chef" | "diner"
