@@ -169,3 +169,21 @@ supabase functions deploy send-test-push
 5. 點通知 → 開啟 App。
 6. 用不在白名單的 email 登入 → 顯示「這個 email 不在名單裡」，收不到驗證碼。
 7. 隔天不開 App，再按一次推播測試，確認仍收得到。
+
+## 6. 匯入現有食譜（一次性，SPEC §12）
+
+在自己的電腦執行，不屬於 App。需要 `service_role` 金鑰（Dashboard → Project Settings → API Keys），**只放在當下的 shell，不要寫進任何檔案**。
+
+1. 照 `docs/recipes.import.example.json` 的格式寫好 `recipes.import.json`，放在專案根目錄（已在 `.gitignore`，不會被 commit）。
+2. 先試跑，只列出將新增／略過的項目，不寫入：
+   ```bash
+   SUPABASE_SERVICE_ROLE_KEY='貼上金鑰' npm run import-recipes -- recipes.import.json
+   ```
+   格式有錯時會整批拒絕，並列出是第幾道菜、哪一項。
+3. 確認無誤後加 `--apply` 才真的寫入：
+   ```bash
+   SUPABASE_SERVICE_ROLE_KEY='貼上金鑰' npm run import-recipes -- recipes.import.json --apply
+   ```
+   重跑不會重複：菜名或食材名稱已存在就略過。
+
+需要 Node 23.6 以上（直接執行 TypeScript）。

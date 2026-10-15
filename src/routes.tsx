@@ -11,9 +11,21 @@ import { InventoryEditPage } from './features/inventory/InventoryEditPage'
 import { InventoryNewPage } from './features/inventory/InventoryNewPage'
 import { InventoryPage } from './features/inventory/InventoryPage'
 import { DinerGate } from './features/push/DinerGate'
+import { IngredientPickerPage } from './features/recipes/IngredientPickerPage'
+import { RecipeDraftLayout } from './features/recipes/RecipeDraftLayout'
+import { RecipeEditPage } from './features/recipes/RecipeEditPage'
+import { RecipesPage } from './features/recipes/RecipesPage'
+import { SeasoningPickerPage } from './features/recipes/SeasoningPickerPage'
 import { EnablePushPage } from './features/push/EnablePushPage'
 import { InstallPage } from './features/push/InstallPage'
 import { SettingsPage } from './features/settings/SettingsPage'
+
+/** 食譜編輯與兩個選擇頁共用同一份草稿（RecipeDraftLayout） */
+const RECIPE_EDIT_CHILDREN = [
+  { index: true, element: <RecipeEditPage /> },
+  { path: 'ingredients', element: <IngredientPickerPage /> },
+  { path: 'seasonings', element: <SeasoningPickerPage /> },
+]
 
 export const router = createBrowserRouter([
   { path: '/', element: <HomeRedirect /> },
@@ -44,14 +56,17 @@ export const router = createBrowserRouter([
             children: [
               { index: true, element: <ChefHomePage /> },
               { path: 'inventory', element: <InventoryPage /> },
+              { path: 'recipes', element: <RecipesPage /> },
               { path: 'settings', element: <SettingsPage /> },
-              // 其餘頁面在 M2–M4 完成
+              // 其餘頁面在 M3–M4 完成
               { path: '*', element: <NotYetPage /> },
             ],
           },
           // 全螢幕子頁面（左上角返回，沒有分頁列）
           { path: 'inventory/new', element: <InventoryNewPage /> },
           { path: 'inventory/:id', element: <InventoryEditPage /> },
+          { path: 'recipes/new', element: <RecipeDraftLayout />, children: RECIPE_EDIT_CHILDREN },
+          { path: 'recipes/:id', element: <RecipeDraftLayout />, children: RECIPE_EDIT_CHILDREN },
         ],
       },
     ],

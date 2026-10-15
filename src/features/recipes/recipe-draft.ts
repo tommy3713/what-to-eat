@@ -1,0 +1,85 @@
+import { createContext, useContext } from 'react'
+import type { RecipeCategory } from '../../lib/categories'
+import { DEFAULT_RECIPE_CATEGORY, isRecipeCategory } from '../../lib/categories'
+import { formatQuantity, parseQuantity } from '../../lib/quantity'
+import type { Ingredient } from '../inventory/use-ingredients'
+import type { InventoryItem } from '../inventory/use-inventory'
+import type { Recipe, RecipeInput } from './use-recipes'
+
+/** 編輯中的食譜（編輯頁與兩個選擇頁共用，存檔前不寫入資料庫） */
+export type RecipeDraft = {
+  name: string
+  description: string
+  category: RecipeCategory
+  /** 主要食材與數量（輸入中的字串） */
+  lines: { ingredientId: string; quantity: string }[]
+  seasoningIds: string[]
+  steps: string[]
+}
+
+export function draftFromRecipe(recipe: Recipe | null): RecipeDraft {
+  if (!recipe) {
+    return { name: '', description: '', category: DEFAULT_RECIPE_CATEGORY, lines: [], seasoningIds: [], steps: [] }
+  }
+  return {
+    name: recipe.name,
+    description: recipe.description ?? '',
+    category: isRecipeCategory(recipe.category) ? recipe.category : DEFAULT_RECIPE_CATEGORY,
+    lines: recipe.lines
+      .filter((l) => !l.ingredient.is_seasoning)
+      .map((l) => ({ ingredientId: l.ingredient.id, quantity: l.quantity === null ? '' : formatQuantity(l.quantity) })),
+    seasoningIds: recipe.lines.filter((l) => l.ingredient.is_seasoning).map((l) => l.ingredient.id),
+    steps: recipe.steps,
+  }
+}
+
+/** 驗證並轉成寫入格式；非調味料數量必填且 > 0，調味料數量一律 null */
+export function draftToInput(
+  draft: RecipeDraft,
+  ingredientsById: ReadonlyMap<string, Ingredient>,
+): { ok: true; input: RecipeInput } | { ok: false; error: string } {
+  const name = draft.name.trim()
+  if (name === '') return { ok: false, error: '請輸入菜名' }
+
+  const lines: RecipeInput['lines'] = []
+  for (const line of draft.lines) {
+    const quantity = parseQuantity(line.quantity)
+    if (quantity === null) {
+      const ingredientName = ingredientsById.get(line.ingredientId)?.name ?? '食材'
+      return { ok: false, error: `「${ingredientName}」的數量要大於 0` }
+    }
+    lines.push({ ingredient_id: line.ingredientId, quantity })
+  }
+  for (const id of draft.seasoningIds) lines.push({ ingredient_id: id, quantity: null })
+
+  const description = draft.description.trim()
+  return {
+    ok: true,
+    input: {
+      name,
+      description: description === '' ? null : description,
+      category: draft.category,
+      steps: draft.steps.map((s) => s.trim()).filter((s) => s !== ''),
+      lines,
+    },
+  }
+}
+
+export type RecipeDraftContextValue = {
+  draft: RecipeDraft
+  update: (patch: Partial<RecipeDraft>) => void
+  /** null＝新增 */
+  recipe: Recipe | null
+  ingredients: Ingredient[]
+  ingredientsById: ReadonlyMap<string, Ingredient>
+  inventory: InventoryItem[]
+  today: string
+}
+
+export const RecipeDraftContext = createContext<RecipeDraftContextValue | null>(null)
+
+export function useRecipeDraft(): RecipeDraftContextValue {
+  const value = useContext(RecipeDraftContext)
+  if (!value) throw new Error('useRecipeDraft 必須在 RecipeDraftLayout 內使用')
+  return value
+}
