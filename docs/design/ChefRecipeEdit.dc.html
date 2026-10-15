@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>食譜編輯</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+body{margin:0;font-family:'Noto Sans TC',system-ui,sans-serif}
+</style>
+</helmet>
+<div style="width:390px;height:1290px;box-sizing:border-box;background:#F4F6F1;color:#1B2421;display:flex;flex-direction:column;overflow:hidden">
+<div style="padding:20px 8px 0;display:flex;align-items:center;gap:4px">
+<a href="ChefRecipes.dc.html" aria-label="返回食譜" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B2421" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+<h1 style="margin:0;font-size:20px;font-weight:700;flex-grow:1">編輯食譜</h1>
+<button style="height:44px;padding:0 12px;border:0;background:transparent;color:#A12626;font-family:inherit;font-size:14px;font-weight:500">停用</button>
+</div>
+<div style="flex-grow:1;display:flex;flex-direction:column;overflow:hidden">
+<div style="margin:6px 20px 0;font-size:14px;color:#5E6B64">平均評分 <b style="color:#8A4A00">★ 4.5</b>（8 人評分）</div>
+<div style="margin:8px 20px 0;background:#FFF8E1;border:1px solid #E9B44C;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+<span style="font-size:14px;font-weight:700">這道菜有 2 則用餐回饋</span>
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;line-height:1.5">九層塔可以再多一點</span><span style="font-size:12px;color:#5E6B64">老婆・今天 19:20</span></div>
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:14px;line-height:1.5">醬汁可以更濃一點</span><span style="font-size:12px;color:#5E6B64">媽媽・今天 19:24</span></div>
+<button style="height:40px;border:1.5px solid #2F5D50;border-radius:12px;background:#FFFFFF;color:#1B2421;font-family:inherit;font-size:13px;font-weight:700">改好了，標為已處理</button>
+</div>
+<div style="margin:14px 20px 0;display:flex;flex-direction:column;gap:6px">
+<label for="rname" style="font-size:13px;font-weight:500;color:#5E6B64">菜名</label>
+<input id="rname" type="text" value="三杯雞胸肉" style="height:48px;box-sizing:border-box;border:1px solid #E4E7E0;border-radius:12px;padding:0 14px;font-family:inherit;font-size:16px;font-weight:700;color:#1B2421;background:#FFFFFF">
+</div>
+<div style="margin:14px 20px 0;display:flex;flex-direction:column;gap:6px">
+<label for="rdesc" style="font-size:13px;font-weight:500;color:#5E6B64">一句說明（會顯示在菜單上）</label>
+<input id="rdesc" type="text" value="薑、九層塔爆香，醬香濃郁" style="height:48px;box-sizing:border-box;border:1px solid #E4E7E0;border-radius:12px;padding:0 14px;font-family:inherit;font-size:15px;color:#1B2421;background:#FFFFFF">
+</div>
+<div style="margin:14px 20px 0;display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;font-weight:500;color:#5E6B64">分類（菜單會依此分組）</span><div role="radiogroup" aria-label="分類" style="display:flex;flex-wrap:wrap;gap:8px"><button role="radio" aria-checked="true" style="height:40px;padding:0 16px;border-radius:999px;background:#2F5D50;color:#FFFFFF;border:1px solid #2F5D50;font-weight:700;font-family:inherit;font-size:14px">肉類</button><button role="radio" aria-checked="false" style="height:40px;padding:0 16px;border-radius:999px;background:#FFFFFF;color:#1B2421;border:1px solid #E4E7E0;font-weight:500;font-family:inherit;font-size:14px">海鮮</button><button role="radio" aria-checked="false" style="height:40px;padding:0 16px;border-radius:999px;background:#FFFFFF;color:#1B2421;border:1px solid #E4E7E0;font-weight:500;font-family:inherit;font-size:14px">蔬菜</button><button role="radio" aria-checked="false" style="height:40px;padding:0 16px;border-radius:999px;background:#FFFFFF;color:#1B2421;border:1px solid #E4E7E0;font-weight:500;font-family:inherit;font-size:14px">蛋豆</button><button role="radio" aria-checked="false" style="height:40px;padding:0 16px;border-radius:999px;background:#FFFFFF;color:#1B2421;border:1px solid #E4E7E0;font-weight:500;font-family:inherit;font-size:14px">飯麵</button><button role="radio" aria-checked="false" style="height:40px;padding:0 16px;border-radius:999px;background:#FFFFFF;color:#1B2421;border:1px solid #E4E7E0;font-weight:500;font-family:inherit;font-size:14px">湯品</button><button role="radio" aria-checked="false" style="height:40px;padding:0 16px;border-radius:999px;background:#FFFFFF;color:#1B2421;border:1px solid #E4E7E0;font-weight:500;font-family:inherit;font-size:14px">其他</button></div></div>
+<div style="margin:22px 20px 0;display:flex;justify-content:space-between;align-items:baseline">
+<span style="font-size:13px;font-weight:700;color:#5E6B64">主要食材・已選 7 項</span>
+<span style="font-size:12px;color:#5E6B64">做菜時會扣庫存</span>
+</div>
+<div style="margin:8px 20px 0;background:#FFFFFF;border:1px solid #E4E7E0;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<span style="height:32px;padding:0 6px 0 12px;border-radius:16px;background:#F0F2EC;font-size:13px;font-weight:500;display:flex;align-items:center;gap:6px">雞胸肉<b style="font-weight:700">300 g</b><button aria-label="移除雞胸肉" style="width:28px;height:28px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;padding:0"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#5E6B64" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
+<span style="height:32px;padding:0 6px 0 12px;border-radius:16px;background:#F0F2EC;font-size:13px;font-weight:500;display:flex;align-items:center;gap:6px">老薑<b style="font-weight:700">3 片</b><button aria-label="移除老薑" style="width:28px;height:28px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;padding:0"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#5E6B64" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
+<span style="height:32px;padding:0 6px 0 12px;border-radius:16px;background:#F0F2EC;font-size:13px;font-weight:500;display:flex;align-items:center;gap:6px">九層塔<b style="font-weight:700">1 把</b><button aria-label="移除九層塔" style="width:28px;height:28px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;padding:0"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#5E6B64" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
+<span style="height:32px;padding:0 6px 0 12px;border-radius:16px;background:#F0F2EC;font-size:13px;font-weight:500;display:flex;align-items:center;gap:6px">大蒜<b style="font-weight:700">6 瓣</b><button aria-label="移除大蒜" style="width:28px;height:28px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;padding:0"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#5E6B64" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
+<span style="height:32px;padding:0 6px 0 12px;border-radius:16px;background:#F0F2EC;font-size:13px;font-weight:500;display:flex;align-items:center;gap:6px">青蔥<b style="font-weight:700">2 支</b><button aria-label="移除青蔥" style="width:28px;height:28px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;padding:0"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#5E6B64" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
+<button style="height:32px;padding:0 12px;border:1px solid #E4E7E0;border-radius:16px;background:#FFFFFF;font-family:inherit;font-size:13px;font-weight:700;color:#5E6B64">還有 2 項 ▾</button>
+</div>
+<a href="ChefIngredientPicker.dc.html" style="height:44px;border:1.5px solid #2F5D50;border-radius:12px;color:#1B2421;text-decoration:none;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1B2421" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>搜尋並選擇食材與數量</a>
+</div>
+
+<div style="margin:22px 20px 0;display:flex;justify-content:space-between;align-items:baseline">
+<span style="font-size:13px;font-weight:700;color:#5E6B64">調味料・已選 8 項</span>
+<span style="font-size:12px;color:#5E6B64">只檢查有沒有，不扣數量</span>
+</div>
+<div style="margin:8px 20px 0;background:#FFFFFF;border:1px solid #E4E7E0;border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;flex-wrap:wrap;gap:6px">
+<span style="height:32px;padding:0 6px 0 12px;border-radius:16px;background:#F0F2EC;font-size:13px;font-weight:500;display:flex;align-items:center;gap:2px">醬油<button aria-label="移除醬油" style="width:28px;height:28px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;padding:0"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#5E6B64" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
+<span style="height:32px;padding:0 6px 0 12px;border-radius:16px;background:#F0F2EC;font-size:13px;font-weight:500;display:flex;align-items:center;gap:2px">米酒<button aria-label="移除米酒" style="width:28px;height:28px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;padding:0"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#5E6B64" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
+<span style="height:32px;padding:0 6px 0 12px;border-radius:16px;background:#F0F2EC;font-size:13px;font-weight:500;display:flex;align-items:center;gap:2px">麻油<button aria-label="移除麻油" style="width:28px;height:28px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;padding:0"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#5E6B64" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
+<span style="height:32px;padding:0 6px 0 12px;border-radius:16px;background:#F0F2EC;font-size:13px;font-weight:500;display:flex;align-items:center;gap:2px">冰糖<button aria-label="移除冰糖" style="width:28px;height:28px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;padding:0"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#5E6B64" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
+<span style="height:32px;padding:0 6px 0 12px;border-radius:16px;background:#F0F2EC;font-size:13px;font-weight:500;display:flex;align-items:center;gap:2px">黑胡椒<button aria-label="移除黑胡椒" style="width:28px;height:28px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;padding:0"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#5E6B64" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>
+<button style="height:32px;padding:0 12px;border:1px solid #E4E7E0;border-radius:16px;background:#FFFFFF;font-family:inherit;font-size:13px;font-weight:700;color:#5E6B64">還有 3 項 ▾</button>
+</div>
+<a href="ChefSeasoningPicker.dc.html" style="height:44px;border:1.5px solid #2F5D50;border-radius:12px;color:#1B2421;text-decoration:none;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1B2421" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>搜尋並選擇調味料</a>
+</div>
+
+<div style="margin:22px 20px 0;display:flex;justify-content:space-between;align-items:baseline">
+<span style="font-size:13px;font-weight:700;color:#5E6B64">做法・共 5 步</span>
+<span style="font-size:12px;color:#5E6B64">選填・一步一格</span>
+</div>
+<div style="margin:8px 20px 0;display:flex;flex-direction:column;gap:8px">
+<div style="background:#FFFFFF;border:1px solid #E4E7E0;border-radius:14px;padding:10px 6px 10px 12px;display:flex;gap:10px;align-items:flex-start">
+<span style="width:26px;height:26px;margin-top:2px;border-radius:50%;background:#2F5D50;color:#FFFFFF;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">1</span>
+<textarea aria-label="步驟 1" style="flex-grow:1;min-width:0;height:48px;box-sizing:border-box;border:0;outline:0;resize:none;font-family:inherit;font-size:14px;line-height:1.5;color:#1B2421;background:transparent;padding:2px 0">雞胸肉切塊，用醬油、米酒抓醃 15 分鐘。</textarea>
+<button aria-label="刪除步驟 1" style="width:36px;height:44px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;padding:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5E6B64" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<div style="background:#FFFFFF;border:1px solid #E4E7E0;border-radius:14px;padding:10px 6px 10px 12px;display:flex;gap:10px;align-items:flex-start">
+<span style="width:26px;height:26px;margin-top:2px;border-radius:50%;background:#2F5D50;color:#FFFFFF;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">2</span>
+<textarea aria-label="步驟 2" style="flex-grow:1;min-width:0;height:48px;box-sizing:border-box;border:0;outline:0;resize:none;font-family:inherit;font-size:14px;line-height:1.5;color:#1B2421;background:transparent;padding:2px 0">冷鍋倒麻油，放入薑片，小火煸到邊緣微捲。</textarea>
+<button aria-label="刪除步驟 2" style="width:36px;height:44px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;padding:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5E6B64" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<div style="background:#FFFFFF;border:1px solid #E4E7E0;border-radius:14px;padding:10px 6px 10px 12px;display:flex;gap:10px;align-items:flex-start">
+<span style="width:26px;height:26px;margin-top:2px;border-radius:50%;background:#2F5D50;color:#FFFFFF;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">3</span>
+<textarea aria-label="步驟 3" style="flex-grow:1;min-width:0;height:72px;box-sizing:border-box;border:0;outline:0;resize:none;font-family:inherit;font-size:14px;line-height:1.5;color:#1B2421;background:transparent;padding:2px 0">放入雞胸肉，中火煎到表面上色，不用急著翻動，約 2 分鐘一面。</textarea>
+<button aria-label="刪除步驟 3" style="width:36px;height:44px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;padding:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5E6B64" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<div style="background:#FFFFFF;border:1px solid #E4E7E0;border-radius:14px;padding:10px 6px 10px 12px;display:flex;gap:10px;align-items:flex-start">
+<span style="width:26px;height:26px;margin-top:2px;border-radius:50%;background:#2F5D50;color:#FFFFFF;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">4</span>
+<textarea aria-label="步驟 4" style="flex-grow:1;min-width:0;height:72px;box-sizing:border-box;border:0;outline:0;resize:none;font-family:inherit;font-size:14px;line-height:1.5;color:#1B2421;background:transparent;padding:2px 0">倒入醬油、米酒、冰糖與少許水，蓋鍋蓋小火燜 5 分鐘。</textarea>
+<button aria-label="刪除步驟 4" style="width:36px;height:44px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;padding:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5E6B64" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<div style="background:#FFFFFF;border:1px solid #E4E7E0;border-radius:14px;padding:10px 6px 10px 12px;display:flex;gap:10px;align-items:flex-start">
+<span style="width:26px;height:26px;margin-top:2px;border-radius:50%;background:#2F5D50;color:#FFFFFF;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">5</span>
+<textarea aria-label="步驟 5" style="flex-grow:1;min-width:0;height:48px;box-sizing:border-box;border:0;outline:0;resize:none;font-family:inherit;font-size:14px;line-height:1.5;color:#1B2421;background:transparent;padding:2px 0">開大火收汁，關火前拌入九層塔。</textarea>
+<button aria-label="刪除步驟 5" style="width:36px;height:44px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;padding:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5E6B64" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<button style="height:48px;border:1.5px dashed #5E6B64;border-radius:14px;background:transparent;color:#1B2421;font-family:inherit;font-size:14px;font-weight:700">＋ 新增步驟</button>
+</div>
+</div>
+<div style="padding:12px 20px 32px;background:#F4F6F1;border-top:1px solid #E4E7E0">
+<button style="width:100%;height:52px;border:0;border-radius:14px;background:#2F5D50;color:#FFFFFF;font-family:inherit;font-size:16px;font-weight:700">儲存食譜</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1290}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

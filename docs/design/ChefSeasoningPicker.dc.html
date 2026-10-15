@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>選擇調味料</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+body{margin:0;font-family:'Noto Sans TC',system-ui,sans-serif}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F4F6F1;color:#1B2421;display:flex;flex-direction:column;overflow:hidden">
+<div style="padding:20px 8px 0;display:flex;align-items:center;gap:4px">
+<a href="ChefRecipeEdit.dc.html" aria-label="返回食譜編輯" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B2421" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+<h1 style="margin:0;font-size:20px;font-weight:700;flex-grow:1">選擇調味料</h1>
+<span style="font-size:13px;color:#5E6B64;padding-right:12px">已選 8 項</span>
+</div>
+<div style="margin:8px 20px 0;height:44px;box-sizing:border-box;background:#FFFFFF;border:1px solid #E4E7E0;border-radius:12px;display:flex;align-items:center;gap:10px;padding:0 14px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5E6B64" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+<input type="text" placeholder="搜尋調味料" aria-label="搜尋調味料" style="flex-grow:1;border:0;outline:0;background:transparent;font-family:inherit;font-size:15px;color:#1B2421">
+</div>
+<div style="margin:10px 0 0;padding:0 20px;display:flex;gap:8px;overflow:hidden">
+<button style="height:34px;padding:0 14px;border:0;border-radius:17px;background:#2F5D50;color:#FFFFFF;font-family:inherit;font-size:13px;font-weight:700;white-space:nowrap">全部</button>
+<button style="height:34px;padding:0 14px;border:1px solid #E4E7E0;border-radius:17px;background:#FFFFFF;color:#1B2421;font-family:inherit;font-size:13px;white-space:nowrap">已選</button>
+</div>
+<div style="flex-grow:1;margin:12px 20px 0;background:#FFFFFF;border:1px solid #E4E7E0;border-radius:16px;overflow:hidden">
+<label style="display:flex;align-items:center;gap:14px;min-height:52px;padding:0 16px"><span style="width:24px;height:24px;border-radius:7px;background:#2F5D50;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span style="flex-grow:1;font-size:16px;font-weight:700">醬油</span><span style="font-size:12px;color:#2E8B57;font-weight:500">冰箱有</span></label>
+<label style="display:flex;align-items:center;gap:14px;min-height:52px;padding:0 16px;border-top:1px solid #EEF0EA"><span style="width:24px;height:24px;border-radius:7px;background:#2F5D50;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span style="flex-grow:1;font-size:16px;font-weight:700">米酒</span><span style="font-size:12px;color:#2E8B57;font-weight:500">冰箱有</span></label>
+<label style="display:flex;align-items:center;gap:14px;min-height:52px;padding:0 16px;border-top:1px solid #EEF0EA"><span style="width:24px;height:24px;border-radius:7px;background:#2F5D50;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span style="flex-grow:1;font-size:16px;font-weight:700">麻油</span><span style="font-size:12px;color:#2E8B57;font-weight:500">冰箱有</span></label>
+<label style="display:flex;align-items:center;gap:14px;min-height:52px;padding:0 16px;border-top:1px solid #EEF0EA"><span style="width:24px;height:24px;border-radius:7px;background:#2F5D50;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span style="flex-grow:1;font-size:16px;font-weight:700">冰糖</span><span style="font-size:12px;color:#A12626;font-weight:500">冰箱沒有</span></label>
+<label style="display:flex;align-items:center;gap:14px;min-height:52px;padding:0 16px;border-top:1px solid #EEF0EA"><span style="width:24px;height:24px;border-radius:7px;border:2px solid #C9CEC4;box-sizing:border-box;flex-shrink:0"></span><span style="flex-grow:1;font-size:16px">味醂</span><span style="font-size:12px;color:#A12626;font-weight:500">冰箱沒有</span></label>
+<label style="display:flex;align-items:center;gap:14px;min-height:52px;padding:0 16px;border-top:1px solid #EEF0EA"><span style="width:24px;height:24px;border-radius:7px;border:2px solid #C9CEC4;box-sizing:border-box;flex-shrink:0"></span><span style="flex-grow:1;font-size:16px">鹽</span><span style="font-size:12px;color:#2E8B57;font-weight:500">冰箱有</span></label>
+<label style="display:flex;align-items:center;gap:14px;min-height:52px;padding:0 16px;border-top:1px solid #EEF0EA"><span style="width:24px;height:24px;border-radius:7px;border:2px solid #C9CEC4;box-sizing:border-box;flex-shrink:0"></span><span style="flex-grow:1;font-size:16px">砂糖</span><span style="font-size:12px;color:#2E8B57;font-weight:500">冰箱有</span></label>
+<label style="display:flex;align-items:center;gap:14px;min-height:52px;padding:0 16px;border-top:1px solid #EEF0EA"><span style="width:24px;height:24px;border-radius:7px;background:#2F5D50;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span style="flex-grow:1;font-size:16px;font-weight:700">黑胡椒</span><span style="font-size:12px;color:#2E8B57;font-weight:500">冰箱有</span></label>
+<label style="display:flex;align-items:center;gap:14px;min-height:52px;padding:0 16px;border-top:1px solid #EEF0EA"><span style="width:24px;height:24px;border-radius:7px;border:2px solid #C9CEC4;box-sizing:border-box;flex-shrink:0"></span><span style="flex-grow:1;font-size:16px">白胡椒粉</span><span style="font-size:12px;color:#A12626;font-weight:500">冰箱沒有</span></label>
+<label style="display:flex;align-items:center;gap:14px;min-height:52px;padding:0 16px;border-top:1px solid #EEF0EA"><span style="width:24px;height:24px;border-radius:7px;border:2px solid #C9CEC4;box-sizing:border-box;flex-shrink:0"></span><span style="flex-grow:1;font-size:16px">烏醋</span><span style="font-size:12px;color:#2E8B57;font-weight:500">冰箱有</span></label>
+<label style="display:flex;align-items:center;gap:14px;min-height:52px;padding:0 16px;border-top:1px solid #EEF0EA"><span style="width:24px;height:24px;border-radius:7px;border:2px solid #C9CEC4;box-sizing:border-box;flex-shrink:0"></span><span style="flex-grow:1;font-size:16px">蠔油</span><span style="font-size:12px;color:#2E8B57;font-weight:500">冰箱有</span></label>
+</div>
+<div style="padding:12px 20px 32px;background:#F4F6F1;border-top:1px solid #E4E7E0;margin-top:12px">
+<a href="ChefRecipeEdit.dc.html" style="display:flex;align-items:center;justify-content:center;height:52px;border-radius:14px;background:#2F5D50;color:#FFFFFF;text-decoration:none;font-size:16px;font-weight:700">完成（已選 8 項）</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+# 設計稿
+
+UI 設計稿的匯出。每個 `*.dc.html` 是一張 390 寬的畫板（手機尺寸），版面、字級、間距、顏色都寫在 inline style 裡，可直接當樣式參考。`canvas.json` 是畫布上的排列。
+
+> 這些檔案需要設計工具的執行環境才能完整渲染，直接用瀏覽器開可能缺字型或排版。**看版面時請以檔案內的 HTML 與 inline style 為準**，不要照抄 inline style 的寫法；請轉成 Tailwind 與語意 token（見 `CLAUDE.md`「色彩」）。
+
+## 畫板 → 路由
+
+| 畫板 | 路由／用途 |
+|---|---|
+| Login | `/login`（Email 6 位數 OTP） |
+| Install | `/install`（加入主畫面教學） |
+| EnablePush | `/enable-push` |
+| Main | `/chef` 廚師首頁 |
+| ChefInventory / ChefInventoryNew | `/chef/inventory`、`/chef/inventory/new` |
+| ChefRecipes | `/chef/recipes`（搜尋、分類篩選、依分類分組） |
+| ChefRecipeEdit | `/chef/recipes/:id`（含分類單選、回饋橫幅） |
+| ChefIngredientPicker / ChefSeasoningPicker | 選主要食材（含數量）／選調味料 |
+| ChefStartOrder | `/chef/start`（選模式：我來決定菜單／讓家人點；選菜） |
+| ChefOrders | `/chef/orders`（讓家人點，確認前） |
+| ChefOrdersFixed | `/chef/orders`（我決定菜單，確認前；上半主菜單、下半家人加點） |
+| ChefConfirmSheet | 確認今日菜單（底部面板） |
+| ChefOrdersConfirmed | `/chef/orders`（已確認：做好了＋「這次不做」） |
+| ChefCookSheet | 做好了：確認扣除（底部面板） |
+| ChefShopping | `/chef/orders` 的「待買」分頁 |
+| ChefFeedback | `/chef/feedback` |
+| ChefSettings | `/chef/settings` |
+| DinerOrder | `/order`：讓家人點，進行中 |
+| DinerMenuFixed | `/order`：我決定菜單，主菜單唯讀＋加點區 |
+| DinerOrderEmpty | `/order`：尚未開單 |
+| DinerOrderClosed | `/order`：今日菜單已確定 |
+| DinerFeedback | `/feedback` |
+
+## 注意
+
+- 畫板上的資料（菜名、人名、數量）都是示意。
+- 清單類畫面在畫板上被截斷；實作時清單區可捲動，頂端標題、分類膠囊列與底部主按鈕固定。
+- 底部分頁列：首頁／冰箱／食譜／訂單／設定（廚師端）。用餐者端沒有分頁列。

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>今日菜單確定了</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+body{margin:0;font-family:'Noto Sans TC',system-ui,sans-serif}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F4F6F1;color:#1B2421;display:flex;flex-direction:column;overflow:hidden;padding:0 24px">
+<div style="margin-top:120px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
+<div style="width:96px;height:96px;border-radius:50%;background:#E6F4EC;display:flex;align-items:center;justify-content:center">
+<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#1C6B41" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+</div>
+<h1 style="margin:14px 0 0;font-size:28px;font-weight:700">今日菜單確定了</h1>
+<p style="margin:0;font-size:16px;line-height:1.7;color:#5E6B64">廚師決定今天做這 3 道，再等一下就能開動。</p>
+</div>
+<div style="margin-top:36px;background:#FFFFFF;border:1px solid #E4E7E0;border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:12px">
+<span style="font-size:13px;font-weight:700;color:#5E6B64">今天吃</span>
+<div style="display:flex;align-items:center;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B2421" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span style="font-size:17px;font-weight:700">三杯雞胸肉</span></div>
+<div style="display:flex;align-items:center;gap:10px;border-top:1px solid #EEF0EA;padding-top:12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B2421" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span style="font-size:17px;font-weight:700">日式炒麵</span></div>
+<div style="display:flex;align-items:center;gap:10px;border-top:1px solid #EEF0EA;padding-top:12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B2421" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span style="font-size:17px;font-weight:700">煎牛排</span></div>
+<div style="border-top:1px solid #EEF0EA;padding-top:12px;font-size:14px;line-height:1.5;color:#5E6B64">你點的「蔥蛋」這次沒做，下次再點吧。</div>
+</div>
+<div style="margin-top:20px;background:#FFFFFF;border:1px solid #E4E7E0;border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:12px">
+<span style="font-size:17px;font-weight:700">吃完了嗎？</span>
+<span style="font-size:14px;line-height:1.6;color:#5E6B64">告訴廚師哪裡可以調整，例如多加一顆蛋。</span>
+<a href="DinerFeedback.dc.html" style="height:52px;border-radius:14px;background:#2F5D50;color:#FFFFFF;text-decoration:none;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center">留下回饋</a>
+</div>
+<div style="margin-top:12px;font-size:13px;line-height:1.6;color:#5E6B64;text-align:center">下次廚師開單時，手機會再通知你。</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

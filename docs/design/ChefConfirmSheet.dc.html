@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>確認今日菜單</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+body{margin:0;font-family:'Noto Sans TC',system-ui,sans-serif}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F4F6F1;color:#1B2421;position:relative;overflow:hidden">
+<div style="padding:28px 20px 0"><h1 style="margin:0;font-size:26px;font-weight:700">訂單</h1></div>
+<div style="position:absolute;left:0;top:0;width:390px;height:844px;background:rgba(27,36,33,0.5)"></div>
+<div role="dialog" aria-label="確認今日菜單" style="position:absolute;left:0;bottom:0;width:390px;box-sizing:border-box;background:#FFFFFF;border-radius:24px 24px 0 0;padding:10px 20px 32px;display:flex;flex-direction:column;gap:12px">
+<div style="align-self:center;width:40px;height:5px;border-radius:3px;background:#D5D9D1"></div>
+<div style="display:flex;flex-direction:column;gap:4px"><h2 style="margin:0;font-size:20px;font-weight:700">確認今日菜單</h2><span style="font-size:13px;color:#5E6B64">已勾選你原本決定的和家人點的菜，可再調整</span></div>
+<div style="display:flex;flex-direction:column">
+<div style="display:flex;align-items:center;gap:12px;padding:10px 0;min-height:44px;border-top:1px solid #E4E7E0"><span style="width:28px;height:28px;border-radius:8px;background:#2F5D50;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span style="flex-grow:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:700">三杯雞胸肉</span><span style="font-size:13px;color:#5E6B64">你決定・老婆、媽媽也點</span></span></div>
+<div style="display:flex;align-items:center;gap:12px;padding:10px 0;min-height:44px;border-top:1px solid #E4E7E0"><span style="width:28px;height:28px;border-radius:8px;background:#2F5D50;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span style="flex-grow:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:700">日式炒麵</span><span style="font-size:13px;color:#5E6B64">老婆點</span></span></div>
+<div style="display:flex;align-items:center;gap:12px;padding:10px 0;min-height:44px;border-top:1px solid #E4E7E0"><span style="width:28px;height:28px;border-radius:8px;background:#2F5D50;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span style="flex-grow:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:700">煎牛排</span><span style="font-size:13px;color:#5E6B64">媽媽點</span></span><span style="font-size:12px;font-weight:700;background:#FDECEC;color:#A12626;padding:3px 10px;border-radius:999px">缺料</span></div>
+<div style="display:flex;align-items:center;gap:12px;padding:10px 0;min-height:44px;border-top:1px solid #E4E7E0"><span style="width:28px;height:28px;border-radius:8px;border:2px solid #C9CEC4;box-sizing:border-box;flex-shrink:0"></span><span style="flex-grow:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:16px;font-weight:700;color:#5E6B64">蔥蛋</span><span style="font-size:13px;color:#5E6B64">媽媽點</span></span></div>
+</div>
+<span style="font-size:13px;line-height:1.5;color:#5E6B64">確認後會結束點餐，家人會看到最終菜單；沒選的菜會告訴她們「這次沒做」。</span>
+<a href="ChefOrdersConfirmed.dc.html" style="text-decoration:none;height:54px;border-radius:14px;background:#2F5D50;color:#FFFFFF;font-size:17px;font-weight:700;display:flex;align-items:center;justify-content:center">確認，今天做 3 道</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>入庫</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+body{margin:0;font-family:'Noto Sans TC',system-ui,sans-serif}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F4F6F1;color:#1B2421;display:flex;flex-direction:column;overflow:hidden">
+<div style="padding:20px 8px 0;display:flex;align-items:center;gap:4px">
+<a href="ChefInventory.dc.html" aria-label="返回冰箱" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B2421" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+<h1 style="margin:0;font-size:20px;font-weight:700">入庫</h1>
+</div>
+<div style="flex-grow:1;display:flex;flex-direction:column;overflow:hidden">
+<div style="margin:12px 20px 0;font-size:13px;font-weight:700;color:#5E6B64">① 選品項</div>
+<div style="margin:8px 20px 0;display:flex;flex-wrap:wrap;gap:8px">
+<button style="height:40px;padding:0 16px;border:0;border-radius:20px;background:#2F5D50;color:#FFFFFF;font-family:inherit;font-size:14px;font-weight:700">雞胸肉</button>
+<button style="height:40px;padding:0 16px;border:1px solid #E4E7E0;border-radius:20px;background:#FFFFFF;color:#1B2421;font-family:inherit;font-size:14px">牛排</button>
+<button style="height:40px;padding:0 16px;border:1px solid #E4E7E0;border-radius:20px;background:#FFFFFF;color:#1B2421;font-family:inherit;font-size:14px">豬絞肉</button>
+<button style="height:40px;padding:0 16px;border:1px solid #E4E7E0;border-radius:20px;background:#FFFFFF;color:#1B2421;font-family:inherit;font-size:14px">雞蛋</button>
+<button style="height:40px;padding:0 16px;border:1px solid #E4E7E0;border-radius:20px;background:#FFFFFF;color:#1B2421;font-family:inherit;font-size:14px">牛奶</button>
+<button style="height:40px;padding:0 16px;border:1px solid #E4E7E0;border-radius:20px;background:#FFFFFF;color:#1B2421;font-family:inherit;font-size:14px">青蔥</button>
+<button style="height:40px;padding:0 16px;border:1px solid #E4E7E0;border-radius:20px;background:#FFFFFF;color:#1B2421;font-family:inherit;font-size:14px">九層塔</button>
+<button style="height:40px;padding:0 16px;border:1px solid #E4E7E0;border-radius:20px;background:#FFFFFF;color:#1B2421;font-family:inherit;font-size:14px">高麗菜</button>
+<button style="height:40px;padding:0 16px;border:1px dashed #5E6B64;border-radius:20px;background:transparent;color:#1B2421;font-family:inherit;font-size:14px">＋ 新增品項</button>
+</div>
+<div style="margin:20px 20px 0;font-size:13px;font-weight:700;color:#5E6B64">② 數量與日期</div>
+<div style="margin:8px 20px 0;background:#FFFFFF;border:1px solid #E4E7E0;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:baseline;justify-content:space-between">
+<span style="font-size:18px;font-weight:700">雞胸肉</span>
+<span style="font-size:12px;color:#5E6B64">肉類・單位 g</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<label for="qty" style="font-size:13px;font-weight:500;color:#5E6B64">數量</label>
+<div style="display:flex;align-items:center;gap:10px">
+<button aria-label="減少" style="width:48px;height:48px;border:1px solid #E4E7E0;border-radius:12px;background:#FFFFFF;font-family:inherit;font-size:22px;color:#1B2421">−</button>
+<input id="qty" type="text" value="300" style="flex-grow:1;min-width:0;height:48px;box-sizing:border-box;border:1px solid #E4E7E0;border-radius:12px;text-align:center;font-family:inherit;font-size:20px;font-weight:700;color:#1B2421;background:#FFFFFF">
+<button aria-label="增加" style="width:48px;height:48px;border:1px solid #E4E7E0;border-radius:12px;background:#FFFFFF;font-family:inherit;font-size:22px;color:#1B2421">＋</button>
+<span style="width:20px;font-size:14px;color:#5E6B64">g</span>
+</div>
+</div>
+<div style="display:flex;gap:12px">
+<div style="flex:1;display:flex;flex-direction:column;gap:6px">
+<label for="bought" style="font-size:13px;font-weight:500;color:#5E6B64">購買日期</label>
+<input id="bought" type="text" value="2026/10/13" style="height:48px;box-sizing:border-box;min-width:0;border:1px solid #E4E7E0;border-radius:12px;padding:0 12px;font-family:inherit;font-size:15px;color:#1B2421;background:#FFFFFF">
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:6px">
+<label for="exp" style="font-size:13px;font-weight:500;color:#5E6B64">有效期限</label>
+<input id="exp" type="text" value="2026/10/16" style="height:48px;box-sizing:border-box;min-width:0;border:1px solid #2F5D50;border-radius:12px;padding:0 12px;font-family:inherit;font-size:15px;font-weight:700;color:#1B2421;background:#FFFFFF">
+</div>
+</div>
+<div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#5E6B64">
+<span style="font-size:12px;font-weight:700;background:#FFF1DF;color:#8A4A00;padding:3px 10px;border-radius:999px">剩 3 天</span>
+<span>依預設 3 天自動帶入，可直接修改</span>
+</div>
+</div>
+</div>
+<div style="padding:12px 20px 32px;background:#F4F6F1;border-top:1px solid #E4E7E0">
+<button style="width:100%;height:52px;border:0;border-radius:14px;background:#2F5D50;color:#FFFFFF;font-family:inherit;font-size:16px;font-weight:700">加入冰箱</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

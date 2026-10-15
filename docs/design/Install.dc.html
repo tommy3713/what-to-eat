@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>加入主畫面</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+body{margin:0;font-family:'Noto Sans TC',system-ui,sans-serif}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F4F6F1;color:#1B2421;display:flex;flex-direction:column;overflow:hidden;padding:0 24px">
+<div style="margin-top:88px;display:flex;flex-direction:column;gap:10px">
+<div style="width:56px;height:56px;border-radius:16px;background:#E9B44C;display:flex;align-items:center;justify-content:center">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1B2421" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+</div>
+<h1 style="margin:14px 0 0;font-size:28px;font-weight:700">先把 App 放到主畫面</h1>
+<p style="margin:0;font-size:15px;line-height:1.6;color:#5E6B64">加入主畫面後，才收得到「這餐想吃什麼？」的通知。只要做一次。</p>
+</div>
+<ol style="margin:28px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px">
+<li style="background:#FFFFFF;border:1px solid #E4E7E0;border-radius:16px;padding:16px;display:flex;align-items:center;gap:14px">
+<span style="width:32px;height:32px;border-radius:50%;background:#2F5D50;color:#FFFFFF;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">1</span>
+<span style="flex-grow:1;font-size:15px;line-height:1.5">點 Safari 下方的<b>分享</b>按鈕</span>
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1B2421" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>
+</li>
+<li style="background:#FFFFFF;border:1px solid #E4E7E0;border-radius:16px;padding:16px;display:flex;align-items:center;gap:14px">
+<span style="width:32px;height:32px;border-radius:50%;background:#2F5D50;color:#FFFFFF;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">2</span>
+<span style="flex-grow:1;font-size:15px;line-height:1.5">往下滑，選<b>加入主畫面</b></span>
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1B2421" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>
+</li>
+<li style="background:#FFFFFF;border:1px solid #E4E7E0;border-radius:16px;padding:16px;display:flex;align-items:center;gap:14px">
+<span style="width:32px;height:32px;border-radius:50%;background:#2F5D50;color:#FFFFFF;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">3</span>
+<span style="flex-grow:1;font-size:15px;line-height:1.5">按右上角<b>新增</b>，然後從主畫面的圖示開啟</span>
+<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1B2421" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+</li>
+</ol>
+<div style="margin-top:auto;margin-bottom:40px;background:#E9ECE5;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px">
+<span style="font-size:14px;font-weight:700">看不到「加入主畫面」？</span>
+<span style="font-size:13px;line-height:1.5;color:#5E6B64">請確認是用 Safari 開啟這個網頁，並且 iPhone 是 iOS 16.4 以上。</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

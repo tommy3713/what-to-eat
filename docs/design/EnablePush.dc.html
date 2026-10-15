@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>開啟通知</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+body{margin:0;font-family:'Noto Sans TC',system-ui,sans-serif}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F4F6F1;color:#1B2421;display:flex;flex-direction:column;overflow:hidden;padding:0 24px">
+<div style="margin-top:110px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center">
+<div style="width:96px;height:96px;border-radius:28px;background:#E9B44C;display:flex;align-items:center;justify-content:center">
+<svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#1B2421" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+</div>
+<h1 style="margin:14px 0 0;font-size:28px;font-weight:700">開啟通知</h1>
+<p style="margin:0;font-size:16px;line-height:1.6;color:#5E6B64">廚師問「這餐想吃什麼？」的時候，<br>你的手機會跳出通知，點開就能點餐。</p>
+</div>
+<button style="margin-top:40px;height:60px;border:0;border-radius:16px;background:#2F5D50;color:#FFFFFF;font-family:inherit;font-size:18px;font-weight:700">開啟通知</button>
+<p style="margin:12px 0 0;text-align:center;font-size:13px;line-height:1.6;color:#5E6B64">按下後 iPhone 會詢問，請選「允許」。</p>
+<div style="margin-top:auto;margin-bottom:40px;background:#FFFFFF;border:1px solid #E4E7E0;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:6px">
+<span style="font-size:14px;font-weight:700">之前按過「不允許」？</span>
+<span style="font-size:13px;line-height:1.6;color:#5E6B64">到 iPhone 的「設定」→「通知」→「家裡點餐」，打開「允許通知」，再回來這裡。</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

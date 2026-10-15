@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>用餐回饋</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+body{margin:0;font-family:'Noto Sans TC',system-ui,sans-serif}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F4F6F1;color:#1B2421;display:flex;flex-direction:column;overflow:hidden">
+<div style="padding:20px 8px 0;display:flex;align-items:center;gap:4px">
+<a href="Main.dc.html" aria-label="返回首頁" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B2421" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+<h1 style="margin:0;font-size:20px;font-weight:700">用餐回饋</h1>
+</div>
+<div style="margin:8px 20px 0;height:44px;box-sizing:border-box;background:#E9ECE5;border-radius:12px;padding:4px;display:flex;gap:4px">
+<button style="flex:1;border:0;border-radius:9px;background:#FFFFFF;color:#1B2421;font-family:inherit;font-size:14px;font-weight:700">未處理 3</button>
+<button style="flex:1;border:0;border-radius:9px;background:transparent;color:#5E6B64;font-family:inherit;font-size:14px;font-weight:500">已處理 5</button>
+</div>
+<div style="flex-grow:1;margin:14px 20px 0;display:flex;flex-direction:column;gap:12px;overflow:hidden">
+<div style="background:#FFFFFF;border:1px solid #E4E7E0;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px">
+<span style="font-size:18px;font-weight:700">日式炒麵</span>
+<div style="display:flex;flex-direction:column;gap:4px;padding-left:12px;border-left:3px solid #E9B44C">
+<span style="font-size:15px;line-height:1.5">可以多加一顆蛋</span>
+<span style="font-size:12px;color:#5E6B64">老婆・★ 4.0・今天 19:20</span>
+</div>
+<div style="display:flex;gap:8px">
+<a href="ChefRecipeEdit.dc.html" style="flex:1;height:44px;border-radius:12px;background:#2F5D50;color:#FFFFFF;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none">去修改食譜</a>
+<button style="flex:1;height:44px;border:1.5px solid #E4E7E0;border-radius:12px;background:#FFFFFF;color:#1B2421;font-family:inherit;font-size:14px;font-weight:700">標為已處理</button>
+</div>
+</div>
+<div style="background:#FFFFFF;border:1px solid #E4E7E0;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px">
+<span style="font-size:18px;font-weight:700">高麗菜炒肉末</span>
+<div style="display:flex;flex-direction:column;gap:4px;padding-left:12px;border-left:3px solid #E9B44C">
+<span style="font-size:15px;line-height:1.5">可以多加蘋果</span>
+<span style="font-size:12px;color:#5E6B64">媽媽・★ 3.5・今天 19:24</span>
+</div>
+<div style="display:flex;gap:8px">
+<a href="ChefRecipeEdit.dc.html" style="flex:1;height:44px;border-radius:12px;background:#2F5D50;color:#FFFFFF;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none">去修改食譜</a>
+<button style="flex:1;height:44px;border:1.5px solid #E4E7E0;border-radius:12px;background:#FFFFFF;color:#1B2421;font-family:inherit;font-size:14px;font-weight:700">標為已處理</button>
+</div>
+</div>
+<div style="background:#FFFFFF;border:1px solid #E4E7E0;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px">
+<span style="font-size:18px;font-weight:700">三杯雞胸肉　<span style="font-size:12px;font-weight:500;color:#5E6B64">2 則</span></span>
+<div style="display:flex;flex-direction:column;gap:4px;padding-left:12px;border-left:3px solid #E9B44C">
+<span style="font-size:15px;line-height:1.5">九層塔可以再多一點</span>
+<span style="font-size:12px;color:#5E6B64">老婆・★ 4.5・今天 19:20</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px;padding-left:12px;border-left:3px solid #E9B44C">
+<span style="font-size:15px;line-height:1.5">醬汁可以更濃一點</span>
+<span style="font-size:12px;color:#5E6B64">媽媽・★ 4.0・今天 19:24</span>
+</div>
+<div style="display:flex;gap:8px">
+<a href="ChefRecipeEdit.dc.html" style="flex:1;height:44px;border-radius:12px;background:#2F5D50;color:#FFFFFF;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;text-decoration:none">去修改食譜</a>
+<button style="flex:1;height:44px;border:1.5px solid #E4E7E0;border-radius:12px;background:#FFFFFF;color:#1B2421;font-family:inherit;font-size:14px;font-weight:700">全部標為已處理</button>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

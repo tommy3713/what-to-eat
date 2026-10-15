@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>今日菜單</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+body{margin:0;font-family:'Noto Sans TC',system-ui,sans-serif}
+.pane>*{flex-shrink:0}
+.pane>.scroll{flex:1 1 0;min-height:0;overflow-y:auto}
+.scroll>*{flex-shrink:0}
+</style>
+</helmet>
+<div class="pane" style="width:390px;height:844px;box-sizing:border-box;background:#F4F6F1;color:#1B2421;display:flex;flex-direction:column;overflow:hidden">
+<div style="padding:44px 20px 0;display:flex;flex-direction:column;gap:6px">
+<h1 style="margin:0;font-size:28px;font-weight:700">今天吃這些</h1>
+<div style="display:flex;align-items:center;gap:8px;font-size:14px;color:#5E6B64">
+<span style="font-size:12px;font-weight:700;background:#E3ECE8;color:#2F5D50;padding:3px 10px;border-radius:999px">廚師決定</span>
+<span>17:42 公布・結束前都能加點</span>
+</div>
+</div>
+<div style="margin:18px 20px 0;display:flex;flex-direction:column;gap:12px">
+<div style="background:#FFFFFF;border:1px solid #E4E7E0;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:4px">
+<span style="font-size:20px;font-weight:700">三杯雞胸肉</span>
+<span style="font-size:14px;color:#5E6B64">薑、九層塔爆香，醬香濃郁</span>
+<span style="font-size:13px;font-weight:700;color:#8A4A00">★ 4.5<span style="font-weight:400;color:#5E6B64">（8 人評分）</span></span>
+</div>
+<div style="background:#FFFFFF;border:1px solid #E4E7E0;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:4px">
+<span style="font-size:20px;font-weight:700">日式炒麵</span>
+<span style="font-size:14px;color:#5E6B64">醬油風味，配料滿滿</span>
+<span style="font-size:13px;font-weight:700;color:#8A4A00">★ 4.0<span style="font-weight:400;color:#5E6B64">（6 人評分）</span></span>
+</div>
+</div>
+<div style="margin:22px 20px 0;display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0;font-size:16px;font-weight:700">想多吃點？可以加點</h2><span style="font-size:13px;color:#5E6B64">已加點 1 道</span></div>
+<div role="tablist" aria-label="分類" style="flex-shrink:0;min-height:36px;margin:10px 0 0;padding:0 20px;display:flex;gap:8px;overflow:hidden;white-space:nowrap"><button role="tab" style="flex-shrink:0;height:36px;padding:0 14px;border-radius:999px;background:#2F5D50;color:#FFFFFF;border:1px solid #2F5D50;font-weight:700;font-family:inherit;font-size:14px;display:inline-flex;align-items:center">全部</button><button role="tab" style="flex-shrink:0;height:36px;padding:0 14px;border-radius:999px;background:#FFFFFF;color:#1B2421;border:1px solid #E4E7E0;font-weight:500;font-family:inherit;font-size:14px;display:inline-flex;align-items:center">肉類</button><button role="tab" style="flex-shrink:0;height:36px;padding:0 14px;border-radius:999px;background:#FFFFFF;color:#1B2421;border:1px solid #E4E7E0;font-weight:500;font-family:inherit;font-size:14px;display:inline-flex;align-items:center">海鮮</button><button role="tab" style="flex-shrink:0;height:36px;padding:0 14px;border-radius:999px;background:#FFFFFF;color:#1B2421;border:1px solid #E4E7E0;font-weight:500;font-family:inherit;font-size:14px;display:inline-flex;align-items:center">蔬菜</button><button role="tab" style="flex-shrink:0;height:36px;padding:0 14px;border-radius:999px;background:#FFFFFF;color:#1B2421;border:1px solid #E4E7E0;font-weight:500;font-family:inherit;font-size:14px;display:inline-flex;align-items:center">蛋豆<span style="min-width:18px;height:18px;border-radius:9px;background:#E9B44C;color:#1B2421;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0 5px;box-sizing:border-box;margin-left:6px">1</span></button><button role="tab" style="flex-shrink:0;height:36px;padding:0 14px;border-radius:999px;background:#FFFFFF;color:#1B2421;border:1px solid #E4E7E0;font-weight:500;font-family:inherit;font-size:14px;display:inline-flex;align-items:center">飯麵</button><button role="tab" style="flex-shrink:0;height:36px;padding:0 14px;border-radius:999px;background:#FFFFFF;color:#1B2421;border:1px solid #E4E7E0;font-weight:500;font-family:inherit;font-size:14px;display:inline-flex;align-items:center">湯品</button><button role="tab" style="flex-shrink:0;height:36px;padding:0 14px;border-radius:999px;background:#FFFFFF;color:#1B2421;border:1px solid #E4E7E0;font-weight:500;font-family:inherit;font-size:14px;display:inline-flex;align-items:center">其他</button></div>
+<div class="scroll" style="padding-bottom:12px;margin:10px 20px 0;display:flex;flex-direction:column;gap:10px">
+<button style="text-align:left;background:#FFFFFF;border:2px solid #2F5D50;border-radius:18px;padding:12px 16px;display:flex;align-items:center;gap:14px;font-family:inherit;color:#1B2421;min-height:44px">
+<span style="width:28px;height:28px;border-radius:50%;background:#2F5D50;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span>
+<span style="flex-grow:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:17px;font-weight:700">蔥蛋</span><span style="font-size:13px;color:#5E6B64">簡單快速的小菜・尚無評分</span></span>
+</button>
+<button style="text-align:left;background:#FFFFFF;border:1.5px solid #E4E7E0;border-radius:18px;padding:12px 16px;display:flex;align-items:center;gap:14px;font-family:inherit;color:#1B2421;min-height:44px">
+<span style="width:28px;height:28px;border-radius:50%;border:2px solid #C9CEC4;box-sizing:border-box;flex-shrink:0"></span>
+<span style="flex-grow:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:17px;font-weight:700">高麗菜炒肉末</span><span style="font-size:13px;color:#5E6B64">清爽下飯的家常炒菜・★ 3.5</span></span>
+</button>
+<button style="text-align:left;background:#FFFFFF;border:1.5px solid #E4E7E0;border-radius:18px;padding:12px 16px;display:flex;align-items:center;gap:14px;font-family:inherit;color:#1B2421;min-height:44px">
+<span style="width:28px;height:28px;border-radius:50%;border:2px solid #C9CEC4;box-sizing:border-box;flex-shrink:0"></span>
+<span style="flex-grow:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:17px;font-weight:700">煎牛排</span><span style="font-size:13px;color:#5E6B64">表面煎香，肉汁鎖在裡面・★ 5.0</span></span>
+</button>
+</div>
+<div style="padding:12px 20px 36px;background:#F4F6F1;border-top:1px solid #E4E7E0;margin-top:12px">
+<button style="width:100%;height:56px;border:0;border-radius:16px;background:#2F5D50;color:#FFFFFF;font-family:inherit;font-size:17px;font-weight:700">更新加點（已加 1 道）</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

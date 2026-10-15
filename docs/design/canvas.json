@@ -1,0 +1,236 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "ChefConfirmSheet.dc.html": {
+      "h": 844,
+      "title": "確認今日菜單（底部面板）",
+      "w": 390,
+      "x": 3310,
+      "y": 1930
+    },
+    "ChefCookSheet.dc.html": {
+      "h": 844,
+      "title": "做好了：確認扣除",
+      "w": 390,
+      "x": 470,
+      "y": 1930
+    },
+    "ChefFeedback.dc.html": {
+      "h": 844,
+      "title": "用餐回饋 /chef/feedback",
+      "w": 390,
+      "x": 1880,
+      "y": 1930
+    },
+    "ChefIngredientPicker.dc.html": {
+      "h": 844,
+      "title": "選擇主要食材",
+      "w": 390,
+      "x": 2350,
+      "y": 260
+    },
+    "ChefInventory.dc.html": {
+      "h": 844,
+      "title": "庫存列表 /chef/inventory",
+      "w": 390,
+      "x": 470,
+      "y": 260
+    },
+    "ChefInventoryNew.dc.html": {
+      "h": 844,
+      "title": "入庫 /chef/inventory/new",
+      "w": 390,
+      "x": 940,
+      "y": 260
+    },
+    "ChefOrders.dc.html": {
+      "h": 844,
+      "title": "訂單彙總 /chef/orders",
+      "w": 390,
+      "x": 0,
+      "y": 1930
+    },
+    "ChefOrdersConfirmed.dc.html": {
+      "h": 844,
+      "title": "訂單頁：已確認，開始做菜",
+      "w": 390,
+      "x": 3790,
+      "y": 1930
+    },
+    "ChefOrdersFixed.dc.html": {
+      "h": 844,
+      "title": "訂單頁：我決定菜單模式 /chef/orders",
+      "w": 390,
+      "x": 2830,
+      "y": 1930
+    },
+    "ChefRecipeEdit.dc.html": {
+      "h": 1380,
+      "title": "食譜編輯 /chef/recipes/:id",
+      "w": 390,
+      "x": 1880,
+      "y": 260
+    },
+    "ChefRecipes.dc.html": {
+      "h": 844,
+      "title": "食譜列表 /chef/recipes",
+      "w": 390,
+      "x": 1410,
+      "y": 260
+    },
+    "ChefSeasoningPicker.dc.html": {
+      "h": 844,
+      "title": "選擇調味料",
+      "w": 390,
+      "x": 2830,
+      "y": 260
+    },
+    "ChefSettings.dc.html": {
+      "h": 844,
+      "title": "設定 /chef/settings",
+      "w": 390,
+      "x": 940,
+      "y": 1930
+    },
+    "ChefShopping.dc.html": {
+      "h": 844,
+      "title": "待買清單 /chef/orders（待買分頁）",
+      "w": 390,
+      "x": 1410,
+      "y": 1930
+    },
+    "ChefStartOrder.dc.html": {
+      "h": 844,
+      "title": "請家人點餐：選模式與菜單 /chef/start",
+      "w": 390,
+      "x": 2350,
+      "y": 1930
+    },
+    "DinerFeedback.dc.html": {
+      "h": 1000,
+      "title": "吃完評分與回饋 /feedback",
+      "w": 390,
+      "x": 2830,
+      "y": 3110
+    },
+    "DinerMenuFixed.dc.html": {
+      "h": 844,
+      "title": "今日菜單（廚師決定）/order",
+      "w": 390,
+      "x": 3310,
+      "y": 3110
+    },
+    "DinerOrder.dc.html": {
+      "h": 844,
+      "title": "點餐：進行中（讓家人點）/order",
+      "w": 390,
+      "x": 1410,
+      "y": 3110
+    },
+    "DinerOrderClosed.dc.html": {
+      "h": 844,
+      "title": "點餐：今日菜單已確定",
+      "w": 390,
+      "x": 2350,
+      "y": 3110
+    },
+    "DinerOrderEmpty.dc.html": {
+      "h": 844,
+      "title": "點餐：尚未開單",
+      "w": 390,
+      "x": 1880,
+      "y": 3110
+    },
+    "EnablePush.dc.html": {
+      "h": 844,
+      "title": "開啟通知 /enable-push",
+      "w": 390,
+      "x": 940,
+      "y": 3110
+    },
+    "Install.dc.html": {
+      "h": 844,
+      "title": "加入主畫面 /install",
+      "w": 390,
+      "x": 470,
+      "y": 3110
+    },
+    "Login.dc.html": {
+      "h": 844,
+      "title": "登入 /login",
+      "w": 390,
+      "x": 0,
+      "y": 3110
+    },
+    "Main.dc.html": {
+      "h": 960,
+      "title": "廚師首頁 /chef",
+      "w": 390,
+      "x": 0,
+      "y": 260
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-10-13T09:50:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "t1": {
+      "kind": "title1",
+      "maxW": 3220,
+      "text": "廚師端 1／2：首頁、冰箱、食譜",
+      "w": 240,
+      "x": 0,
+      "y": 0
+    },
+    "t2": {
+      "kind": "title1",
+      "maxW": 3700,
+      "text": "廚師端 2／2：訂單、扣庫存、設定",
+      "w": 240,
+      "x": 0,
+      "y": 1700
+    },
+    "t3": {
+      "kind": "title1",
+      "maxW": 3700,
+      "text": "登入與用餐者端",
+      "w": 240,
+      "x": 0,
+      "y": 2880
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "ChefInventory.dc.html",
+    "ChefInventoryNew.dc.html",
+    "ChefRecipes.dc.html",
+    "ChefRecipeEdit.dc.html",
+    "ChefIngredientPicker.dc.html",
+    "ChefSeasoningPicker.dc.html",
+    "ChefOrders.dc.html",
+    "ChefCookSheet.dc.html",
+    "ChefSettings.dc.html",
+    "ChefShopping.dc.html",
+    "ChefFeedback.dc.html",
+    "Login.dc.html",
+    "Install.dc.html",
+    "EnablePush.dc.html",
+    "DinerOrder.dc.html",
+    "DinerOrderEmpty.dc.html",
+    "DinerOrderClosed.dc.html",
+    "DinerFeedback.dc.html",
+    "ChefStartOrder.dc.html",
+    "ChefOrdersFixed.dc.html",
+    "DinerMenuFixed.dc.html",
+    "ChefConfirmSheet.dc.html",
+    "ChefOrdersConfirmed.dc.html"
+  ],
+  "pages": [],
+  "title": "家裡點餐 UI 設計稿"
+}

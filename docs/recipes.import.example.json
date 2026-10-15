@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "_comment": "這是格式範例，數量與步驟為示意，匯入前請改成你自己的食譜。",
+  "ingredients": [
+    {
+      "name": "冰糖",
+      "category": "調味料",
+      "unit": "包",
+      "is_seasoning": true,
+      "default_shelf_life_days": 730
+    }
+  ],
+  "recipes": [
+    {
+      "name": "三杯雞胸肉",
+      "description": "薑、九層塔爆香，醬香濃郁",
+      "category": "肉類",
+      "ingredients": [
+        {
+          "name": "雞胸肉",
+          "quantity": 300
+        },
+        {
+          "name": "老薑",
+          "quantity": 3
+        },
+        {
+          "name": "九層塔",
+          "quantity": 1
+        }
+      ],
+      "seasonings": [
+        "醬油",
+        "米酒",
+        "麻油",
+        "冰糖"
+      ],
+      "steps": [
+        "雞胸肉切塊，用醬油、米酒抓醃 15 分鐘。",
+        "冷鍋倒麻油，放入薑片，小火煸到邊緣微捲。",
+        "放入雞胸肉煎到上色。",
+        "倒入醬油、米酒、冰糖與少許水，蓋鍋燜 5 分鐘。",
+        "開大火收汁，關火前拌入九層塔。"
+      ]
+    },
+    {
+      "name": "蔥蛋",
+      "description": "簡單快速的小菜",
+      "category": "蛋豆",
+      "ingredients": [
+        {
+          "name": "雞蛋",
+          "quantity": 3
+        },
+        {
+          "name": "青蔥",
+          "quantity": 2
+        }
+      ],
+      "seasonings": [
+        "鹽"
+      ],
+      "steps": []
+    }
+  ]
+}

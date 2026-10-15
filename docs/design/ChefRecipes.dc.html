@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>食譜列表</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+body{margin:0;font-family:'Noto Sans TC',system-ui,sans-serif}
+.pane>*{flex-shrink:0}
+.pane>.scroll{flex:1 1 0;min-height:0;overflow-y:auto}
+.scroll>*{flex-shrink:0}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F4F6F1;color:#1B2421;display:flex;flex-direction:column;overflow:hidden;position:relative">
+<div class="pane" style="flex-grow:1;display:flex;flex-direction:column;overflow:hidden">
+<div style="padding:28px 20px 0;display:flex;justify-content:space-between;align-items:baseline">
+<h1 style="margin:0;font-size:26px;font-weight:700">食譜</h1>
+<span style="font-size:13px;color:#5E6B64">現在可做 4／6 道</span>
+</div>
+<div style="margin:14px 20px 0;height:44px;box-sizing:border-box;background:#E9ECE5;border-radius:12px;padding:4px;display:flex;gap:4px">
+<button style="flex:1;border:0;border-radius:9px;background:#FFFFFF;color:#1B2421;font-family:inherit;font-size:14px;font-weight:700">全部</button>
+<button style="flex:1;border:0;border-radius:9px;background:transparent;color:#5E6B64;font-family:inherit;font-size:14px;font-weight:500">可做</button>
+<button style="flex:1;border:0;border-radius:9px;background:transparent;color:#5E6B64;font-family:inherit;font-size:14px;font-weight:500">缺料</button>
+</div>
+<div style="margin:12px 20px 0;height:44px;box-sizing:border-box;background:#FFFFFF;border:1px solid #E4E7E0;border-radius:12px;display:flex;align-items:center;gap:8px;padding:0 12px">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5E6B64" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+<input type="text" placeholder="搜尋菜名或食材" aria-label="搜尋" style="flex-grow:1;border:0;outline:0;background:transparent;font-family:inherit;font-size:15px;color:#1B2421">
+</div>
+<div role="tablist" aria-label="分類" style="flex-shrink:0;min-height:36px;margin:10px 0 0;padding:0 20px;display:flex;gap:8px;overflow:hidden;white-space:nowrap"><button role="tab" style="flex-shrink:0;height:36px;padding:0 14px;border-radius:999px;background:#2F5D50;color:#FFFFFF;border:1px solid #2F5D50;font-weight:700;font-family:inherit;font-size:14px;display:inline-flex;align-items:center">全部</button><button role="tab" style="flex-shrink:0;height:36px;padding:0 14px;border-radius:999px;background:#FFFFFF;color:#1B2421;border:1px solid #E4E7E0;font-weight:500;font-family:inherit;font-size:14px;display:inline-flex;align-items:center">肉類</button><button role="tab" style="flex-shrink:0;height:36px;padding:0 14px;border-radius:999px;background:#FFFFFF;color:#1B2421;border:1px solid #E4E7E0;font-weight:500;font-family:inherit;font-size:14px;display:inline-flex;align-items:center">海鮮</button><button role="tab" style="flex-shrink:0;height:36px;padding:0 14px;border-radius:999px;background:#FFFFFF;color:#1B2421;border:1px solid #E4E7E0;font-weight:500;font-family:inherit;font-size:14px;display:inline-flex;align-items:center">蔬菜</button><button role="tab" style="flex-shrink:0;height:36px;padding:0 14px;border-radius:999px;background:#FFFFFF;color:#1B2421;border:1px solid #E4E7E0;font-weight:500;font-family:inherit;font-size:14px;display:inline-flex;align-items:center">蛋豆</button><button role="tab" style="flex-shrink:0;height:36px;padding:0 14px;border-radius:999px;background:#FFFFFF;color:#1B2421;border:1px solid #E4E7E0;font-weight:500;font-family:inherit;font-size:14px;display:inline-flex;align-items:center">飯麵</button><button role="tab" style="flex-shrink:0;height:36px;padding:0 14px;border-radius:999px;background:#FFFFFF;color:#1B2421;border:1px solid #E4E7E0;font-weight:500;font-family:inherit;font-size:14px;display:inline-flex;align-items:center">湯品</button><button role="tab" style="flex-shrink:0;height:36px;padding:0 14px;border-radius:999px;background:#FFFFFF;color:#1B2421;border:1px solid #E4E7E0;font-weight:500;font-family:inherit;font-size:14px;display:inline-flex;align-items:center">其他</button></div>
+<div class="scroll" style="padding-bottom:12px;margin:12px 20px 0;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:8px;margin-top:6px"><span style="width:4px;height:16px;border-radius:2px;background:#2F5D50"></span><span style="font-size:15px;font-weight:700">肉類</span><span style="font-size:13px;color:#5E6B64">2 道</span></div>
+<a href="ChefRecipeEdit.dc.html" style="background:#FFFFFF;border:1px solid #E4E7E0;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:#1B2421">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<span style="display:flex;align-items:baseline;gap:8px"><span style="font-size:17px;font-weight:700">三杯雞胸肉</span><span style="font-size:13px;font-weight:700;color:#8A4A00">★ 4.5<span style="font-weight:400;color:#5E6B64"> (8)</span></span></span>
+<span style="font-size:12px;font-weight:700;background:#E6F4EC;color:#1C6B41;padding:3px 10px;border-radius:999px">可做</span>
+</div>
+<span style="font-size:13px;color:#5E6B64">雞胸肉 300 g・老薑 3 片・九層塔 1 把</span>
+<span style="align-self:flex-start;font-size:12px;font-weight:700;background:#FFF1DF;color:#8A4A00;padding:3px 10px;border-radius:999px">可消耗快過期食材</span>
+</a>
+<a href="ChefRecipeEdit.dc.html" style="background:#FFFFFF;border:1px solid #E4E7E0;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:#1B2421">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<span style="display:flex;align-items:baseline;gap:8px"><span style="font-size:17px;font-weight:700">煎牛排</span><span style="font-size:13px;font-weight:700;color:#8A4A00">★ 5.0<span style="font-weight:400;color:#5E6B64"> (2)</span></span></span>
+<span style="font-size:12px;font-weight:700;background:#FDECEC;color:#A12626;padding:3px 10px;border-radius:999px">缺：牛排</span>
+</div>
+<span style="font-size:13px;color:#5E6B64">牛排 1 片・大蒜 2 瓣・黑胡椒</span>
+</a>
+<div style="display:flex;align-items:center;gap:8px;margin-top:6px"><span style="width:4px;height:16px;border-radius:2px;background:#2F5D50"></span><span style="font-size:15px;font-weight:700">蔬菜</span><span style="font-size:13px;color:#5E6B64">1 道</span></div>
+<a href="ChefRecipeEdit.dc.html" style="background:#FFFFFF;border:1px solid #E4E7E0;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:#1B2421">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<span style="display:flex;align-items:baseline;gap:8px"><span style="font-size:17px;font-weight:700">高麗菜炒肉末</span><span style="font-size:13px;font-weight:700;color:#8A4A00">★ 3.5<span style="font-weight:400;color:#5E6B64"> (4)</span></span></span>
+<span style="font-size:12px;font-weight:700;background:#E6F4EC;color:#1C6B41;padding:3px 10px;border-radius:999px">可做</span>
+</div>
+<span style="font-size:13px;color:#5E6B64">高麗菜 0.5 顆・豬絞肉 150 g・大蒜 3 瓣</span>
+<span style="align-self:flex-start;font-size:12px;font-weight:700;background:#FFF1DF;color:#8A4A00;padding:3px 10px;border-radius:999px">可消耗快過期食材</span>
+</a>
+<div style="display:flex;align-items:center;gap:8px;margin-top:6px"><span style="width:4px;height:16px;border-radius:2px;background:#2F5D50"></span><span style="font-size:15px;font-weight:700">蛋豆</span><span style="font-size:13px;color:#5E6B64">2 道</span></div>
+<a href="ChefRecipeEdit.dc.html" style="background:#FFFFFF;border:1px solid #E4E7E0;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:#1B2421">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<span style="display:flex;align-items:baseline;gap:8px"><span style="font-size:17px;font-weight:700">蔥蛋</span><span style="font-size:13px;font-weight:700;color:#8A4A00">★ 4.5<span style="font-weight:400;color:#5E6B64"> (3)</span></span></span>
+<span style="font-size:12px;font-weight:700;background:#E6F4EC;color:#1C6B41;padding:3px 10px;border-radius:999px">可做</span>
+</div>
+<span style="font-size:13px;color:#5E6B64">雞蛋 3 顆・青蔥 2 支</span>
+</a>
+<a href="ChefRecipeEdit.dc.html" style="background:#FFFFFF;border:1px solid #E4E7E0;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:#1B2421">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<span style="display:flex;align-items:baseline;gap:8px"><span style="font-size:17px;font-weight:700">玉子燒</span><span style="font-size:12px;color:#5E6B64">尚無評分</span></span>
+<span style="font-size:12px;font-weight:700;background:#FDECEC;color:#A12626;padding:3px 10px;border-radius:999px">缺：味醂</span>
+</div>
+<span style="font-size:13px;color:#5E6B64">雞蛋 4 顆・醬油・味醂・糖</span>
+<div style="display:flex;align-items:center;gap:8px;margin-top:6px"><span style="width:4px;height:16px;border-radius:2px;background:#2F5D50"></span><span style="font-size:15px;font-weight:700">飯麵</span><span style="font-size:13px;color:#5E6B64">1 道</span></div>
+<a href="ChefRecipeEdit.dc.html" style="background:#FFFFFF;border:1px solid #E4E7E0;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:#1B2421">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<span style="display:flex;align-items:baseline;gap:8px"><span style="font-size:17px;font-weight:700">日式炒麵</span><span style="font-size:13px;font-weight:700;color:#8A4A00">★ 4.0<span style="font-weight:400;color:#5E6B64"> (6)</span></span></span>
+<span style="font-size:12px;font-weight:700;background:#E6F4EC;color:#1C6B41;padding:3px 10px;border-radius:999px">可做</span>
+</div>
+<span style="font-size:13px;color:#5E6B64">日式麵條 1 包・高麗菜 0.25 顆・雞蛋 1 顆</span>
+</a>
+</a>
+</div>
+</div>
+<a href="ChefRecipeEdit.dc.html" style="position:absolute;right:20px;bottom:100px;height:52px;padding:0 20px;border-radius:26px;background:#2F5D50;color:#FFFFFF;display:flex;align-items:center;gap:8px;text-decoration:none;font-size:15px;font-weight:700;box-shadow:0 6px 16px rgba(27,36,33,0.25)">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>新增食譜</a>
+<nav style="height:84px;box-sizing:border-box;padding:8px 8px 24px;background:#FFFFFF;border-top:1px solid #E4E7E0;display:flex">
+<a href="Main.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:#5E6B64;font-size:11px;font-weight:500">
+<span style="height:28px;display:flex;align-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5E6B64" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>首頁</a>
+<a href="ChefInventory.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:#5E6B64;font-size:11px;font-weight:500">
+<span style="height:28px;display:flex;align-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5E6B64" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 10h14M9 6v2M9 13v3"/></svg></span>冰箱</a>
+<a href="ChefRecipes.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:#1B2421;font-size:11px;font-weight:700">
+<span style="width:52px;height:28px;border-radius:14px;background:#E9B44C;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B2421" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M4 17a3 3 0 0 1 3-3h12"/></svg></span>食譜</a>
+<a href="ChefOrders.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:#5E6B64;font-size:11px;font-weight:500">
+<span style="height:28px;display:flex;align-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5E6B64" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span>訂單</a>
+<a href="ChefSettings.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:#5E6B64;font-size:11px;font-weight:500">
+<span style="height:28px;display:flex;align-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5E6B64" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span>設定</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
