@@ -2,6 +2,7 @@ import { createContext, useContext } from 'react'
 import type { RecipeCategory } from '../../lib/categories'
 import { DEFAULT_RECIPE_CATEGORY, isRecipeCategory } from '../../lib/categories'
 import { formatQuantity, parseQuantity } from '../../lib/quantity'
+import { parseVideoUrl } from '../../lib/video-url'
 import type { Ingredient } from '../inventory/use-ingredients'
 import type { InventoryItem } from '../inventory/use-inventory'
 import type { Recipe, RecipeInput } from './use-recipes'
@@ -15,11 +16,13 @@ export type RecipeDraft = {
   lines: { ingredientId: string; quantity: string }[]
   seasoningIds: string[]
   steps: string[]
+  /** 做菜影片網址（輸入中的字串，空白＝不填） */
+  videoUrl: string
 }
 
 export function draftFromRecipe(recipe: Recipe | null): RecipeDraft {
   if (!recipe) {
-    return { name: '', description: '', category: DEFAULT_RECIPE_CATEGORY, lines: [], seasoningIds: [], steps: [] }
+    return { name: '', description: '', category: DEFAULT_RECIPE_CATEGORY, lines: [], seasoningIds: [], steps: [], videoUrl: '' }
   }
   return {
     name: recipe.name,
@@ -30,6 +33,7 @@ export function draftFromRecipe(recipe: Recipe | null): RecipeDraft {
       .map((l) => ({ ingredientId: l.ingredient.id, quantity: l.quantity === null ? '' : formatQuantity(l.quantity) })),
     seasoningIds: recipe.lines.filter((l) => l.ingredient.is_seasoning).map((l) => l.ingredient.id),
     steps: recipe.steps,
+    videoUrl: recipe.video_url ?? '',
   }
 }
 
@@ -52,6 +56,9 @@ export function draftToInput(
   }
   for (const id of draft.seasoningIds) lines.push({ ingredient_id: id, quantity: null })
 
+  const video = parseVideoUrl(draft.videoUrl)
+  if (!video.ok) return { ok: false, error: '影片連結要以 http:// 或 https:// 開頭' }
+
   const description = draft.description.trim()
   return {
     ok: true,
@@ -61,6 +68,7 @@ export function draftToInput(
       category: draft.category,
       steps: draft.steps.map((s) => s.trim()).filter((s) => s !== ''),
       lines,
+      video_url: video.url,
     },
   }
 }

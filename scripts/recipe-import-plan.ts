@@ -3,6 +3,7 @@
 
 import { RECIPE_CATEGORIES, isRecipeCategory } from '../src/lib/categories.ts'
 import { INGREDIENT_CATEGORIES } from '../src/lib/ingredient-categories.ts'
+import { parseVideoUrl } from '../src/lib/video-url.ts'
 
 export type ExistingIngredient = { id: string; name: string; is_seasoning: boolean }
 
@@ -22,6 +23,7 @@ export type PlannedRecipe = {
   /** 食材名稱皆已正規化，且確認存在（資料庫或本次新增） */
   ingredients: { name: string; quantity: number }[]
   seasonings: string[]
+  video_url: string | null
 }
 
 export type ImportPlan = {
@@ -154,6 +156,12 @@ export function planImport(
       if (item.description !== undefined && item.description !== null && typeof item.description !== 'string') {
         errors.push(`${label}：description 必須是文字，或省略`)
       }
+      let videoUrl: string | null = null
+      if (item.video_url !== undefined && item.video_url !== null) {
+        const video = typeof item.video_url === 'string' ? parseVideoUrl(item.video_url) : null
+        if (video?.ok) videoUrl = video.url
+        else errors.push(`${label}：video_url 必須是 http:// 或 https:// 開頭的網址，或省略`)
+      }
       const category = typeof item.category === 'string' ? normalizeName(item.category) : ''
       if (!isRecipeCategory(category)) {
         errors.push(`${label}：category 必須是 ${RECIPE_CATEGORY_TEXT} 其中之一`)
@@ -233,7 +241,7 @@ export function planImport(
         return
       }
       const description = typeof item.description === 'string' ? item.description.trim() : ''
-      recipes.push({ name, description: description === '' ? null : description, category, steps, ingredients, seasonings })
+      recipes.push({ name, description: description === '' ? null : description, category, steps, ingredients, seasonings, video_url: videoUrl })
     })
   }
 

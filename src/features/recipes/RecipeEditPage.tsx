@@ -11,6 +11,7 @@ import { RECIPE_CATEGORIES } from '../../lib/categories'
 import { RecipeFeedbackBanner } from '../feedback/RecipeFeedbackBanner'
 import { formatQuantity, parseQuantity } from '../../lib/quantity'
 import { draftToInput, useRecipeDraft } from './recipe-draft'
+import { RecipeVideoField } from './RecipeVideoField'
 import { SelectedTags } from './SelectedTags'
 import { StepsEditor } from './StepsEditor'
 import { useSaveRecipe, useSetRecipeActive } from './use-recipes'
@@ -175,6 +176,9 @@ export function RecipeEditPage() {
           />
           <PickerLink to="seasonings">搜尋並選擇調味料</PickerLink>
         </div>
+
+        <SectionTitle title="做菜影片" note="選填・只有你看得到" />
+        <RecipeVideoField value={draft.videoUrl} onChange={(videoUrl) => update({ videoUrl })} />
 
         <SectionTitle title={`做法・共 ${draft.steps.length} 步`} note="選填・一步一格" />
         <div className="mx-5 mt-2">

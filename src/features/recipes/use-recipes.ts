@@ -65,6 +65,8 @@ export type RecipeInput = {
   steps: string[]
   /** 調味料 quantity 為 null */
   lines: { ingredient_id: string; quantity: number | null }[]
+  /** 做菜影片網址（SPEC D18），null＝沒有 */
+  video_url: string | null
 }
 
 /** 新增或修改食譜與食材：由資料庫函式 save_recipe 在同一個交易內寫入，不會留下半成品 */
@@ -79,6 +81,7 @@ export function useSaveRecipe() {
         p_category: input.category,
         p_steps: input.steps,
         p_lines: input.lines,
+        p_video_url: input.video_url ?? undefined,
       })
       if (error) throw error
       return data

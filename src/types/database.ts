@@ -435,6 +435,7 @@ export type Database = {
           name: string
           steps: Json
           updated_at: string
+          video_url: string | null
         }
         Insert: {
           category?: string
@@ -445,6 +446,7 @@ export type Database = {
           name: string
           steps?: Json
           updated_at?: string
+          video_url?: string | null
         }
         Update: {
           category?: string
@@ -455,6 +457,7 @@ export type Database = {
           name?: string
           steps?: Json
           updated_at?: string
+          video_url?: string | null
         }
         Relationships: []
       }
@@ -496,6 +499,7 @@ export type Database = {
           p_lines: Json
           p_name: string
           p_steps: Json
+          p_video_url?: string
         }
         Returns: string
       }

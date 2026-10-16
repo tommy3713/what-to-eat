@@ -54,6 +54,19 @@ describe('planImport：範例檔', () => {
   })
 })
 
+describe('planImport：影片連結', () => {
+  it('有填就帶入，省略或空白為 null', () => {
+    const url = 'https://www.instagram.com/reel/Da2l1I7vHG0/'
+    const result = planImport(
+      { version: 1, recipes: [recipe({ video_url: ` ${url} ` }), recipe({ name: '炒蛋' }), recipe({ name: '煎蛋', video_url: '' })] },
+      EMPTY_DB,
+    )
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    expect(result.plan.recipes.map((r) => r.video_url)).toEqual([url, null, null])
+  })
+})
+
 describe('planImport：名稱比對', () => {
   it('去頭尾空白、全形半形正規化後比對', () => {
     expect(normalizeName('  ＸＯ醬　')).toBe('XO醬')
@@ -120,6 +133,13 @@ describe('planImport：格式錯誤整批拒絕並指出哪道菜哪一項', () 
       '第 2 道菜「蔥蛋」：菜名在檔內重複',
       '第 2 道菜「蔥蛋」 ingredients 第 2 項「雞蛋」：同一道菜重複',
     ])
+  })
+
+  it('video_url 不是 http(s) 網址', () => {
+    expect(errorsOf({ version: 1, recipes: [recipe({ video_url: 'instagram.com/reel/abc' })] })).toEqual([
+      '第 1 道菜「蔥蛋」：video_url 必須是 http:// 或 https:// 開頭的網址，或省略',
+    ])
+    expect(errorsOf({ version: 1, recipes: [recipe({ video_url: 123 })] })).toHaveLength(1)
   })
 
   it('version 錯誤、recipes 不是陣列', () => {
