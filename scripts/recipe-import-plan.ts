@@ -19,6 +19,7 @@ export type PlannedRecipe = {
   name: string
   description: string | null
   category: string
+  prepSteps: string[]
   steps: string[]
   /** 食材名稱皆已正規化，且確認存在（資料庫或本次新增） */
   ingredients: { name: string; quantity: number }[]
@@ -101,6 +102,16 @@ function parseIngredients(raw: unknown, errors: string[]): NewIngredient[] {
     })
   })
   return result
+}
+
+/** 步驟陣列：省略視為空陣列，去掉空白步驟；格式不對時記下 error */
+function parseSteps(raw: unknown, error: string, errors: string[]): string[] {
+  const value = raw ?? []
+  if (!Array.isArray(value) || !value.every((s): s is string => typeof s === 'string')) {
+    errors.push(error)
+    return []
+  }
+  return value.map((s) => s.trim()).filter((s) => s !== '')
 }
 
 /**
@@ -228,20 +239,15 @@ export function planImport(
         })
       }
 
-      const steps: string[] = []
-      const rawSteps = item.steps ?? []
-      if (!Array.isArray(rawSteps) || !rawSteps.every((s): s is string => typeof s === 'string')) {
-        errors.push(`${label}：steps 必須是文字陣列（沒有做法就寫 []）`)
-      } else {
-        for (const step of rawSteps) if (step.trim() !== '') steps.push(step.trim())
-      }
+      const prepSteps = parseSteps(item.prep_steps, `${label}：prep_steps 必須是文字陣列，或省略`, errors)
+      const steps = parseSteps(item.steps, `${label}：steps 必須是文字陣列（沒有做法就寫 []）`, errors)
 
       if (existingRecipes.has(name)) {
         skippedRecipes.push(name)
         return
       }
       const description = typeof item.description === 'string' ? item.description.trim() : ''
-      recipes.push({ name, description: description === '' ? null : description, category, steps, ingredients, seasonings, video_url: videoUrl })
+      recipes.push({ name, description: description === '' ? null : description, category, prepSteps, steps, ingredients, seasonings, video_url: videoUrl })
     })
   }
 

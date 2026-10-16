@@ -1,9 +1,14 @@
 import { Plus, X } from 'lucide-react'
 
-type Props = { steps: string[]; onChange: (steps: string[]) => void }
+type Props = {
+  steps: string[]
+  onChange: (steps: string[]) => void
+  /** 每一步的稱呼，用在讀屏標籤與新增按鈕，例如「備料」「步驟」 */
+  noun: string
+}
 
-/** 做法：一步一格，可新增、刪除（拖曳排序不在 MVP） */
-export function StepsEditor({ steps, onChange }: Props) {
+/** 備料／做法：一步一格，可新增、刪除（拖曳排序不在 MVP） */
+export function StepsEditor({ steps, onChange, noun }: Props) {
   return (
     <div className="flex flex-col gap-2">
       {steps.map((step, index) => (
@@ -16,7 +21,7 @@ export function StepsEditor({ steps, onChange }: Props) {
             {index + 1}
           </span>
           <textarea
-            aria-label={`步驟 ${index + 1}`}
+            aria-label={`${noun} ${index + 1}`}
             value={step}
             rows={2}
             onChange={(e) => onChange(steps.map((s, i) => (i === index ? e.target.value : s)))}
@@ -24,7 +29,7 @@ export function StepsEditor({ steps, onChange }: Props) {
           />
           <button
             type="button"
-            aria-label={`刪除步驟 ${index + 1}`}
+            aria-label={`刪除${noun} ${index + 1}`}
             onClick={() => onChange(steps.filter((_, i) => i !== index))}
             className="flex h-11 w-9 shrink-0 items-center justify-center text-muted"
           >
@@ -38,7 +43,7 @@ export function StepsEditor({ steps, onChange }: Props) {
         className="flex h-12 items-center justify-center gap-1 rounded-[14px] border-[1.5px] border-dashed border-muted text-sm font-bold"
       >
         <Plus aria-hidden="true" size={16} strokeWidth={2} />
-        新增步驟
+        新增{noun}
       </button>
     </div>
   )

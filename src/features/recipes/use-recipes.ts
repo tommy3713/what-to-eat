@@ -7,7 +7,8 @@ import type { Ingredient } from '../inventory/use-ingredients'
 
 type RecipeRow = Tables<'recipes'>
 
-export type Recipe = Omit<RecipeRow, 'steps'> & {
+export type Recipe = Omit<RecipeRow, 'steps' | 'prep_steps'> & {
+  prepSteps: string[]
   steps: string[]
   /** 非調味料在前，調味料在後；各自依名稱 */
   lines: (RecipeLine & { ingredient: Ingredient })[]
@@ -22,13 +23,13 @@ function parseSteps(steps: Json): string[] {
   return Array.isArray(steps) ? steps.filter((s): s is string => typeof s === 'string') : []
 }
 
-function toRecipe({ recipe_ingredients, steps, ...row }: Fetched): Recipe {
+function toRecipe({ recipe_ingredients, prep_steps, steps, ...row }: Fetched): Recipe {
   const lines = [...recipe_ingredients].sort(
     (a, b) =>
       Number(a.ingredient.is_seasoning) - Number(b.ingredient.is_seasoning) ||
       a.ingredient.name.localeCompare(b.ingredient.name, 'zh-Hant'),
   )
-  return { ...row, steps: parseSteps(steps), lines }
+  return { ...row, prepSteps: parseSteps(prep_steps), steps: parseSteps(steps), lines }
 }
 
 export function useRecipes() {
@@ -62,6 +63,8 @@ export type RecipeInput = {
   name: string
   description: string | null
   category: RecipeCategory
+  /** 備料（下鍋前的準備） */
+  prep_steps: string[]
   steps: string[]
   /** 調味料 quantity 為 null */
   lines: { ingredient_id: string; quantity: number | null }[]
@@ -79,6 +82,7 @@ export function useSaveRecipe() {
         p_name: input.name,
         p_description: input.description ?? undefined,
         p_category: input.category,
+        p_prep_steps: input.prep_steps,
         p_steps: input.steps,
         p_lines: input.lines,
         p_video_url: input.video_url ?? undefined,

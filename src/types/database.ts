@@ -433,6 +433,7 @@ export type Database = {
           id: string
           is_active: boolean
           name: string
+          prep_steps: Json
           steps: Json
           updated_at: string
           video_url: string | null
@@ -444,6 +445,7 @@ export type Database = {
           id?: string
           is_active?: boolean
           name: string
+          prep_steps?: Json
           steps?: Json
           updated_at?: string
           video_url?: string | null
@@ -455,6 +457,7 @@ export type Database = {
           id?: string
           is_active?: boolean
           name?: string
+          prep_steps?: Json
           steps?: Json
           updated_at?: string
           video_url?: string | null
@@ -498,6 +501,7 @@ export type Database = {
           p_id?: string
           p_lines: Json
           p_name: string
+          p_prep_steps?: Json
           p_steps: Json
           p_video_url?: string
         }

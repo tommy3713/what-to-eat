@@ -67,6 +67,24 @@ describe('planImport：影片連結', () => {
   })
 })
 
+describe('planImport：備料', () => {
+  it('有填就帶入並去掉空白步驟，省略為空陣列', () => {
+    const result = planImport(
+      { version: 1, recipes: [recipe({ prep_steps: [' 雞蛋打散 ', ''] }), recipe({ name: '炒蛋' })] },
+      EMPTY_DB,
+    )
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    expect(result.plan.recipes.map((r) => r.prepSteps)).toEqual([['雞蛋打散'], []])
+  })
+
+  it('prep_steps 不是文字陣列', () => {
+    expect(errorsOf({ version: 1, recipes: [recipe({ prep_steps: '切菜' })] })).toEqual([
+      '第 1 道菜「蔥蛋」：prep_steps 必須是文字陣列，或省略',
+    ])
+  })
+})
+
 describe('planImport：名稱比對', () => {
   it('去頭尾空白、全形半形正規化後比對', () => {
     expect(normalizeName('  ＸＯ醬　')).toBe('XO醬')

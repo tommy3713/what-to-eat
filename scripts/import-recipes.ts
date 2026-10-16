@@ -42,7 +42,7 @@ async function readJson(path: string): Promise<unknown> {
 }
 
 function describeRecipe(recipe: PlannedRecipe): string {
-  return `${recipe.name}［${recipe.category}］主要食材 ${recipe.ingredients.length} 項、調味料 ${recipe.seasonings.length} 項、做法 ${recipe.steps.length} 步${recipe.video_url ? '・有影片' : ''}`
+  return `${recipe.name}［${recipe.category}］主要食材 ${recipe.ingredients.length} 項、調味料 ${recipe.seasonings.length} 項、備料 ${recipe.prepSteps.length} 步、做法 ${recipe.steps.length} 步${recipe.video_url ? '・有影片' : ''}`
 }
 
 function printPlan(plan: ImportPlan): void {
@@ -73,6 +73,7 @@ async function insertRecipe(db: Client, recipe: PlannedRecipe, idByName: Map<str
     p_name: recipe.name,
     p_description: recipe.description ?? undefined,
     p_category: recipe.category,
+    p_prep_steps: recipe.prepSteps,
     p_steps: recipe.steps,
     p_lines: lines,
     p_video_url: recipe.video_url ?? undefined,

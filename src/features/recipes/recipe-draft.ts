@@ -15,6 +15,8 @@ export type RecipeDraft = {
   /** 主要食材與數量（輸入中的字串） */
   lines: { ingredientId: string; quantity: string }[]
   seasoningIds: string[]
+  /** 備料（下鍋前的準備） */
+  prepSteps: string[]
   steps: string[]
   /** 做菜影片網址（輸入中的字串，空白＝不填） */
   videoUrl: string
@@ -22,7 +24,7 @@ export type RecipeDraft = {
 
 export function draftFromRecipe(recipe: Recipe | null): RecipeDraft {
   if (!recipe) {
-    return { name: '', description: '', category: DEFAULT_RECIPE_CATEGORY, lines: [], seasoningIds: [], steps: [], videoUrl: '' }
+    return { name: '', description: '', category: DEFAULT_RECIPE_CATEGORY, lines: [], seasoningIds: [], prepSteps: [], steps: [], videoUrl: '' }
   }
   return {
     name: recipe.name,
@@ -32,9 +34,14 @@ export function draftFromRecipe(recipe: Recipe | null): RecipeDraft {
       .filter((l) => !l.ingredient.is_seasoning)
       .map((l) => ({ ingredientId: l.ingredient.id, quantity: l.quantity === null ? '' : formatQuantity(l.quantity) })),
     seasoningIds: recipe.lines.filter((l) => l.ingredient.is_seasoning).map((l) => l.ingredient.id),
+    prepSteps: recipe.prepSteps,
     steps: recipe.steps,
     videoUrl: recipe.video_url ?? '',
   }
+}
+
+function cleanSteps(steps: readonly string[]): string[] {
+  return steps.map((s) => s.trim()).filter((s) => s !== '')
 }
 
 /** 驗證並轉成寫入格式；非調味料數量必填且 > 0，調味料數量一律 null */
@@ -66,7 +73,8 @@ export function draftToInput(
       name,
       description: description === '' ? null : description,
       category: draft.category,
-      steps: draft.steps.map((s) => s.trim()).filter((s) => s !== ''),
+      prep_steps: cleanSteps(draft.prepSteps),
+      steps: cleanSteps(draft.steps),
       lines,
       video_url: video.url,
     },

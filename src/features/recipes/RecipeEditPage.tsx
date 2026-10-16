@@ -180,9 +180,14 @@ export function RecipeEditPage() {
         <SectionTitle title="做菜影片" note="選填・只有你看得到" />
         <RecipeVideoField value={draft.videoUrl} onChange={(videoUrl) => update({ videoUrl })} />
 
-        <SectionTitle title={`做法・共 ${draft.steps.length} 步`} note="選填・一步一格" />
+        <SectionTitle title={`備料・共 ${draft.prepSteps.length} 步`} note="洗、切、醃・選填" />
         <div className="mx-5 mt-2">
-          <StepsEditor steps={draft.steps} onChange={(steps) => update({ steps })} />
+          <StepsEditor noun="備料" steps={draft.prepSteps} onChange={(prepSteps) => update({ prepSteps })} />
+        </div>
+
+        <SectionTitle title={`做法・共 ${draft.steps.length} 步`} note="開火之後・選填" />
+        <div className="mx-5 mt-2">
+          <StepsEditor noun="步驟" steps={draft.steps} onChange={(steps) => update({ steps })} />
         </div>
       </div>
 
