@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { BackHeader } from '../../components/ui/BackHeader'
 import { BottomBar } from '../../components/ui/BottomBar'
 import { Button } from '../../components/ui/Button'
 import type { CategoryFilterValue } from '../../components/ui/CategoryFilter'
@@ -17,6 +18,10 @@ type Props = {
   items: readonly OrderItem[]
   names: ReadonlyMap<string, string>
   me: string
+  /** 送出成功後（回到等待畫面） */
+  onSubmitted: () => void
+  /** 從等待畫面進來修改時才有：不改直接返回 */
+  onCancelEdit?: () => void
 }
 
 function errorMessage(error: unknown): string {
@@ -30,7 +35,7 @@ function sameSet(a: ReadonlySet<string>, b: ReadonlySet<string>): boolean {
 }
 
 /** 進行中的單：pick＝從菜單多選；fixed＝主菜單唯讀＋加點區（SPEC §5.7） */
-export function DinerOrderView({ session, items, names, me }: Props) {
+export function DinerOrderView({ session, items, names, me, onSubmitted, onCancelEdit }: Props) {
   const setMyOrder = useSetMyOrder()
   const ratings = useRecipeRatings(session.menu.map((m) => m.recipe_id))
   const [category, setCategory] = useState<CategoryFilterValue>(ALL_CATEGORIES)
@@ -63,7 +68,12 @@ export function DinerOrderView({ session, items, names, me }: Props) {
     const next = choices.map((m) => m.recipe_id).filter((id) => selected.has(id))
     setMyOrder.mutate(
       { sessionId: session.id, dinerId: me, current: [...mine], next },
-      { onSuccess: () => setDraft(null) },
+      {
+        onSuccess: () => {
+          setDraft(null)
+          onSubmitted()
+        },
+      },
     )
   }
 
@@ -75,7 +85,8 @@ export function DinerOrderView({ session, items, names, me }: Props) {
 
   return (
     <div className="flex min-h-dvh flex-col pt-safe-top">
-      <header className="flex flex-col gap-1.5 px-5 pt-11">
+      {onCancelEdit && <BackHeader title="" onBack={onCancelEdit} backLabel="返回" />}
+      <header className={`flex flex-col gap-1.5 px-5 ${onCancelEdit ? 'pt-1' : 'pt-11'}`}>
         <h1 className="text-[28px] font-bold">{fixed ? '今天吃這些' : '這餐想吃什麼？'}</h1>
         <div className="flex items-center gap-2 text-sm text-muted">
           {fixed ? (

@@ -1,10 +1,12 @@
 import { CookingPot } from 'lucide-react'
+import { useState } from 'react'
 import { FullScreenStatus } from '../../components/ui/FullScreenStatus'
 import { useCurrentProfile } from '../auth/RequireRole'
 import { useOrderRealtime } from '../orders/use-order-realtime'
 import { useLatestSession, useProfiles, useSessionItems } from '../orders/use-orders'
 import { DinerClosedView } from './DinerClosedView'
 import { DinerOrderView } from './DinerOrderView'
+import { DinerWaitingView } from './DinerWaitingView'
 
 function NoSession() {
   return (
@@ -30,6 +32,8 @@ export function OrderPage() {
   const session = latest.data ?? null
   const items = useSessionItems(session?.id)
   const profiles = useProfiles()
+  // 正在修改哪一張單的點餐；換了新單自然失效
+  const [editingSession, setEditingSession] = useState<string | null>(null)
 
   const error = latest.isError || items.isError || profiles.isError
   if (error) {
@@ -49,5 +53,21 @@ export function OrderPage() {
   if (!session) return <NoSession />
 
   if (session.closed_at) return <DinerClosedView session={session} items={items.data ?? []} me={profile.id} />
-  return <DinerOrderView session={session} items={items.data ?? []} names={profiles.data.names} me={profile.id} />
+  const orderItems = items.data ?? []
+  const ordered = orderItems.some((i) => i.diner_id === profile.id)
+  const editing = editingSession === session.id
+  // 自己已點、還沒結束：預設停在等待確認畫面（SPEC §5.7）
+  if (ordered && !editing) {
+    return <DinerWaitingView session={session} items={orderItems} me={profile.id} onEdit={() => setEditingSession(session.id)} />
+  }
+  return (
+    <DinerOrderView
+      session={session}
+      items={orderItems}
+      names={profiles.data.names}
+      me={profile.id}
+      onSubmitted={() => setEditingSession(null)}
+      onCancelEdit={ordered ? () => setEditingSession(null) : undefined}
+    />
+  )
 }
