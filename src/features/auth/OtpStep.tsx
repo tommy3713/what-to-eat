@@ -75,7 +75,8 @@ export function OtpStep({ email, sentAt, onResent, onChangeEmail }: Props) {
 
       <Button
         type="submit"
-        className="mt-6 min-h-14 text-[17px]"
+        size="lg"
+        className="mt-6"
         disabled={code.length !== OTP_LENGTH}
         loading={verify.isPending}
       >

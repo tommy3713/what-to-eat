@@ -3,11 +3,11 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react'
 
 type Variant = 'primary' | 'accent' | 'outline' | 'soft' | 'danger' | 'soft-danger'
 
-type Size = 'md' | 'sm'
+type Size = 'sm' | 'md' | 'lg' | 'xl'
 
 type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: Variant
-  /** md＝整列寬的主要按鈕；sm＝放在卡片列內、依文字寬度的小按鈕 */
+  /** sm＝卡片列內、依文字寬度；md＝一般整列按鈕；lg＝頁面主要送出鈕；xl＝開啟通知這種單一大按鈕 */
   size?: Size
   loading?: boolean
   icon?: ReactNode
@@ -24,8 +24,10 @@ const VARIANT_CLASS: Record<Variant, string> = {
 
 // 尺寸分開寫，不靠 className 覆蓋 w-full 等：兩個衝突的 class 同時存在時，以 CSS 檔內順序決定誰贏，不可靠
 const SIZE_CLASS: Record<Size, string> = {
-  md: 'min-h-[52px] w-full rounded-[14px] px-4 text-[15px]',
   sm: 'min-h-11 shrink-0 rounded-xl px-[18px] text-sm',
+  md: 'min-h-[52px] w-full rounded-[14px] px-4 text-[15px]',
+  lg: 'min-h-14 w-full rounded-2xl px-4 text-[17px]',
+  xl: 'min-h-[60px] w-full rounded-2xl px-4 text-lg',
 }
 
 export function Button({

@@ -164,7 +164,7 @@ export function DinerOrderView({ session, items, names, me, onSubmitted, onCance
             </p>
           )}
           <Button
-            className="min-h-14 rounded-2xl text-[17px]"
+            size="lg"
             disabled={!changed}
             loading={setMyOrder.isPending}
             onClick={submit}

@@ -46,7 +46,7 @@ export function EnablePushPage() {
         </Notice>
       ) : (
         <>
-          <Button className="mt-10 min-h-[60px] rounded-2xl text-lg" loading={enable.isPending} onClick={handleClick}>
+          <Button size="xl" className="mt-10" loading={enable.isPending} onClick={handleClick}>
             {enable.isPending ? '設定中…' : denied ? '我改好了，再試一次' : '開啟通知'}
           </Button>
           {enable.isError ? (

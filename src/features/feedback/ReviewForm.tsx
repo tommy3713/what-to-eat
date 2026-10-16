@@ -125,7 +125,7 @@ export function ReviewForm({ sessionId, dinerId, dishes, feedbacks, ratings }: P
             送出失敗。如果廚師已經開了新的點餐單，這次的回饋就不能再改了。
           </p>
         )}
-        <Button className="min-h-14 rounded-2xl text-[17px]" disabled={!changed} loading={submit.isPending} onClick={send}>
+        <Button size="lg" disabled={!changed} loading={submit.isPending} onClick={send}>
           {submit.isPending ? '送出中…' : '送出'}
         </Button>
         <span className="text-center text-xs leading-normal text-muted">

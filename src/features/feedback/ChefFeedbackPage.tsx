@@ -117,7 +117,8 @@ export function ChefFeedbackPage() {
                   {tab === 'open' && (
                     <Button
                       variant="outline"
-                      className="min-h-11 flex-1 rounded-xl text-sm"
+                      size="sm"
+                      className="flex-1"
                       loading={markDone.isPending && markDone.variables.includes(group.items[0]?.id ?? '')}
                       onClick={() => markDone.mutate(group.items.map((f) => f.id))}
                     >
