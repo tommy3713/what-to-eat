@@ -15,7 +15,7 @@ import { useIngredients } from './use-ingredients'
 import { useAddInventory } from './use-inventory'
 import { useToday } from './use-today'
 
-type Mode = { kind: 'stock' } | { kind: 'ingredient'; editing?: Ingredient }
+type Mode = { kind: 'stock' } | { kind: 'ingredient'; editing?: Ingredient; name?: string }
 
 function defaultExpiry(ingredient: Ingredient | undefined, purchasedOn: string): string {
   const days = ingredient?.default_shelf_life_days
@@ -71,6 +71,7 @@ export function InventoryNewPage() {
     return (
       <IngredientForm
         ingredient={mode.editing}
+        initial={{ name: mode.name }}
         onCancel={() => setMode({ kind: 'stock' })}
         onDone={(saved) => {
           setMode({ kind: 'stock' })
@@ -96,17 +97,21 @@ export function InventoryNewPage() {
 
       <div className="flex-1 pb-6">
         <h2 className="mx-5 mt-3 text-[13px] font-bold text-muted">① 選品項</h2>
-        <div className="mx-5 mt-1">
+        <div className="mt-2">
           {ingredients.isPending ? (
-            <InlineStatus kind="loading" />
+            <div className="mx-5">
+              <InlineStatus kind="loading" />
+            </div>
           ) : ingredients.isError ? (
-            <InlineStatus kind="error" message="讀取品項失敗。" onRetry={() => void ingredients.refetch()} />
+            <div className="mx-5">
+              <InlineStatus kind="error" message="讀取品項失敗。" onRetry={() => void ingredients.refetch()} />
+            </div>
           ) : (
             <IngredientPicker
               ingredients={ingredients.data}
               selectedId={selectedId}
               onSelect={select}
-              onAdd={() => setMode({ kind: 'ingredient' })}
+              onAdd={(name) => setMode({ kind: 'ingredient', name })}
             />
           )}
         </div>
