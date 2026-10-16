@@ -25,3 +25,10 @@ export function linesSummary(recipe: Recipe): string {
 export function missingLabel(missing: readonly MissingItem[]): string {
   return `缺：${missing.map((m) => m.ingredient.name).join('、')}`
 }
+
+/** 廚師端搜尋：比對菜名、說明與食材名；query 須已轉小寫並去空白，空字串全部符合 */
+export function matchesQuery(recipe: Recipe, query: string): boolean {
+  if (query === '') return true
+  const haystack = [recipe.name, recipe.description ?? '', ...recipe.lines.map((l) => l.ingredient.name)]
+  return haystack.some((text) => text.toLowerCase().includes(query))
+}

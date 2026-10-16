@@ -54,3 +54,10 @@ export function formatHeaderDate(date: string): string {
   const weekday = WEEKDAYS[new Date(toUtc(date)).getUTCDay()]
   return `${m} 月 ${d} 日　週${weekday}`
 }
+
+/** 時間點在指定時區的「時:分」，例：17:42 */
+export function formatClock(timestamp: string, timeZone: string): string {
+  return new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', minute: '2-digit', hour12: false }).format(
+    new Date(timestamp),
+  )
+}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addDays, diffDays, formatHeaderDate, formatShortDate, localDate } from './date'
+import { addDays, diffDays, formatClock, formatHeaderDate, formatShortDate, localDate } from './date'
 
 describe('localDate', () => {
   it('以 Asia/Taipei 判斷日期：UTC 16:00 已是台灣隔天', () => {
@@ -30,5 +30,12 @@ describe('formatHeaderDate', () => {
   it('月日與星期', () => {
     expect(formatHeaderDate('2026-10-13')).toBe('10 月 13 日　週二')
     expect(formatHeaderDate('2026-10-18')).toBe('10 月 18 日　週日')
+  })
+})
+
+describe('formatClock', () => {
+  it('以指定時區顯示 24 小時制的時:分', () => {
+    expect(formatClock('2026-10-16T09:42:00Z', 'Asia/Taipei')).toBe('17:42')
+    expect(formatClock('2026-10-15T16:05:00Z', 'Asia/Taipei')).toBe('00:05')
   })
 })

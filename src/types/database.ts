@@ -57,6 +57,38 @@ export type Database = {
         }
         Relationships: []
       }
+      cook_logs: {
+        Row: {
+          cooked_at: string
+          deductions: Json
+          id: string
+          recipe_id: string
+          session_id: string | null
+        }
+        Insert: {
+          cooked_at?: string
+          deductions: Json
+          id?: string
+          recipe_id: string
+          session_id?: string | null
+        }
+        Update: {
+          cooked_at?: string
+          deductions?: Json
+          id?: string
+          recipe_id?: string
+          session_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cook_logs_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "order_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ingredients: {
         Row: {
           category: string
@@ -121,6 +153,83 @@ export type Database = {
             columns: ["ingredient_id"]
             isOneToOne: false
             referencedRelation: "ingredients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      order_items: {
+        Row: {
+          created_at: string
+          diner_id: string
+          id: string
+          recipe_id: string
+          session_id: string
+        }
+        Insert: {
+          created_at?: string
+          diner_id: string
+          id?: string
+          recipe_id: string
+          session_id: string
+        }
+        Update: {
+          created_at?: string
+          diner_id?: string
+          id?: string
+          recipe_id?: string
+          session_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_items_diner_id_fkey"
+            columns: ["diner_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_items_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "order_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      order_sessions: {
+        Row: {
+          closed_at: string | null
+          final_menu: string[] | null
+          id: string
+          menu_snapshot: Json
+          mode: string
+          opened_at: string
+          opened_by: string
+        }
+        Insert: {
+          closed_at?: string | null
+          final_menu?: string[] | null
+          id?: string
+          menu_snapshot: Json
+          mode?: string
+          opened_at?: string
+          opened_by: string
+        }
+        Update: {
+          closed_at?: string | null
+          final_menu?: string[] | null
+          id?: string
+          menu_snapshot?: Json
+          mode?: string
+          opened_at?: string
+          opened_by?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_sessions_opened_by_fkey"
+            columns: ["opened_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -258,7 +367,19 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      confirm_cook: {
+        Args: { p_deductions: Json; p_recipe: string; p_session: string }
+        Returns: string
+      }
+      confirm_menu: {
+        Args: { p_recipe_ids: string[]; p_session: string }
+        Returns: undefined
+      }
       is_chef: { Args: never; Returns: boolean }
+      open_order: {
+        Args: { p_menu: Json; p_mode: string; p_opened_by: string }
+        Returns: string
+      }
       save_recipe: {
         Args: {
           p_category: string

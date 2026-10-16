@@ -7,6 +7,8 @@ import { ChefHomePage } from './features/chef/ChefHomePage'
 import { ChefLayout } from './features/chef/ChefLayout'
 import { NotYetPage } from './features/chef/NotYetPage'
 import { OrderPage } from './features/order/OrderPage'
+import { ChefOrdersPage } from './features/orders/ChefOrdersPage'
+import { StartOrderPage } from './features/orders/StartOrderPage'
 import { InventoryEditPage } from './features/inventory/InventoryEditPage'
 import { InventoryNewPage } from './features/inventory/InventoryNewPage'
 import { InventoryPage } from './features/inventory/InventoryPage'
@@ -57,12 +59,14 @@ export const router = createBrowserRouter([
               { index: true, element: <ChefHomePage /> },
               { path: 'inventory', element: <InventoryPage /> },
               { path: 'recipes', element: <RecipesPage /> },
+              { path: 'orders', element: <ChefOrdersPage /> },
               { path: 'settings', element: <SettingsPage /> },
-              // 其餘頁面在 M3–M4 完成
+              // 回饋頁在 M4 完成
               { path: '*', element: <NotYetPage /> },
             ],
           },
           // 全螢幕子頁面（左上角返回，沒有分頁列）
+          { path: 'start', element: <StartOrderPage /> },
           { path: 'inventory/new', element: <InventoryNewPage /> },
           { path: 'inventory/:id', element: <InventoryEditPage /> },
           { path: 'recipes/new', element: <RecipeDraftLayout />, children: RECIPE_EDIT_CHILDREN },

@@ -12,8 +12,7 @@ import { useInventory } from '../inventory/use-inventory'
 import { useToday } from '../inventory/use-today'
 import { InactiveRecipes } from './InactiveRecipes'
 import { RecipeCard } from './RecipeCard'
-import type { RecipeWithStatus } from './recipe-status'
-import { withStatus } from './recipe-status'
+import { matchesQuery, withStatus } from './recipe-status'
 import { useRecipes } from './use-recipes'
 
 type Availability = 'all' | 'makeable' | 'short'
@@ -23,12 +22,6 @@ const AVAILABILITY = [
   { value: 'makeable', label: '可做' },
   { value: 'short', label: '缺料' },
 ] as const
-
-function matches(recipe: RecipeWithStatus, query: string): boolean {
-  if (query === '') return true
-  const haystack = [recipe.name, recipe.description ?? '', ...recipe.lines.map((l) => l.ingredient.name)]
-  return haystack.some((text) => text.toLowerCase().includes(query))
-}
 
 /** /chef/recipes：可做／缺料、搜尋、分類篩選，依分類分組 */
 export function RecipesPage() {
@@ -54,7 +47,7 @@ export function RecipesPage() {
       (r) =>
         (availability === 'all' || (availability === 'short') === r.short) &&
         (category === ALL_CATEGORIES || r.category === category) &&
-        matches(r, q),
+        matchesQuery(r, q),
     )
   }, [active, availability, category, query])
 

@@ -142,6 +142,7 @@ Authentication 左側選 **Rate Limits**，「Rate limit for sending emails」�
 npx web-push generate-vapid-keys --json   # 一次性產生，不會加入專案依賴
 supabase secrets set VAPID_PUBLIC_KEY=<publicKey> VAPID_PRIVATE_KEY=<privateKey> VAPID_SUBJECT=mailto:<你的 email>
 supabase functions deploy send-test-push
+supabase functions deploy open-order        # M3：開單並推播
 ```
 
 函式內部會自己驗證 JWT 並確認是廚師。若呼叫時一直回 401「Invalid JWT」（新版 JWT 簽章金鑰的專案可能發生），改用
