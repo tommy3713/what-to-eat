@@ -116,3 +116,20 @@ export function sortByOrderCount<T extends { recipe_id: string }>(
     )
     .map(({ entry }) => entry)
 }
+
+/**
+ * 用餐者在這張單「吃過」的菜（回饋與評分的對象，SPEC §4 ③）：
+ * 有 final_menu 就是 final_menu 全部；被新單強制結束（null）時退回廚師選的菜＋她自己點的。
+ * 依菜單順序。
+ */
+export function eatenRecipeIds(
+  finalMenu: readonly string[] | null,
+  menu: readonly MenuEntry[],
+  myRecipeIds: ReadonlySet<string>,
+): string[] {
+  if (finalMenu) {
+    const finals = new Set(finalMenu)
+    return menu.filter((m) => finals.has(m.recipe_id)).map((m) => m.recipe_id)
+  }
+  return menu.filter((m) => m.chef_pick || myRecipeIds.has(m.recipe_id)).map((m) => m.recipe_id)
+}

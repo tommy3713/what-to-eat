@@ -61,3 +61,13 @@ export function formatClock(timestamp: string, timeZone: string): string {
     new Date(timestamp),
   )
 }
+
+/** 回饋時間：今天 19:20／昨天 19:20／10/14 19:20（today 為同一時區的本地日期） */
+export function formatMoment(timestamp: string, today: string, timeZone: string): string {
+  const clock = formatClock(timestamp, timeZone)
+  const date = localDate(new Date(timestamp), timeZone)
+  const days = diffDays(today, date)
+  if (days === 0) return `今天 ${clock}`
+  if (days === 1) return `昨天 ${clock}`
+  return `${formatShortDate(date, today)} ${clock}`
+}

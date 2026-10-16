@@ -8,6 +8,7 @@ import { BottomBar } from '../../components/ui/BottomBar'
 import { Button } from '../../components/ui/Button'
 import { Notice } from '../../components/ui/Notice'
 import { RECIPE_CATEGORIES } from '../../lib/categories'
+import { RecipeFeedbackBanner } from '../feedback/RecipeFeedbackBanner'
 import { formatQuantity, parseQuantity } from '../../lib/quantity'
 import { draftToInput, useRecipeDraft } from './recipe-draft'
 import { SelectedTags } from './SelectedTags'
@@ -101,6 +102,7 @@ export function RecipeEditPage() {
       />
 
       <div className="flex-1 pb-6">
+        {recipe && <RecipeFeedbackBanner recipeId={recipe.id} />}
         {recipe && !recipe.is_active && (
           <Notice className="mx-5 mt-2" title="這道食譜已停用">
             不會出現在菜單上。按右上角「重新啟用」可以恢復。

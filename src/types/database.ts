@@ -89,6 +89,57 @@ export type Database = {
           },
         ]
       }
+      feedbacks: {
+        Row: {
+          content: string
+          created_at: string
+          diner_id: string
+          id: string
+          recipe_id: string
+          recipe_name: string
+          resolved_at: string | null
+          session_id: string
+          status: string
+        }
+        Insert: {
+          content: string
+          created_at?: string
+          diner_id: string
+          id?: string
+          recipe_id: string
+          recipe_name: string
+          resolved_at?: string | null
+          session_id: string
+          status?: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          diner_id?: string
+          id?: string
+          recipe_id?: string
+          recipe_name?: string
+          resolved_at?: string | null
+          session_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "feedbacks_diner_id_fkey"
+            columns: ["diner_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "feedbacks_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "order_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       ingredients: {
         Row: {
           category: string
@@ -296,6 +347,51 @@ export type Database = {
           },
         ]
       }
+      ratings: {
+        Row: {
+          created_at: string
+          diner_id: string
+          id: string
+          recipe_id: string
+          score: number
+          session_id: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          diner_id: string
+          id?: string
+          recipe_id: string
+          score: number
+          session_id: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          diner_id?: string
+          id?: string
+          recipe_id?: string
+          score?: number
+          session_id?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ratings_diner_id_fkey"
+            columns: ["diner_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "ratings_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "order_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       recipe_ingredients: {
         Row: {
           ingredient_id: string
@@ -367,6 +463,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      can_review: {
+        Args: { p_recipe: string; p_session: string }
+        Returns: boolean
+      }
       confirm_cook: {
         Args: { p_deductions: Json; p_recipe: string; p_session: string }
         Returns: string
@@ -374,6 +474,14 @@ export type Database = {
       confirm_menu: {
         Args: { p_recipe_ids: string[]; p_session: string }
         Returns: undefined
+      }
+      get_recipe_ratings: {
+        Args: { p_recipe_ids: string[] }
+        Returns: {
+          avg_score: number
+          rating_count: number
+          recipe_id: string
+        }[]
       }
       is_chef: { Args: never; Returns: boolean }
       open_order: {

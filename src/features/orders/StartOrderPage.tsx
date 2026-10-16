@@ -13,6 +13,7 @@ import { countByCategory, groupByCategory } from '../../lib/categories'
 import { sortForMenu } from '../../lib/makeable'
 import type { OrderMode } from '../../lib/order-session'
 import { buildMenuSnapshot } from '../../lib/order-session'
+import { useRecipeRatings } from '../feedback/use-feedback'
 import { matchesQuery } from '../recipes/recipe-status'
 import { useRecipeStatuses } from '../recipes/use-recipe-statuses'
 import { RecipePickCard } from './RecipePickCard'
@@ -56,6 +57,7 @@ export function StartOrderPage() {
   const [confirming, setConfirming] = useState(false)
 
   const active = useMemo(() => sortForMenu(statuses.all.filter((r) => r.is_active)), [statuses.all])
+  const ratings = useRecipeRatings(active.map((r) => r.id))
   const q = query.trim().toLowerCase()
   const visible = active.filter((r) => (category === ALL_CATEGORIES || r.category === category) && matchesQuery(r, q))
   const pickedRecipes = active.filter((r) => picked.has(r.id))
@@ -138,6 +140,7 @@ export function StartOrderPage() {
                     <RecipePickCard
                       key={recipe.id}
                       recipe={recipe}
+                      rating={ratings.data?.get(recipe.id)}
                       selected={mode === 'fixed' ? picked.has(recipe.id) : undefined}
                       onToggle={() => toggle(recipe.id)}
                     />

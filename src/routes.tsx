@@ -5,8 +5,9 @@ import { RedirectIfSignedIn } from './features/auth/RedirectIfSignedIn'
 import { RequireRole } from './features/auth/RequireRole'
 import { ChefHomePage } from './features/chef/ChefHomePage'
 import { ChefLayout } from './features/chef/ChefLayout'
-import { NotYetPage } from './features/chef/NotYetPage'
 import { OrderPage } from './features/order/OrderPage'
+import { FeedbackPage } from './features/feedback/FeedbackPage'
+import { ChefFeedbackPage } from './features/feedback/ChefFeedbackPage'
 import { ChefOrdersPage } from './features/orders/ChefOrdersPage'
 import { StartOrderPage } from './features/orders/StartOrderPage'
 import { InventoryEditPage } from './features/inventory/InventoryEditPage'
@@ -42,7 +43,10 @@ export const router = createBrowserRouter([
       { path: '/enable-push', element: <EnablePushPage /> },
       {
         element: <DinerGate />,
-        children: [{ path: '/order', element: <OrderPage /> }],
+        children: [
+          { path: '/order', element: <OrderPage /> },
+          { path: '/feedback', element: <FeedbackPage /> },
+        ],
       },
     ],
   },
@@ -61,12 +65,12 @@ export const router = createBrowserRouter([
               { path: 'recipes', element: <RecipesPage /> },
               { path: 'orders', element: <ChefOrdersPage /> },
               { path: 'settings', element: <SettingsPage /> },
-              // 回饋頁在 M4 完成
-              { path: '*', element: <NotYetPage /> },
+              { path: '*', element: <Navigate to="/chef" replace /> },
             ],
           },
           // 全螢幕子頁面（左上角返回，沒有分頁列）
           { path: 'start', element: <StartOrderPage /> },
+          { path: 'feedback', element: <ChefFeedbackPage /> },
           { path: 'inventory/new', element: <InventoryNewPage /> },
           { path: 'inventory/:id', element: <InventoryEditPage /> },
           { path: 'recipes/new', element: <RecipeDraftLayout />, children: RECIPE_EDIT_CHILDREN },

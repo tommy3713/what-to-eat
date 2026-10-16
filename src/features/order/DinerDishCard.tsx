@@ -1,10 +1,13 @@
 import clsx from 'clsx'
 import { Check } from 'lucide-react'
 import type { MenuEntry } from '../../lib/order-session'
+import { RatingText } from '../feedback/RatingText'
+import type { RatingSummary } from '../feedback/use-feedback'
 import { ExpiringChip } from '../orders/Chips'
 
 type Props = {
   entry: MenuEntry
+  rating: RatingSummary | undefined
   selected: boolean
   onToggle: () => void
   /** 其他人點了這道（名字） */
@@ -14,7 +17,7 @@ type Props = {
 }
 
 /** 用餐者菜單的一道菜：可勾選、說明、別人也點了、建議優先吃、食材不足 */
-export function DinerDishCard({ entry, selected, onToggle, others, showShort }: Props) {
+export function DinerDishCard({ entry, rating, selected, onToggle, others, showShort }: Props) {
   return (
     <button
       type="button"
@@ -38,6 +41,9 @@ export function DinerDishCard({ entry, selected, onToggle, others, showShort }: 
       <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
         <span className="text-lg font-bold">{entry.name}</span>
         {entry.description && <span className="text-[13px] text-muted">{entry.description}</span>}
+        <span className="text-[13px]">
+          <RatingText summary={rating} />
+        </span>
         {others.length > 0 && <span className="text-xs text-muted">{others.join('、')}也點了</span>}
         {showShort && entry.short && (
           <span className="mt-0.5 self-start rounded-full bg-soft px-2.5 py-[3px] text-xs font-medium text-muted">

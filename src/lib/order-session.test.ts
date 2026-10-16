@@ -4,6 +4,7 @@ import {
   buildMenuSnapshot,
   candidateIds,
   dinersByRecipe,
+  eatenRecipeIds,
   parseMenuSnapshot,
   pendingRecipeIds,
   sortByOrderCount,
@@ -115,5 +116,21 @@ describe('dinersByRecipe / sortByOrderCount', () => {
     const diners = dinersByRecipe(items)
     const sorted = sortByOrderCount([entry('egg'), entry('noodle'), entry('chicken')], diners)
     expect(sorted.map((e) => e.recipe_id)).toEqual(['chicken', 'noodle', 'egg'])
+  })
+})
+
+describe('eatenRecipeIds', () => {
+  const menu = [entry('a', true), entry('b'), entry('c'), entry('d')]
+
+  it('已確認：最終菜單全部，包含她沒點但廚師決定要做的', () => {
+    expect(eatenRecipeIds(['c', 'a'], menu, new Set(['b', 'c']))).toEqual(['a', 'c'])
+  })
+
+  it('她點了但這次沒做的菜不算', () => {
+    expect(eatenRecipeIds(['a'], menu, new Set(['b']))).toEqual(['a'])
+  })
+
+  it('被新單強制結束（final_menu 為 null）：廚師選的菜＋她自己點的', () => {
+    expect(eatenRecipeIds(null, menu, new Set(['c']))).toEqual(['a', 'c'])
   })
 })

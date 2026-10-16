@@ -27,7 +27,8 @@ export function BackHeader({ title, to, onBack, backLabel, right }: Props) {
           {icon}
         </Link>
       )}
-      <h1 className="flex-1 text-xl font-bold">{title}</h1>
+      {/* 沒有標題時（頁面自己有大標題）只留返回鍵 */}
+      {title ? <h1 className="flex-1 text-xl font-bold">{title}</h1> : <span className="flex-1" />}
       {right}
     </header>
   )

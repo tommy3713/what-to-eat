@@ -8,6 +8,8 @@ import { APP_TIME_ZONE } from '../../lib/constants'
 import { formatClock } from '../../lib/date'
 import type { OrderItem, OrderSession } from '../orders/use-orders'
 import { useSetMyOrder } from '../orders/use-orders'
+import { RatingText } from '../feedback/RatingText'
+import { useRecipeRatings } from '../feedback/use-feedback'
 import { DinerDishCard } from './DinerDishCard'
 
 type Props = {
@@ -30,6 +32,7 @@ function sameSet(a: ReadonlySet<string>, b: ReadonlySet<string>): boolean {
 /** 進行中的單：pick＝從菜單多選；fixed＝主菜單唯讀＋加點區（SPEC §5.7） */
 export function DinerOrderView({ session, items, names, me }: Props) {
   const setMyOrder = useSetMyOrder()
+  const ratings = useRecipeRatings(session.menu.map((m) => m.recipe_id))
   const [category, setCategory] = useState<CategoryFilterValue>(ALL_CATEGORIES)
   /** null＝跟著伺服器上的點餐；使用者動過才有自己的草稿 */
   const [draft, setDraft] = useState<ReadonlySet<string> | null>(null)
@@ -92,6 +95,9 @@ export function DinerOrderView({ session, items, names, me }: Props) {
             <div key={entry.recipe_id} className="flex flex-col gap-1 rounded-[18px] border border-border bg-surface p-4">
               <span className="text-xl font-bold">{entry.name}</span>
               {entry.description && <span className="text-sm text-muted">{entry.description}</span>}
+              <span className="text-[13px]">
+                <RatingText summary={ratings.data?.get(entry.recipe_id)} />
+              </span>
             </div>
           ))}
         </div>
@@ -127,6 +133,7 @@ export function DinerOrderView({ session, items, names, me }: Props) {
                 <DinerDishCard
                   key={entry.recipe_id}
                   entry={entry}
+                  rating={ratings.data?.get(entry.recipe_id)}
                   selected={selected.has(entry.recipe_id)}
                   onToggle={() => toggle(entry.recipe_id)}
                   others={othersFor(entry.recipe_id)}

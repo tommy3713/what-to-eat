@@ -10,6 +10,7 @@ import { groupByCategory } from '../../lib/categories'
 import { sortForMenu } from '../../lib/makeable'
 import { useInventory } from '../inventory/use-inventory'
 import { useToday } from '../inventory/use-today'
+import { useRecipeRatings } from '../feedback/use-feedback'
 import { InactiveRecipes } from './InactiveRecipes'
 import { RecipeCard } from './RecipeCard'
 import { matchesQuery, withStatus } from './recipe-status'
@@ -40,6 +41,7 @@ export function RecipesPage() {
     [recipes.data, inventory.data, today],
   )
   const inactive = (recipes.data ?? []).filter((r) => !r.is_active)
+  const ratings = useRecipeRatings(active.map((r) => r.id))
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -105,7 +107,7 @@ export function RecipesPage() {
                   <span className="text-[13px] text-muted">{group.items.length} 道</span>
                 </h2>
                 {group.items.map((recipe) => (
-                  <RecipeCard key={recipe.id} recipe={recipe} />
+                  <RecipeCard key={recipe.id} recipe={recipe} rating={ratings.data?.get(recipe.id)} />
                 ))}
               </section>
             ))}

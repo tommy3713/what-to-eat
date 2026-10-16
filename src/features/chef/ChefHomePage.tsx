@@ -1,12 +1,13 @@
 import { Bell } from 'lucide-react'
 import { Link } from 'react-router'
 import { formatHeaderDate } from '../../lib/date'
+import { FeedbackHomeLink } from '../feedback/FeedbackHomeLink'
 import { useOrderOverview } from '../orders/use-order-overview'
 import { useOrderRealtime } from '../orders/use-order-realtime'
 import { ExpiringSection } from './ExpiringSection'
 import { OpenOrderSummary } from './OpenOrderSummary'
 
-/** /chef 首頁：請家人點餐、進行中單的摘要、快過期清單（回饋入口在 M4 加上） */
+/** /chef 首頁：請家人點餐、進行中單的摘要、待處理回饋、快過期清單 */
 export function ChefHomePage() {
   const overview = useOrderOverview()
   useOrderRealtime()
@@ -41,6 +42,7 @@ export function ChefHomePage() {
       </Link>
 
       {!overview.isPending && !overview.isError && <OpenOrderSummary overview={overview} />}
+      <FeedbackHomeLink />
       <ExpiringSection today={today} />
     </>
   )

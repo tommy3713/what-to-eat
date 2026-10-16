@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addDays, diffDays, formatClock, formatHeaderDate, formatShortDate, localDate } from './date'
+import { addDays, diffDays, formatClock, formatHeaderDate, formatMoment, formatShortDate, localDate } from './date'
 
 describe('localDate', () => {
   it('以 Asia/Taipei 判斷日期：UTC 16:00 已是台灣隔天', () => {
@@ -37,5 +37,18 @@ describe('formatClock', () => {
   it('以指定時區顯示 24 小時制的時:分', () => {
     expect(formatClock('2026-10-16T09:42:00Z', 'Asia/Taipei')).toBe('17:42')
     expect(formatClock('2026-10-15T16:05:00Z', 'Asia/Taipei')).toBe('00:05')
+  })
+})
+
+describe('formatMoment', () => {
+  const TODAY = '2026-10-16'
+  it('今天、昨天、更早', () => {
+    expect(formatMoment('2026-10-16T11:20:00Z', TODAY, 'Asia/Taipei')).toBe('今天 19:20')
+    expect(formatMoment('2026-10-15T11:20:00Z', TODAY, 'Asia/Taipei')).toBe('昨天 19:20')
+    expect(formatMoment('2026-10-13T11:20:00Z', TODAY, 'Asia/Taipei')).toBe('10/13 19:20')
+  })
+
+  it('以台北時間判斷日期（UTC 前一天晚上＝台北今天早上）', () => {
+    expect(formatMoment('2026-10-15T23:30:00Z', TODAY, 'Asia/Taipei')).toBe('今天 07:30')
   })
 })

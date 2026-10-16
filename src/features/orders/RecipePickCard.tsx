@@ -1,17 +1,20 @@
 import clsx from 'clsx'
 import { Check } from 'lucide-react'
+import { RatingText } from '../feedback/RatingText'
+import type { RatingSummary } from '../feedback/use-feedback'
 import type { RecipeWithStatus } from '../recipes/recipe-status'
 import { ExpiringChip, ShortChip } from './Chips'
 
 type Props = {
   recipe: RecipeWithStatus
+  rating: RatingSummary | undefined
   /** undefined＝唯讀（不顯示勾選框） */
   selected?: boolean
   onToggle?: () => void
 }
 
 /** /chef/start 的菜色卡：勾選、食材足夠或缺料、建議優先吃 */
-export function RecipePickCard({ recipe, selected, onToggle }: Props) {
+export function RecipePickCard({ recipe, rating, selected, onToggle }: Props) {
   const body = (
     <>
       {selected !== undefined && (
@@ -27,7 +30,10 @@ export function RecipePickCard({ recipe, selected, onToggle }: Props) {
       )}
       <span className="flex min-w-0 flex-1 flex-col gap-[3px]">
         <span className="text-[17px] font-bold">{recipe.name}</span>
-        {!recipe.short && <span className="text-[13px] text-muted">食材足夠</span>}
+        <span className="text-[13px] text-muted">
+          {!recipe.short && '食材足夠・'}
+          <RatingText summary={rating} variant="short" />
+        </span>
       </span>
       <span className="flex max-w-[55%] flex-col items-end gap-1">
         {recipe.short && <ShortChip names={recipe.missing.map((m) => m.ingredient.name)} />}
