@@ -35,6 +35,8 @@ export function InventoryNewPage() {
 
   const [mode, setMode] = useState<Mode>({ kind: 'stock' })
   const [selectedId, setSelectedId] = useState<string | null>(searchParams.get('ingredient_id'))
+  // 選好品項後清單收成一行；按「換一個」才展開
+  const [picking, setPicking] = useState(false)
   const [quantity, setQuantity] = useState('')
   const [quantityTouched, setQuantityTouched] = useState(false)
   const [purchasedOn, setPurchasedOn] = useState(today)
@@ -48,6 +50,7 @@ export function InventoryNewPage() {
   const valid = selected !== undefined && parsedQuantity !== null && purchasedOn !== '' && effectiveExpiry !== ''
 
   function select(ingredient: Ingredient) {
+    setPicking(false)
     if (ingredient.id === selectedId) return
     setSelectedId(ingredient.id)
     setQuantity('')
@@ -76,6 +79,7 @@ export function InventoryNewPage() {
         onDone={(saved) => {
           setMode({ kind: 'stock' })
           setSelectedId(saved.id)
+          setPicking(false)
           setExpiresOn(null)
         }}
       />
@@ -105,6 +109,25 @@ export function InventoryNewPage() {
           ) : ingredients.isError ? (
             <div className="mx-5">
               <InlineStatus kind="error" message="讀取品項失敗。" onRetry={() => void ingredients.refetch()} />
+            </div>
+          ) : selected && !picking ? (
+            <div className="mx-5 flex min-h-14 items-center gap-3 rounded-2xl border border-border bg-surface py-2 pl-4 pr-1">
+              <span className="flex min-w-0 flex-1 flex-col">
+                <span className="text-[13px] text-muted">已選</span>
+                <span className="truncate text-base font-bold">
+                  {selected.name}
+                  <span className="ml-2 text-xs font-normal text-muted">
+                    {selected.category}・{selected.unit}
+                  </span>
+                </span>
+              </span>
+              <button
+                type="button"
+                onClick={() => setPicking(true)}
+                className="flex h-11 shrink-0 items-center px-3 text-sm font-bold text-primary"
+              >
+                換一個
+              </button>
             </div>
           ) : (
             <IngredientPicker
