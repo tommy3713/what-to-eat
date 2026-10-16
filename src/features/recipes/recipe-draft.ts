@@ -83,3 +83,18 @@ export function useRecipeDraft(): RecipeDraftContextValue {
   if (!value) throw new Error('useRecipeDraft 必須在 RecipeDraftLayout 內使用')
   return value
 }
+
+/** 搜尋字在食材主檔找不到同名品項時，回傳可直接新增的名稱；否則 null */
+export function newIngredientName(query: string, ingredients: readonly Ingredient[]): string | null {
+  const name = query.trim()
+  if (name === '') return null
+  const lower = name.toLowerCase()
+  return ingredients.some((i) => i.name.trim().toLowerCase() === lower) ? null : name
+}
+
+/** 在選擇頁新增的食材自動勾起：調味料進調味料，其餘進主要食材（數量待填） */
+export function selectCreated(draft: RecipeDraft, created: Ingredient): Partial<RecipeDraft> {
+  return created.is_seasoning
+    ? { seasoningIds: [...draft.seasoningIds, created.id] }
+    : { lines: [...draft.lines, { ingredientId: created.id, quantity: '' }] }
+}

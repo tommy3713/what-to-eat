@@ -3,14 +3,16 @@ import { BackHeader } from '../../components/ui/BackHeader'
 import { BottomBar } from '../../components/ui/BottomBar'
 import { Button } from '../../components/ui/Button'
 import { FilterChips } from '../../components/ui/FilterChips'
+import { IngredientForm } from '../inventory/IngredientForm'
 import { InlineStatus } from '../../components/ui/InlineStatus'
 import { QuantityStepper } from '../../components/ui/QuantityStepper'
 import { SearchInput } from '../../components/ui/SearchInput'
 import { INGREDIENT_CATEGORIES, sortIngredients } from '../../lib/ingredient-categories'
 import { validStockByIngredient } from '../../lib/makeable'
 import { formatQuantity, parseQuantity, quantityStep } from '../../lib/quantity'
+import { NewIngredientButton } from './NewIngredientButton'
 import { PickerRow } from './PickerRow'
-import { useRecipeDraft } from './recipe-draft'
+import { newIngredientName, selectCreated, useRecipeDraft } from './recipe-draft'
 import { usePickerBack } from './use-picker-back'
 
 const FILTERS = ['全部', '已選', ...INGREDIENT_CATEGORIES.filter((c) => c !== '調味料')] as const
@@ -22,6 +24,7 @@ export function IngredientPickerPage() {
   const back = usePickerBack()
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState<Filter>('全部')
+  const [creating, setCreating] = useState(false)
 
   const stock = useMemo(() => validStockByIngredient(inventory, today), [inventory, today])
   const quantities = new Map(draft.lines.map((l) => [l.ingredientId, l.quantity]))
@@ -46,6 +49,24 @@ export function IngredientPickerPage() {
     update({ lines: draft.lines.map((l) => (l.ingredientId === id ? { ...l, quantity } : l)) })
   }
 
+  const createName = newIngredientName(query, ingredients)
+  if (creating) {
+    return (
+      <IngredientForm
+        initial={{ name: createName ?? '' }}
+        backLabel="返回選擇主要食材"
+        onCancel={() => setCreating(false)}
+        onDone={(saved) => {
+          update(selectCreated(draft, saved))
+          setCreating(false)
+          // 只列出剛新增的這項，方便直接填數量
+          setFilter('全部')
+          setQuery(saved.is_seasoning ? '' : saved.name)
+        }}
+      />
+    )
+  }
+
   return (
     <div className="flex min-h-dvh flex-col pt-safe-top">
       <BackHeader
@@ -63,7 +84,7 @@ export function IngredientPickerPage() {
 
       <div className="mx-5 mt-2 flex-1 pb-6">
         {visible.length === 0 ? (
-          <InlineStatus kind="empty" title={filter === '已選' ? '還沒有選任何食材' : '沒有符合的食材'} detail="新的品項請到「冰箱 → 入庫 → 新增品項」建立。" />
+          <InlineStatus kind="empty" title={filter === '已選' ? '還沒有選任何食材' : '沒有符合的食材'} detail={createName ? '可以直接新增這個品項。' : undefined} />
         ) : (
           <ul className="overflow-hidden rounded-2xl border border-border bg-surface">
             {visible.map((ingredient) => {
@@ -104,6 +125,7 @@ export function IngredientPickerPage() {
             })}
           </ul>
         )}
+        {createName && <NewIngredientButton name={createName} onClick={() => setCreating(true)} />}
       </div>
 
       <BottomBar>

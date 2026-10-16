@@ -3,11 +3,13 @@ import { BackHeader } from '../../components/ui/BackHeader'
 import { BottomBar } from '../../components/ui/BottomBar'
 import { Button } from '../../components/ui/Button'
 import { FilterChips } from '../../components/ui/FilterChips'
+import { IngredientForm } from '../inventory/IngredientForm'
 import { InlineStatus } from '../../components/ui/InlineStatus'
 import { SearchInput } from '../../components/ui/SearchInput'
 import { validStockByIngredient } from '../../lib/makeable'
+import { NewIngredientButton } from './NewIngredientButton'
 import { PickerRow } from './PickerRow'
-import { useRecipeDraft } from './recipe-draft'
+import { newIngredientName, selectCreated, useRecipeDraft } from './recipe-draft'
 import { usePickerBack } from './use-picker-back'
 
 const FILTERS = ['全部', '已選'] as const
@@ -19,6 +21,7 @@ export function SeasoningPickerPage() {
   const back = usePickerBack()
   const [query, setQuery] = useState('')
   const [filter, setFilter] = useState<Filter>('全部')
+  const [creating, setCreating] = useState(false)
 
   const stock = useMemo(() => validStockByIngredient(inventory, today), [inventory, today])
   const selected = new Set(draft.seasoningIds)
@@ -32,6 +35,23 @@ export function SeasoningPickerPage() {
     update({
       seasoningIds: selected.has(id) ? draft.seasoningIds.filter((s) => s !== id) : [...draft.seasoningIds, id],
     })
+  }
+
+  const createName = newIngredientName(query, ingredients)
+  if (creating) {
+    return (
+      <IngredientForm
+        initial={{ name: createName ?? '', seasoning: true }}
+        backLabel="返回選擇調味料"
+        onCancel={() => setCreating(false)}
+        onDone={(saved) => {
+          update(selectCreated(draft, saved))
+          setCreating(false)
+          setFilter('全部')
+          setQuery(saved.is_seasoning ? saved.name : '')
+        }}
+      />
+    )
   }
 
   return (
@@ -51,7 +71,7 @@ export function SeasoningPickerPage() {
 
       <div className="mx-5 mt-2 flex-1 pb-6">
         {visible.length === 0 ? (
-          <InlineStatus kind="empty" title={filter === '已選' ? '還沒有選任何調味料' : '沒有符合的調味料'} detail="新的品項請到「冰箱 → 入庫 → 新增品項」建立。" />
+          <InlineStatus kind="empty" title={filter === '已選' ? '還沒有選任何調味料' : '沒有符合的調味料'} detail={createName ? '可以直接新增這個品項。' : undefined} />
         ) : (
           <ul className="overflow-hidden rounded-2xl border border-border bg-surface">
             {visible.map((seasoning) => (
@@ -71,6 +91,7 @@ export function SeasoningPickerPage() {
             ))}
           </ul>
         )}
+        {createName && <NewIngredientButton name={createName} onClick={() => setCreating(true)} />}
       </div>
 
       <BottomBar>

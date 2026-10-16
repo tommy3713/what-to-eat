@@ -14,6 +14,9 @@ const COMMON_UNITS = ['g', 'ml', '顆', '片', '包', '瓶', '把', '支', '份'
 type Props = {
   /** 有值＝編輯既有品項；沒有＝新增 */
   ingredient?: Ingredient
+  /** 新增時預先帶入（例如食譜選擇頁的搜尋字） */
+  initial?: { name?: string; seasoning?: boolean }
+  backLabel?: string
   onDone: (saved: Ingredient) => void
   onCancel: () => void
 }
@@ -37,13 +40,13 @@ function Pill({ selected, onClick, children }: { selected: boolean; onClick: () 
   )
 }
 
-/** 食材主檔的新增／編輯（放在入庫頁的「新增品項」流程內，SPEC §11） */
-export function IngredientForm({ ingredient, onDone, onCancel }: Props) {
+/** 食材主檔的新增／編輯（入庫頁的「新增品項」流程，以及食譜的食材／調味料選擇頁） */
+export function IngredientForm({ ingredient, initial, backLabel = '返回入庫', onDone, onCancel }: Props) {
   const save = useSaveIngredient()
-  const [name, setName] = useState(ingredient?.name ?? '')
-  const [category, setCategory] = useState(ingredient?.category ?? '')
+  const [name, setName] = useState(ingredient?.name ?? initial?.name ?? '')
+  const [category, setCategory] = useState(ingredient?.category ?? (initial?.seasoning ? '調味料' : ''))
   const [unit, setUnit] = useState(ingredient?.unit ?? '')
-  const [isSeasoning, setIsSeasoning] = useState(ingredient?.is_seasoning ?? false)
+  const [isSeasoning, setIsSeasoning] = useState(ingredient?.is_seasoning ?? initial?.seasoning ?? false)
   const [shelfLife, setShelfLife] = useState(ingredient?.default_shelf_life_days?.toString() ?? '')
 
   const trimmedName = name.trim()
@@ -78,7 +81,7 @@ export function IngredientForm({ ingredient, onDone, onCancel }: Props) {
 
   return (
     <form onSubmit={handleSubmit} className="flex min-h-dvh flex-col pt-safe-top">
-      <BackHeader title={ingredient ? '編輯品項' : '新增品項'} backLabel="返回入庫" onBack={onCancel} />
+      <BackHeader title={ingredient ? '編輯品項' : '新增品項'} backLabel={backLabel} onBack={onCancel} />
 
       <div className="mx-5 mt-3 flex flex-1 flex-col gap-5 pb-6">
         <label className={FIELD}>
