@@ -123,6 +123,13 @@ export function InventoryNewPage() {
               </span>
               <button
                 type="button"
+                onClick={() => setMode({ kind: 'ingredient', editing: selected })}
+                className="flex h-11 shrink-0 items-center px-2 text-sm font-bold text-muted"
+              >
+                編輯品項
+              </button>
+              <button
+                type="button"
                 onClick={() => setPicking(true)}
                 className="flex h-11 shrink-0 items-center px-3 text-sm font-bold text-primary"
               >
@@ -142,19 +149,6 @@ export function InventoryNewPage() {
         <h2 className="mx-5 mt-5 text-[13px] font-bold text-muted">② 數量與日期</h2>
         {selected ? (
           <div className="mx-5 mt-2 flex flex-col gap-4 rounded-2xl border border-border bg-surface p-4">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-lg font-bold">{selected.name}</span>
-              <span className="flex items-center gap-1 text-xs text-muted">
-                {selected.category}・單位 {selected.unit}
-                <button
-                  type="button"
-                  onClick={() => setMode({ kind: 'ingredient', editing: selected })}
-                  className="-my-3 flex min-h-[44px] items-center px-2 font-bold text-text underline"
-                >
-                  編輯品項
-                </button>
-              </span>
-            </div>
             <BatchFields
               unit={selected.unit}
               quantity={quantity}
