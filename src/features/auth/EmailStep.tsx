@@ -51,7 +51,7 @@ export function EmailStep({ onSent }: Props) {
         </p>
       )}
 
-      <Button type="submit" size="lg" className="mt-6" disabled={!valid} loading={sendOtp.isPending}>
+      <Button type="submit" size="lg" radius={14} className="mt-6" disabled={!valid} loading={sendOtp.isPending}>
         {sendOtp.isPending ? '寄送中…' : '寄驗證碼'}
       </Button>
     </form>
