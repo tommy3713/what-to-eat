@@ -36,7 +36,7 @@ function ShoppingCard({ item }: { item: ShoppingItem }) {
           {item.isSeasoning ? '要買' : `買 ${formatQuantity(item.buy)} ${ingredient.unit}`}
         </span>
         <Link
-          to={`/chef/inventory/new?ingredient_id=${ingredient.id}`}
+          to={`/chef/inventory/new?ingredient_id=${ingredient.id}&from=shopping`}
           className="flex h-11 items-center"
           aria-label={`${ingredient.name}買好了，入庫`}
         >

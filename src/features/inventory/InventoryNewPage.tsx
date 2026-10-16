@@ -29,6 +29,9 @@ export function InventoryNewPage() {
   const [searchParams] = useSearchParams()
   const ingredients = useIngredients()
   const add = useAddInventory()
+  // 從待買清單「買好了・入庫」進來的，存好或返回都回到待買分頁
+  const fromShopping = searchParams.get('from') === 'shopping'
+  const returnTo = fromShopping ? '/chef/orders?tab=shopping' : '/chef/inventory'
 
   const [mode, setMode] = useState<Mode>({ kind: 'stock' })
   const [selectedId, setSelectedId] = useState<string | null>(searchParams.get('ingredient_id'))
@@ -60,7 +63,7 @@ export function InventoryNewPage() {
     }
     add.mutate(
       { ingredient_id: selected.id, quantity: parsedQuantity, purchased_on: purchasedOn, expires_on: effectiveExpiry },
-      { onSuccess: () => navigate('/chef/inventory') },
+      { onSuccess: () => navigate(returnTo) },
     )
   }
 
@@ -89,7 +92,7 @@ export function InventoryNewPage() {
 
   return (
     <form onSubmit={handleSubmit} className="flex min-h-dvh flex-col pt-safe-top">
-      <BackHeader title="入庫" to="/chef/inventory" backLabel="返回冰箱" />
+      <BackHeader title="入庫" to={returnTo} backLabel={fromShopping ? '返回待買' : '返回冰箱'} />
 
       <div className="flex-1 pb-6">
         <h2 className="mx-5 mt-3 text-[13px] font-bold text-muted">① 選品項</h2>
