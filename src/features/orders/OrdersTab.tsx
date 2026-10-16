@@ -66,7 +66,7 @@ export function OrdersTab({ overview }: { overview: OrderOverview }) {
                   done ? (
                     <CookedBadge />
                   ) : (
-                    <Button className="min-h-11 w-auto shrink-0 rounded-xl px-[18px] text-sm" disabled={!canCook} onClick={() => setCooking(entry.recipe_id)}>
+                    <Button size="sm" disabled={!canCook} onClick={() => setCooking(entry.recipe_id)}>
                       做好了
                     </Button>
                   )

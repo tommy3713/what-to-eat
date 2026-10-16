@@ -3,8 +3,12 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react'
 
 type Variant = 'primary' | 'accent' | 'outline' | 'soft' | 'danger' | 'soft-danger'
 
+type Size = 'md' | 'sm'
+
 type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: Variant
+  /** md＝整列寬的主要按鈕；sm＝放在卡片列內、依文字寬度的小按鈕 */
+  size?: Size
   loading?: boolean
   icon?: ReactNode
 }
@@ -18,8 +22,15 @@ const VARIANT_CLASS: Record<Variant, string> = {
   'soft-danger': 'bg-soft text-danger-ink active:bg-border',
 }
 
+// 尺寸分開寫，不靠 className 覆蓋 w-full 等：兩個衝突的 class 同時存在時，以 CSS 檔內順序決定誰贏，不可靠
+const SIZE_CLASS: Record<Size, string> = {
+  md: 'min-h-[52px] w-full rounded-[14px] px-4 text-[15px]',
+  sm: 'min-h-11 shrink-0 rounded-xl px-[18px] text-sm',
+}
+
 export function Button({
   variant = 'primary',
+  size = 'md',
   loading = false,
   icon,
   disabled,
@@ -34,7 +45,8 @@ export function Button({
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       className={clsx(
-        'flex min-h-[52px] w-full items-center justify-center gap-2 rounded-[14px] px-4 text-[15px] font-bold transition-colors disabled:opacity-50',
+        'flex items-center justify-center gap-2 font-bold transition-colors disabled:opacity-50',
+        SIZE_CLASS[size],
         VARIANT_CLASS[variant],
         className,
       )}
