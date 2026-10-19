@@ -31,6 +31,17 @@ UI 設計稿的匯出。每個 `*.dc.html` 是一張 390 寬的畫板（手機�
 | DinerOrderClosed | `/order`：今日菜單已確定 |
 | DinerFeedback | `/feedback` |
 
+### 追加 E：取消整張單（SPEC D19）
+
+| 畫板 | 路由／用途 |
+|---|---|
+| ChefOrdersCancel | `/chef/orders`：已確認、還沒做任何一道，最下方有「取消這張單」 |
+| ChefCancelSheet | 取消這張單？（防手滑底部面板） |
+| ChefOrdersAfterCancel | `/chef/orders`：取消後回到「還沒有點餐單」 |
+| DinerCancelBefore | `/order`：取消前（嵌入 DinerOrderClosed） |
+| DinerCancelPush | 家人收到「這餐取消了」推播 |
+| DinerCancelAfter | `/order`：取消後回到尚未開單（嵌入 DinerOrderEmpty） |
+
 ## 注意
 
 - 畫板上的資料（菜名、人名、數量）都是示意。

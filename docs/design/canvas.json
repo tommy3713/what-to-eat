@@ -1,7 +1,13 @@
 {
-  "v": 3,
   "attachments": {},
   "boards": {
+    "ChefCancelSheet.dc.html": {
+      "h": 844,
+      "title": "廚師｜取消這張單？（防手滑面板）",
+      "w": 390,
+      "x": 470,
+      "y": 4580
+    },
     "ChefConfirmSheet.dc.html": {
       "h": 844,
       "title": "確認今日菜單（底部面板）",
@@ -50,6 +56,20 @@
       "w": 390,
       "x": 0,
       "y": 1930
+    },
+    "ChefOrdersAfterCancel.dc.html": {
+      "h": 844,
+      "title": "廚師｜取消後：還沒有點餐單",
+      "w": 390,
+      "x": 940,
+      "y": 4580
+    },
+    "ChefOrdersCancel.dc.html": {
+      "h": 844,
+      "title": "廚師｜確認後、還沒開始做：可取消",
+      "w": 390,
+      "x": 0,
+      "y": 4580
     },
     "ChefOrdersConfirmed.dc.html": {
       "h": 844,
@@ -106,6 +126,27 @@
       "w": 390,
       "x": 2350,
       "y": 1930
+    },
+    "DinerCancelAfter.dc.html": {
+      "h": 844,
+      "title": "家人｜取消後：廚師還沒開單",
+      "w": 390,
+      "x": 2350,
+      "y": 4580
+    },
+    "DinerCancelBefore.dc.html": {
+      "h": 844,
+      "title": "家人｜取消前：今日菜單確定了",
+      "w": 390,
+      "x": 1410,
+      "y": 4580
+    },
+    "DinerCancelPush.dc.html": {
+      "h": 844,
+      "title": "家人｜收到推播：這餐取消了",
+      "w": 390,
+      "x": 1880,
+      "y": 4580
     },
     "DinerFeedback.dc.html": {
       "h": 1000,
@@ -203,6 +244,14 @@
       "w": 240,
       "x": 0,
       "y": 2880
+    },
+    "t4": {
+      "kind": "title1",
+      "maxW": 2740,
+      "text": "追加 E：取消整張單（廚師 → 家人）",
+      "w": 240,
+      "x": 0,
+      "y": 4340
     }
   },
   "order": [
@@ -229,8 +278,15 @@
     "ChefOrdersFixed.dc.html",
     "DinerMenuFixed.dc.html",
     "ChefConfirmSheet.dc.html",
-    "ChefOrdersConfirmed.dc.html"
+    "ChefOrdersConfirmed.dc.html",
+    "ChefOrdersCancel.dc.html",
+    "ChefCancelSheet.dc.html",
+    "ChefOrdersAfterCancel.dc.html",
+    "DinerCancelBefore.dc.html",
+    "DinerCancelPush.dc.html",
+    "DinerCancelAfter.dc.html"
   ],
   "pages": [],
-  "title": "家裡點餐 UI 設計稿"
+  "title": "家裡點餐 UI 設計稿",
+  "v": 3
 }
