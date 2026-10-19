@@ -11,11 +11,13 @@ export type OrderSession = Omit<Tables<'order_sessions'>, 'menu_snapshot' | 'mod
 }
 
 export type OrderItem = Tables<'order_items'>
+export type OrderSkip = Tables<'order_skips'>
 
 /** 所有點餐相關查詢的前綴；Realtime 收到變動時整組重新讀取 */
 export const ORDERS_KEY = ['orders'] as const
 const LATEST_KEY = [...ORDERS_KEY, 'latest'] as const
 const itemsKey = (sessionId: string | undefined) => [...ORDERS_KEY, 'items', sessionId] as const
+const skipsKey = (sessionId: string | undefined) => [...ORDERS_KEY, 'skips', sessionId] as const
 const cookedKey = (sessionId: string | undefined) => [...ORDERS_KEY, 'cooked', sessionId] as const
 
 /** 最近一張點餐單（進行中，或剛結束的那張）；沒有任何單、或最近一張被取消（D19）時為 null */
@@ -55,6 +57,22 @@ export function useSessionItems(sessionId: string | undefined) {
   })
 }
 
+/** 這張單選了「不點」的人（D20；廚師讀得到全部，用餐者只讀得到自己的） */
+export function useSessionSkips(sessionId: string | undefined) {
+  return useQuery({
+    queryKey: skipsKey(sessionId),
+    enabled: Boolean(sessionId),
+    queryFn: async (): Promise<OrderSkip[]> => {
+      const { data, error } = await supabase
+        .from('order_skips')
+        .select('*')
+        .eq('session_id', sessionId ?? '')
+      if (error) throw error
+      return data
+    },
+  })
+}
+
 /** 這張單已經「做好了」的菜（廚師端） */
 export function useCookedRecipeIds(sessionId: string | undefined) {
   return useQuery({
@@ -71,16 +89,21 @@ export function useCookedRecipeIds(sessionId: string | undefined) {
   })
 }
 
-/** 所有人的 id → 名字；以及用餐者人數 */
+/** 所有人的 id → 名字；以及用餐者名單（依加入先後，家人回覆卡片的順序）與人數 */
 export function useProfiles() {
   return useQuery({
     queryKey: ['profiles'],
     queryFn: async () => {
-      const { data, error } = await supabase.from('profiles').select('id, display_name, role')
+      const { data, error } = await supabase
+        .from('profiles')
+        .select('id, display_name, role')
+        .order('created_at')
       if (error) throw error
+      const dinerIds = data.filter((p) => p.role === 'diner').map((p) => p.id)
       return {
         names: new Map(data.map((p) => [p.id, p.display_name])),
-        dinerCount: data.filter((p) => p.role === 'diner').length,
+        dinerIds,
+        dinerCount: dinerIds.length,
       }
     },
   })
@@ -184,31 +207,22 @@ export function useConfirmCook() {
   })
 }
 
-/** 用餐者送出／更新自己的點餐：新增勾選的、刪除取消的 */
-export function useSetMyOrder() {
+/**
+ * 用餐者送出／更新自己的回覆（資料庫函式 submit_my_order，單一交易）：
+ * 勾了菜＝點這些；空陣列＝不點（D20）。成功後通知廚師，通知失敗不影響送出、不提示。
+ */
+export function useSubmitMyOrder() {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: async (input: { sessionId: string; dinerId: string; current: string[]; next: string[] }) => {
-      const add = input.next.filter((id) => !input.current.includes(id))
-      const remove = input.current.filter((id) => !input.next.includes(id))
-      if (add.length > 0) {
-        const { error } = await supabase
-          .from('order_items')
-          .upsert(
-            add.map((recipe_id) => ({ session_id: input.sessionId, diner_id: input.dinerId, recipe_id })),
-            { onConflict: 'session_id,diner_id,recipe_id', ignoreDuplicates: true },
-          )
-        if (error) throw error
-      }
-      if (remove.length > 0) {
-        const { error } = await supabase
-          .from('order_items')
-          .delete()
-          .eq('session_id', input.sessionId)
-          .eq('diner_id', input.dinerId)
-          .in('recipe_id', remove)
-        if (error) throw error
-      }
+    mutationFn: async (input: { sessionId: string; recipeIds: string[] }) => {
+      const { error } = await supabase.rpc('submit_my_order', {
+        p_session: input.sessionId,
+        p_recipe_ids: input.recipeIds,
+      })
+      if (error) throw error
+    },
+    onSuccess: (_data, input) => {
+      void supabase.functions.invoke('notify-chef', { body: { session_id: input.sessionId } })
     },
     onSettled: () => queryClient.invalidateQueries({ queryKey: ORDERS_KEY }),
   })

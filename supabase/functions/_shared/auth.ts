@@ -11,7 +11,16 @@ export function createAdminClient(): SupabaseClient {
 }
 
 /** 驗證 JWT 並確認呼叫者 role = chef；通過回傳 userId，否則回傳錯誤 Response */
-export async function requireChef(req: Request, admin: SupabaseClient): Promise<string | Response> {
+export function requireChef(req: Request, admin: SupabaseClient): Promise<string | Response> {
+  return requireRole(req, admin, 'chef')
+}
+
+/** 驗證 JWT 並確認呼叫者 role = diner（notify-chef 用）；通過回傳 userId，否則回傳錯誤 Response */
+export function requireDiner(req: Request, admin: SupabaseClient): Promise<string | Response> {
+  return requireRole(req, admin, 'diner')
+}
+
+async function requireRole(req: Request, admin: SupabaseClient, role: 'chef' | 'diner'): Promise<string | Response> {
   const token = req.headers.get('Authorization')?.replace(/^Bearer\s+/i, '')
   if (!token) return json({ error: 'unauthorized' }, 401)
 
@@ -24,7 +33,7 @@ export async function requireChef(req: Request, admin: SupabaseClient): Promise<
     .eq('id', userData.user.id)
     .maybeSingle()
   if (profileError) return json({ error: 'profile lookup failed' }, 500)
-  if (profile?.role !== 'chef') return json({ error: 'forbidden' }, 403)
+  if (profile?.role !== role) return json({ error: 'forbidden' }, 403)
 
   return userData.user.id
 }

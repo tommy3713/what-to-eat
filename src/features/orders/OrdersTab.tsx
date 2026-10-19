@@ -9,6 +9,7 @@ import { CancelOrderButton } from './CancelOrderButton'
 import { ConfirmMenuSheet } from './ConfirmMenuSheet'
 import { CookSheet } from './CookSheet'
 import { CookedBadge, OrderDishCard } from './OrderDishCard'
+import { RepliesCard } from './RepliesCard'
 import type { OrderOverview } from './use-order-overview'
 
 const STATUS_CHIP = 'rounded-full px-2.5 py-[3px] text-xs'
@@ -127,6 +128,8 @@ export function OrdersTab({ overview }: { overview: OrderOverview }) {
         </span>
       </div>
 
+      <RepliesCard replies={overview.replies} mode={session.mode} nameOf={overview.dinerName} />
+
       {session.mode === 'fixed' && (
         <div className="mx-5 mt-3.5 flex flex-col gap-2.5">
           {chefPicks.map((entry) => (
@@ -155,7 +158,7 @@ export function OrdersTab({ overview }: { overview: OrderOverview }) {
 
       <p className="mx-5 mt-4 text-[13px] text-muted">
         {session.mode === 'pick' ? '還沒確認，這些是候選菜。' : ''}
-        按「確認今日菜單」決定最後要做哪些，確認後才能按「做好了」。
+        不用等所有人回覆，隨時可以按「確認今日菜單」，確認後才能按「做好了」。
       </p>
 
       <div className="sticky bottom-[calc(max(env(safe-area-inset-bottom),16px)+52px)] mt-3 bg-bg px-5 py-3">

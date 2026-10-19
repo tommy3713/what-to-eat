@@ -1,8 +1,9 @@
 import { Button } from '../../components/ui/Button'
 import { useSignOut } from '../auth/use-auth-actions'
+import { ChefPushSection } from './ChefPushSection'
 import { PushTestSection } from './PushTestSection'
 
-/** /chef/settings（M0：推播測試＋登出） */
+/** /chef/settings：我的通知（D20）、推播測試、登出 */
 export function SettingsPage() {
   const signOut = useSignOut()
 
@@ -12,6 +13,7 @@ export function SettingsPage() {
         <h1 className="text-[26px] font-bold">設定</h1>
       </header>
 
+      <ChefPushSection />
       <PushTestSection />
 
       <div className="mx-5 mt-5 flex flex-col gap-2">

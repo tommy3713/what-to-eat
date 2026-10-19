@@ -8,7 +8,7 @@ import { countByCategory, groupByCategory } from '../../lib/categories'
 import { APP_TIME_ZONE } from '../../lib/constants'
 import { formatClock } from '../../lib/date'
 import type { OrderItem, OrderSession } from '../orders/use-orders'
-import { useSetMyOrder } from '../orders/use-orders'
+import { useSubmitMyOrder } from '../orders/use-orders'
 import { RatingText } from '../feedback/RatingText'
 import { useRecipeRatings } from '../feedback/use-feedback'
 import { DinerDishCard } from './DinerDishCard'
@@ -18,6 +18,8 @@ type Props = {
   items: readonly OrderItem[]
   names: ReadonlyMap<string, string>
   me: string
+  /** 自己已經回覆「不點」（D20） */
+  skipped: boolean
   /** 送出成功後（回到等待畫面） */
   onSubmitted: () => void
   /** 從等待畫面進來修改時才有：不改直接返回 */
@@ -34,9 +36,9 @@ function sameSet(a: ReadonlySet<string>, b: ReadonlySet<string>): boolean {
   return a.size === b.size && [...a].every((id) => b.has(id))
 }
 
-/** 進行中的單：pick＝從菜單多選；fixed＝主菜單唯讀＋加點區（SPEC §5.7） */
-export function DinerOrderView({ session, items, names, me, onSubmitted, onCancelEdit }: Props) {
-  const setMyOrder = useSetMyOrder()
+/** 進行中的單：pick＝從菜單多選；fixed＝主菜單唯讀＋加點區（SPEC §5.7）；沒勾任何菜時可回覆不點（D20） */
+export function DinerOrderView({ session, items, names, me, skipped, onSubmitted, onCancelEdit }: Props) {
+  const submitOrder = useSubmitMyOrder()
   const ratings = useRecipeRatings(session.menu.map((m) => m.recipe_id))
   const [category, setCategory] = useState<CategoryFilterValue>(ALL_CATEGORIES)
   /** null＝跟著伺服器上的點餐；使用者動過才有自己的草稿 */
@@ -50,7 +52,8 @@ export function DinerOrderView({ session, items, names, me, onSubmitted, onCance
   const selectedEntries = choices.filter((m) => selected.has(m.recipe_id))
   const visible = choices.filter((m) => category === ALL_CATEGORIES || m.category === category)
   const submitted = mine.size > 0
-  const changed = !sameSet(selected, mine)
+  // 沒勾任何菜、也還沒回覆過不點時，按鈕就是「不點」，可以按
+  const changed = !sameSet(selected, mine) || (selected.size === 0 && !skipped)
 
   function othersFor(recipeId: string): string[] {
     const ids = new Set(items.filter((i) => i.recipe_id === recipeId && i.diner_id !== me).map((i) => i.diner_id))
@@ -65,9 +68,9 @@ export function DinerOrderView({ session, items, names, me, onSubmitted, onCance
   }
 
   function submit() {
-    const next = choices.map((m) => m.recipe_id).filter((id) => selected.has(id))
-    setMyOrder.mutate(
-      { sessionId: session.id, dinerId: me, current: [...mine], next },
+    const recipeIds = choices.map((m) => m.recipe_id).filter((id) => selected.has(id))
+    submitOrder.mutate(
+      { sessionId: session.id, recipeIds },
       {
         onSuccess: () => {
           setDraft(null)
@@ -79,9 +82,12 @@ export function DinerOrderView({ session, items, names, me, onSubmitted, onCance
 
   const opened = formatClock(session.opened_at, APP_TIME_ZONE)
   const count = selectedEntries.length
-  const label = fixed
-    ? `${submitted ? '更新' : '送出'}加點（已加 ${count} 道）`
-    : `${submitted ? '更新' : '送出'}點餐（已選 ${count} 道）`
+  const none = count === 0
+  const label = none
+    ? fixed
+      ? '不加點，就吃這些'
+      : '這餐不點'
+    : `${submitted ? '更新' : '送出'}${fixed ? '加點' : '點餐'}（${count} 道）`
 
   return (
     <div className="flex min-h-dvh flex-col pt-safe-top">
@@ -93,10 +99,12 @@ export function DinerOrderView({ session, items, names, me, onSubmitted, onCance
             <span className="rounded-full bg-primary-tint px-2.5 py-[3px] text-xs font-bold text-primary">廚師決定</span>
           ) : submitted ? (
             <span className="rounded-full bg-ok-soft px-2.5 py-[3px] text-xs font-bold text-ok-ink">已送出</span>
+          ) : skipped ? (
+            <span className="rounded-full bg-soft px-2.5 py-[3px] text-xs font-bold text-text">這餐不點</span>
           ) : (
             <span className="rounded-full bg-soft px-2.5 py-[3px] text-xs font-bold text-muted">還沒點</span>
           )}
-          <span>{fixed ? `${opened} 公布・結束前都能加點` : `${opened} 開單・可多選，結束前都能改`}</span>
+          <span>{fixed ? `${opened} 公布・想加點或不加都可以` : `${opened} 開單・可多選，不想吃也可以不點`}</span>
         </div>
       </header>
 
@@ -156,23 +164,27 @@ export function DinerOrderView({ session, items, names, me, onSubmitted, onCance
         )}
       </div>
 
-      {choices.length > 0 && (
-        <BottomBar>
-          {setMyOrder.isError && (
-            <p role="alert" className="text-[13px] text-danger-ink">
-              {errorMessage(setMyOrder.error)}
-            </p>
-          )}
-          <Button
-            size="lg"
-            disabled={!changed}
-            loading={setMyOrder.isPending}
-            onClick={submit}
-          >
-            {setMyOrder.isPending ? '送出中…' : label}
-          </Button>
-        </BottomBar>
-      )}
+      <BottomBar>
+        {submitOrder.isError && (
+          <p role="alert" className="text-[13px] text-danger-ink">
+            {errorMessage(submitOrder.error)}
+          </p>
+        )}
+        <Button
+          size="lg"
+          variant={none && !fixed ? 'outline' : 'primary'}
+          disabled={!changed}
+          loading={submitOrder.isPending}
+          onClick={submit}
+        >
+          {submitOrder.isPending ? '送出中…' : label}
+        </Button>
+        {none && choices.length > 0 && (
+          <p className="text-center text-xs text-muted">
+            {fixed ? '想加點的話，勾上面的菜再送出' : '想吃的話，勾上面的菜，按鈕會變「送出點餐」'}
+          </p>
+        )}
+      </BottomBar>
     </div>
   )
 }
