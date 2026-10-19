@@ -85,6 +85,20 @@
       "x": 2830,
       "y": 1930
     },
+    "ChefOrdersFixedReplies.dc.html": {
+      "h": 844,
+      "title": "廚師｜看得到誰加點、誰不加點、誰還沒回",
+      "w": 390,
+      "x": 1410,
+      "y": 5900
+    },
+    "ChefOrdersReplies.dc.html": {
+      "h": 844,
+      "title": "廚師｜讓家人點：誰點了、誰這餐不點、誰還沒回",
+      "w": 390,
+      "x": 3760,
+      "y": 5900
+    },
     "ChefRecipeEdit.dc.html": {
       "h": 1380,
       "title": "食譜編輯 /chef/recipes/:id",
@@ -99,6 +113,13 @@
       "x": 1410,
       "y": 260
     },
+    "ChefRepliesPush.dc.html": {
+      "h": 844,
+      "title": "廚師｜收到推播：家人回覆了",
+      "w": 390,
+      "x": 1880,
+      "y": 5900
+    },
     "ChefSeasoningPicker.dc.html": {
       "h": 844,
       "title": "選擇調味料",
@@ -112,6 +133,13 @@
       "w": 390,
       "x": 940,
       "y": 1930
+    },
+    "ChefSettingsPush.dc.html": {
+      "h": 844,
+      "title": "廚師｜設定：家人回覆時通知我",
+      "w": 390,
+      "x": 2350,
+      "y": 5900
     },
     "ChefShopping.dc.html": {
       "h": 844,
@@ -155,6 +183,27 @@
       "x": 2830,
       "y": 3110
     },
+    "DinerFixedAddOne.dc.html": {
+      "h": 844,
+      "title": "家人｜勾了菜：按鈕變「送出加點」",
+      "w": 390,
+      "x": 470,
+      "y": 5900
+    },
+    "DinerFixedNoAdd.dc.html": {
+      "h": 844,
+      "title": "家人｜沒勾任何菜：可直接按「不加點」",
+      "w": 390,
+      "x": 0,
+      "y": 5900
+    },
+    "DinerFixedNoAddWait.dc.html": {
+      "h": 844,
+      "title": "家人｜不加點：等廚師確認",
+      "w": 390,
+      "x": 940,
+      "y": 5900
+    },
     "DinerMenuFixed.dc.html": {
       "h": 844,
       "title": "今日菜單（廚師決定）/order",
@@ -182,6 +231,20 @@
       "w": 390,
       "x": 1880,
       "y": 3110
+    },
+    "DinerOrderSkip.dc.html": {
+      "h": 844,
+      "title": "家人｜讓家人點：沒勾任何菜可按「這餐不點」",
+      "w": 390,
+      "x": 2820,
+      "y": 5900
+    },
+    "DinerSkipWait.dc.html": {
+      "h": 844,
+      "title": "家人｜這餐不點：等廚師確認",
+      "w": 390,
+      "x": 3290,
+      "y": 5900
     },
     "EnablePush.dc.html": {
       "h": 844,
@@ -252,6 +315,14 @@
       "w": 240,
       "x": 0,
       "y": 4340
+    },
+    "t5": {
+      "kind": "title1",
+      "maxW": 4150,
+      "text": "追加 F：家人回覆（加點／不加點／這餐不點）＋通知廚師",
+      "w": 240,
+      "x": 0,
+      "y": 5660
     }
   },
   "order": [
@@ -284,7 +355,16 @@
     "ChefOrdersAfterCancel.dc.html",
     "DinerCancelBefore.dc.html",
     "DinerCancelPush.dc.html",
-    "DinerCancelAfter.dc.html"
+    "DinerCancelAfter.dc.html",
+    "DinerFixedNoAdd.dc.html",
+    "DinerFixedAddOne.dc.html",
+    "DinerFixedNoAddWait.dc.html",
+    "ChefOrdersFixedReplies.dc.html",
+    "ChefRepliesPush.dc.html",
+    "ChefSettingsPush.dc.html",
+    "DinerOrderSkip.dc.html",
+    "DinerSkipWait.dc.html",
+    "ChefOrdersReplies.dc.html"
   ],
   "pages": [],
   "title": "家裡點餐 UI 設計稿",

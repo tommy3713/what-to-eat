@@ -66,7 +66,8 @@
    ├─ functions/
    │  ├─ open-order/
    │  ├─ send-test-push/
-   │  └─ cancel-order/
+   │  ├─ cancel-order/
+   │  └─ notify-chef/        # 家人回覆時推播給廚師（SPEC D20，由用餐者呼叫）
    └─ seed.sql
 ```
 

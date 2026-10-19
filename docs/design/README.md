@@ -42,6 +42,20 @@ UI 設計稿的匯出。每個 `*.dc.html` 是一張 390 寬的畫板（手機�
 | DinerCancelPush | 家人收到「這餐取消了」推播 |
 | DinerCancelAfter | `/order`：取消後回到尚未開單（嵌入 DinerOrderEmpty） |
 
+### 追加 F：家人回覆與通知廚師（SPEC D20）
+
+| 畫板 | 路由／用途 |
+|---|---|
+| DinerFixedNoAdd | `/order`（我決定菜單）：沒勾任何加點時，底部主按鈕為「不加點，就吃這些」 |
+| DinerFixedAddOne | `/order`（我決定菜單）：勾了加點，按鈕變「送出加點（N 道）」 |
+| DinerFixedNoAddWait | `/order`：選了不加點後的等待畫面（「我想加點」可回菜單） |
+| ChefOrdersFixedReplies | `/chef/orders`（我決定菜單，確認前）：「家人回覆」卡片＋主菜單＋家人加點 |
+| ChefRepliesPush | 廚師收到「家人回覆 N／M」推播（同一張單只留最新一則） |
+| ChefSettingsPush | `/chef/settings`：「我的通知」區，廚師自己按「開啟通知」 |
+| DinerOrderSkip | `/order`（讓家人點）：沒勾任何菜時，底部次要按鈕為「這餐不點」 |
+| DinerSkipWait | `/order`：選了這餐不點後的等待畫面（「我想點餐」可回菜單） |
+| ChefOrdersReplies | `/chef/orders`（讓家人點，確認前）：「家人回覆」卡片＋候選菜 |
+
 ## 注意
 
 - 畫板上的資料（菜名、人名、數量）都是示意。
