@@ -249,6 +249,7 @@ export type Database = {
       }
       order_sessions: {
         Row: {
+          cancelled_at: string | null
           closed_at: string | null
           final_menu: string[] | null
           id: string
@@ -258,6 +259,7 @@ export type Database = {
           opened_by: string
         }
         Insert: {
+          cancelled_at?: string | null
           closed_at?: string | null
           final_menu?: string[] | null
           id?: string
@@ -267,6 +269,7 @@ export type Database = {
           opened_by: string
         }
         Update: {
+          cancelled_at?: string | null
           closed_at?: string | null
           final_menu?: string[] | null
           id?: string
@@ -473,6 +476,7 @@ export type Database = {
         Args: { p_recipe: string; p_session: string }
         Returns: boolean
       }
+      cancel_order: { Args: { p_session: string }; Returns: undefined }
       confirm_cook: {
         Args: { p_deductions: Json; p_recipe: string; p_session: string }
         Returns: string

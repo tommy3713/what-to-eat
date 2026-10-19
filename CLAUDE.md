@@ -65,7 +65,8 @@
    ├─ migrations/          # 所有 schema 變更都走 migration
    ├─ functions/
    │  ├─ open-order/
-   │  └─ send-test-push/
+   │  ├─ send-test-push/
+   │  └─ cancel-order/
    └─ seed.sql
 ```
 
@@ -132,7 +133,7 @@
 
 ## 開單模式
 
-`order_sessions.mode` 為 `pick`（讓家人點）或 `fixed`（廚師決定菜單，家人唯讀）。**兩種模式的差異只在：誰決定主菜單。** `fixed` 的主菜單（`chef_pick`）家人唯讀，其餘菜色家人仍可加點（`order_items` 只能寫非 `chef_pick` 的菜）。快照、待買清單、做好了、回饋、評分、推播都共用同一套程式，不得為 `fixed` 另寫一份。**最終菜單**：家人點完後由廚師「確認今日菜單」（`confirm_menu`，SPEC D16），確認同時結束點餐並寫入 `final_menu`；確認前不能「做好了」。回饋／評分資格以 `final_menu` 為準。不要新增其他訂單狀態。細節見 SPEC D15、D16、§5.6–5.8。
+`order_sessions.mode` 為 `pick`（讓家人點）或 `fixed`（廚師決定菜單，家人唯讀）。**兩種模式的差異只在：誰決定主菜單。** `fixed` 的主菜單（`chef_pick`）家人唯讀，其餘菜色家人仍可加點（`order_items` 只能寫非 `chef_pick` 的菜）。快照、待買清單、做好了、回饋、評分、推播都共用同一套程式，不得為 `fixed` 另寫一份。**最終菜單**：家人點完後由廚師「確認今日菜單」（`confirm_menu`，SPEC D16），確認同時結束點餐並寫入 `final_menu`；確認前不能「做好了」。回饋／評分資格以 `final_menu` 為準。確認後、還沒做任何一道前可取消整張單（D19，只記 `cancelled_at`，取消的單兩端都當作還沒開單）。不要新增其他訂單狀態。細節見 SPEC D15、D16、§5.6–5.8。
 
 ## 菜色分類
 

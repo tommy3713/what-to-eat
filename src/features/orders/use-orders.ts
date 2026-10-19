@@ -18,7 +18,7 @@ const LATEST_KEY = [...ORDERS_KEY, 'latest'] as const
 const itemsKey = (sessionId: string | undefined) => [...ORDERS_KEY, 'items', sessionId] as const
 const cookedKey = (sessionId: string | undefined) => [...ORDERS_KEY, 'cooked', sessionId] as const
 
-/** 最近一張點餐單（進行中，或剛結束的那張）；沒有任何單時為 null */
+/** 最近一張點餐單（進行中，或剛結束的那張）；沒有任何單、或最近一張被取消（D19）時為 null */
 export function useLatestSession() {
   return useQuery({
     queryKey: LATEST_KEY,
@@ -30,7 +30,8 @@ export function useLatestSession() {
         .limit(1)
         .maybeSingle()
       if (error) throw error
-      if (!data) return null
+      // 取消的單兩端都當作還沒開單；它仍是最近一張，上一張單不會重新出現
+      if (!data || data.cancelled_at) return null
       const { menu_snapshot, mode, ...row } = data
       return { ...row, mode: mode === 'fixed' ? 'fixed' : 'pick', menu: parseMenuSnapshot(menu_snapshot) }
     },
@@ -131,6 +132,30 @@ export function useConfirmMenu() {
   return useMutation({
     mutationFn: async ({ sessionId, recipeIds }: { sessionId: string; recipeIds: string[] }) => {
       const { error } = await supabase.rpc('confirm_menu', { p_session: sessionId, p_recipe_ids: recipeIds })
+      if (error) throw error
+    },
+    onSettled: () => queryClient.invalidateQueries({ queryKey: ORDERS_KEY }),
+  })
+}
+
+export function cancelOrderErrorMessage(error: unknown): string {
+  if (error instanceof FunctionsFetchError) return '連不上伺服器，請檢查網路後再試一次。'
+  if (error instanceof FunctionsHttpError) {
+    const status = error.context instanceof Response ? error.context.status : 0
+    if (status === 401) return '登入已過期，請登出後重新登入。'
+    if (status === 403) return '只有廚師可以取消。'
+    if (status === 404) return '找不到這張單，可能已經被取消了。'
+    if (status === 409) return '這張單已經有菜做好了，不能取消。'
+  }
+  return '取消失敗，請再試一次。'
+}
+
+/** 取消整張單（Edge Function cancel-order）：記下取消時間 → 推播給用餐者（SPEC D19） */
+export function useCancelOrder() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: async (sessionId: string) => {
+      const { error } = await supabase.functions.invoke('cancel-order', { body: { session_id: sessionId } })
       if (error) throw error
     },
     onSettled: () => queryClient.invalidateQueries({ queryKey: ORDERS_KEY }),

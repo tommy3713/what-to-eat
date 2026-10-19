@@ -5,6 +5,7 @@ import { InlineStatus } from '../../components/ui/InlineStatus'
 import { APP_TIME_ZONE } from '../../lib/constants'
 import { formatClock } from '../../lib/date'
 import type { MenuEntry } from '../../lib/order-session'
+import { CancelOrderButton } from './CancelOrderButton'
 import { ConfirmMenuSheet } from './ConfirmMenuSheet'
 import { CookSheet } from './CookSheet'
 import { CookedBadge, OrderDishCard } from './OrderDishCard'
@@ -95,6 +96,8 @@ export function OrdersTab({ overview }: { overview: OrderOverview }) {
           </>
         )}
         <p className="mx-5 mt-4 text-[13px] text-muted">點「做好了」會先預填要扣的食材，確認後才扣庫存。</p>
+        {/* 只要有一道做好了就不能取消（資料庫 cancel_order 也會擋） */}
+        {overview.cookedIds.size === 0 && <CancelOrderButton sessionId={session.id} />}
         {cookingRecipe && (
           <CookSheet
             sessionId={session.id}
