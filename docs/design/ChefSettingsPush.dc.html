@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>設定：家人回覆時通知我</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+body{margin:0;font-family:'Noto Sans TC',system-ui,sans-serif}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F4F6F1;color:#1B2421;display:flex;flex-direction:column;overflow:hidden">
+<div style="flex-grow:1;display:flex;flex-direction:column;overflow:hidden">
+<div style="padding:28px 20px 0">
+<h1 style="margin:0;font-size:26px;font-weight:700">設定</h1>
+</div>
+<div style="margin:18px 20px 0;display:flex;flex-direction:column;gap:8px">
+<h2 style="margin:0;font-size:16px;font-weight:700">我的通知</h2>
+<div style="background:#FFFFFF;border:1px solid #E4E7E0;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:16px;font-weight:700">家人回覆時通知我</span>
+<span style="font-size:12px;font-weight:700;background:#FFF1DF;color:#8A4A00;padding:3px 10px;border-radius:999px">尚未開啟</span></div>
+<span style="font-size:13px;line-height:1.5;color:#5E6B64">家人送出點餐、加點、不加點或這餐不點時，這支手機會收到通知。</span>
+<button style="height:48px;border:0;border-radius:12px;background:#2F5D50;color:#FFFFFF;font-family:inherit;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>開啟通知</button>
+</div>
+</div>
+<div style="margin:20px 20px 0;display:flex;justify-content:space-between;align-items:baseline">
+<h2 style="margin:0;font-size:16px;font-weight:700">用餐者</h2>
+<span style="font-size:13px;color:#5E6B64">3 位</span>
+</div>
+<div style="margin:10px 20px 0;background:#FFFFFF;border:1px solid #E4E7E0;border-radius:16px;overflow:hidden">
+<div style="padding:14px 16px;display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:16px;font-weight:700">老婆</span>
+<span style="font-size:12px;font-weight:700;background:#E6F4EC;color:#1C6B41;padding:3px 10px;border-radius:999px">通知已開啟</span></div>
+<span style="font-size:13px;color:#5E6B64">wife@example.com</span>
+<span style="font-size:13px;color:#5E6B64">iPhone・最後送達 今天 17:42</span>
+</div>
+<div style="padding:14px 16px;border-top:1px solid #EEF0EA;display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:16px;font-weight:700">媽媽</span>
+<span style="font-size:12px;font-weight:700;background:#E6F4EC;color:#1C6B41;padding:3px 10px;border-radius:999px">通知已開啟</span></div>
+<span style="font-size:13px;color:#5E6B64">mom@example.com</span>
+<span style="font-size:13px;color:#5E6B64">iPhone・最後送達 今天 17:42</span>
+</div>
+<div style="padding:14px 16px;border-top:1px solid #EEF0EA;display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:16px;font-weight:700">爸爸</span>
+<span style="font-size:12px;font-weight:700;background:#FFF1DF;color:#8A4A00;padding:3px 10px;border-radius:999px">尚未開啟通知</span></div>
+<span style="font-size:13px;color:#5E6B64">dad@example.com</span>
+<span style="font-size:13px;color:#5E6B64">還沒有登入過，或尚未允許通知</span>
+</div>
+<button style="width:100%;height:48px;border:0;border-top:1px solid #EEF0EA;background:#FFFFFF;color:#1B2421;font-family:inherit;font-size:14px;font-weight:700">＋ 新增用餐者（輸入 email）</button>
+</div>
+<div style="margin:20px 20px 0;display:flex;flex-direction:column;gap:8px">
+<h2 style="margin:0;font-size:16px;font-weight:700">推播測試</h2>
+<button style="height:52px;border:1.5px solid #2F5D50;border-radius:14px;background:#FFFFFF;color:#1B2421;font-family:inherit;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1B2421" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>發送測試推播給所有用餐者</button>
+<span style="font-size:13px;color:#5E6B64">測試通知不會開啟點餐單。</span>
+</div>
+<div style="margin:20px 20px 0">
+<button style="width:100%;height:52px;border:0;border-radius:14px;background:#E9ECE5;color:#1B2421;font-family:inherit;font-size:15px;font-weight:700">登出</button>
+</div>
+</div>
+<nav style="height:84px;box-sizing:border-box;padding:8px 8px 24px;background:#FFFFFF;border-top:1px solid #E4E7E0;display:flex">
+<a href="Main.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:#5E6B64;font-size:11px;font-weight:500">
+<span style="height:28px;display:flex;align-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5E6B64" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>首頁</a>
+<a href="ChefInventory.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:#5E6B64;font-size:11px;font-weight:500">
+<span style="height:28px;display:flex;align-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5E6B64" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M5 10h14M9 6v2M9 13v3"/></svg></span>冰箱</a>
+<a href="ChefRecipes.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:#5E6B64;font-size:11px;font-weight:500">
+<span style="height:28px;display:flex;align-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5E6B64" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3z"/><path d="M4 17a3 3 0 0 1 3-3h12"/></svg></span>食譜</a>
+<a href="ChefOrders.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:#5E6B64;font-size:11px;font-weight:500">
+<span style="height:28px;display:flex;align-items:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5E6B64" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span>訂單</a>
+<a href="ChefSettings.dc.html" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:#1B2421;font-size:11px;font-weight:700">
+<span style="width:52px;height:28px;border-radius:14px;background:#E9B44C;display:flex;align-items:center;justify-content:center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B2421" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></span>設定</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

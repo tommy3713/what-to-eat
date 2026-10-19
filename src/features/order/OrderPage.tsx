@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { FullScreenStatus } from '../../components/ui/FullScreenStatus'
 import { useCurrentProfile } from '../auth/RequireRole'
 import { useOrderRealtime } from '../orders/use-order-realtime'
-import { useLatestSession, useProfiles, useSessionItems } from '../orders/use-orders'
+import { useLatestSession, useProfiles, useSessionItems, useSessionSkips } from '../orders/use-orders'
 import { DinerClosedView } from './DinerClosedView'
 import { DinerOrderView } from './DinerOrderView'
 import { DinerWaitingView } from './DinerWaitingView'
@@ -31,11 +31,12 @@ export function OrderPage() {
   const latest = useLatestSession()
   const session = latest.data ?? null
   const items = useSessionItems(session?.id)
+  const skips = useSessionSkips(session?.id)
   const profiles = useProfiles()
   // 正在修改哪一張單的點餐；換了新單自然失效
   const [editingSession, setEditingSession] = useState<string | null>(null)
 
-  const error = latest.isError || items.isError || profiles.isError
+  const error = latest.isError || items.isError || skips.isError || profiles.isError
   if (error) {
     return (
       <FullScreenStatus
@@ -44,21 +45,34 @@ export function OrderPage() {
         onRetry={() => {
           void latest.refetch()
           void items.refetch()
+          void skips.refetch()
           void profiles.refetch()
         }}
       />
     )
   }
-  if (latest.isPending || (session && items.isPending) || profiles.isPending) return <FullScreenStatus kind="loading" />
+  if (latest.isPending || (session && (items.isPending || skips.isPending)) || profiles.isPending) {
+    return <FullScreenStatus kind="loading" />
+  }
   if (!session) return <NoSession />
 
   if (session.closed_at) return <DinerClosedView session={session} items={items.data ?? []} me={profile.id} />
   const orderItems = items.data ?? []
   const ordered = orderItems.some((i) => i.diner_id === profile.id)
+  const skipped = !ordered && (skips.data ?? []).some((s) => s.diner_id === profile.id)
+  const replied = ordered || skipped
   const editing = editingSession === session.id
-  // 自己已點、還沒結束：預設停在等待確認畫面（SPEC §5.7）
-  if (ordered && !editing) {
-    return <DinerWaitingView session={session} items={orderItems} me={profile.id} onEdit={() => setEditingSession(session.id)} />
+  // 自己已回覆（有點或不點）、還沒結束：預設停在等待確認畫面（SPEC §5.7、D20）
+  if (replied && !editing) {
+    return (
+      <DinerWaitingView
+        session={session}
+        items={orderItems}
+        me={profile.id}
+        skipped={skipped}
+        onEdit={() => setEditingSession(session.id)}
+      />
+    )
   }
   return (
     <DinerOrderView
@@ -67,7 +81,8 @@ export function OrderPage() {
       names={profiles.data.names}
       me={profile.id}
       onSubmitted={() => setEditingSession(null)}
-      onCancelEdit={ordered ? () => setEditingSession(null) : undefined}
+      skipped={skipped}
+      onCancelEdit={replied ? () => setEditingSession(null) : undefined}
     />
   )
 }

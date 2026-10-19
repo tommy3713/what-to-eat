@@ -108,6 +108,16 @@ export async function sendPush(
   return { sent: succeededIds.length, failed: targets.length - succeededIds.length }
 }
 
+/** 讀取廚師的推播訂閱（只有 notify-chef 推給廚師，SPEC D20） */
+export async function loadChefTargets(admin: SupabaseClient): Promise<PushTarget[]> {
+  const { data, error } = await admin
+    .from('push_subscriptions')
+    .select('id, endpoint, p256dh, auth, profiles!inner(role)')
+    .eq('profiles.role', 'chef')
+  if (error) throw new Error(`load subscriptions failed: ${error.message}`)
+  return (data ?? []).map(({ id, endpoint, p256dh, auth }) => ({ id, endpoint, p256dh, auth }))
+}
+
 /** 讀取所有用餐者（可限定某一人）的推播訂閱 */
 export async function loadDinerTargets(admin: SupabaseClient, userId?: string): Promise<PushTarget[]> {
   let query = admin

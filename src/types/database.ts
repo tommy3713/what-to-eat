@@ -288,6 +288,39 @@ export type Database = {
           },
         ]
       }
+      order_skips: {
+        Row: {
+          created_at: string
+          diner_id: string
+          session_id: string
+        }
+        Insert: {
+          created_at?: string
+          diner_id: string
+          session_id: string
+        }
+        Update: {
+          created_at?: string
+          diner_id?: string
+          session_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_skips_diner_id_fkey"
+            columns: ["diner_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_skips_session_id_fkey"
+            columns: ["session_id"]
+            isOneToOne: false
+            referencedRelation: "order_sessions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           created_at: string
@@ -510,6 +543,10 @@ export type Database = {
           p_video_url?: string
         }
         Returns: string
+      }
+      submit_my_order: {
+        Args: { p_recipe_ids: string[]; p_session: string }
+        Returns: undefined
       }
     }
     Enums: {

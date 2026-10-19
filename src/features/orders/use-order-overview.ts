@@ -1,19 +1,21 @@
 import { useMemo } from 'react'
 import type { MenuEntry } from '../../lib/order-session'
 import { candidateIds, dinersByRecipe, pendingRecipeIds, sortByOrderCount } from '../../lib/order-session'
+import { dinerReplies } from '../../lib/replies'
 import type { ShoppingRecipe } from '../../lib/shopping'
 import { shoppingList } from '../../lib/shopping'
 import { useRecipeStatuses } from '../recipes/use-recipe-statuses'
-import { useCookedRecipeIds, useLatestSession, useProfiles, useSessionItems } from './use-orders'
+import { useCookedRecipeIds, useLatestSession, useProfiles, useSessionItems, useSessionSkips } from './use-orders'
 
 /**
- * 廚師端訂單頁與首頁共用：最近一張單、點餐彙總、候選菜、已做的菜與待買清單。
+ * 廚師端訂單頁與首頁共用：最近一張單、點餐彙總、家人回覆、候選菜、已做的菜與待買清單。
  */
 export function useOrderOverview() {
   const statuses = useRecipeStatuses()
   const latest = useLatestSession()
   const session = latest.data ?? null
   const items = useSessionItems(session?.id)
+  const skips = useSessionSkips(session?.id)
   const cooked = useCookedRecipeIds(session?.id)
   const profiles = useProfiles()
 
@@ -40,8 +42,10 @@ export function useOrderOverview() {
       dinerTotal: new Set(orderItems.map((i) => i.diner_id)).size,
       portionTotal: orderItems.length,
       shopping: shoppingList(shoppingRecipes, statuses.inventory, statuses.today),
+      /** 每位用餐者的回覆（D20），依加入先後 */
+      replies: dinerReplies(profiles.data?.dinerIds ?? [], orderItems, skips.data ?? []),
     }
-  }, [session, items.data, cooked.data, statuses.byId, statuses.inventory, statuses.today])
+  }, [session, items.data, skips.data, cooked.data, profiles.data, statuses.byId, statuses.inventory, statuses.today])
 
   /** 這道菜目前缺的食材名稱（即時依庫存計算；食譜不見了就用快照的 short） */
   function missingNames(entry: MenuEntry): string[] | null {
@@ -54,20 +58,26 @@ export function useOrderOverview() {
     return (derived.diners.get(recipeId) ?? []).map((id) => profiles.data?.names.get(id) ?? '家人')
   }
 
-  const sessionLoaded = !session || (items.isSuccess && cooked.isSuccess)
+  function dinerName(dinerId: string): string {
+    return profiles.data?.names.get(dinerId) ?? '家人'
+  }
+
+  const sessionLoaded = !session || (items.isSuccess && skips.isSuccess && cooked.isSuccess)
   return {
     session,
     statuses,
     ...derived,
     missingNames,
     dinerNames,
+    dinerName,
     dinerCount: profiles.data?.dinerCount ?? 0,
     isPending: latest.isPending || statuses.isPending || profiles.isPending || !sessionLoaded,
-    isError: latest.isError || statuses.isError || profiles.isError || items.isError || cooked.isError,
+    isError: latest.isError || statuses.isError || profiles.isError || items.isError || skips.isError || cooked.isError,
     refetch: () => {
       statuses.refetch()
       void latest.refetch()
       void items.refetch()
+      void skips.refetch()
       void cooked.refetch()
       void profiles.refetch()
     },
