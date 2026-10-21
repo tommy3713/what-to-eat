@@ -273,6 +273,20 @@
       "w": 390,
       "x": 0,
       "y": 260
+    },
+    "ChefOrdersRecipeLink.dc.html": {
+      "x": 0,
+      "y": 7220,
+      "w": 390,
+      "h": 844,
+      "title": "廚師｜訂單頁：點菜名看食譜"
+    },
+    "ChefRecipeView.dc.html": {
+      "x": 470,
+      "y": 7220,
+      "w": 390,
+      "h": 1560,
+      "title": "廚師｜看食譜（唯讀）/chef/orders/recipes/:id"
     }
   },
   "createdOnFiles": {
@@ -323,6 +337,14 @@
       "w": 240,
       "x": 0,
       "y": 5660
+    },
+    "t6": {
+      "kind": "title1",
+      "maxW": 860,
+      "text": "追加 G：訂單頁看食譜",
+      "w": 240,
+      "x": 0,
+      "y": 6980
     }
   },
   "order": [
@@ -364,7 +386,9 @@
     "ChefSettingsPush.dc.html",
     "DinerOrderSkip.dc.html",
     "DinerSkipWait.dc.html",
-    "ChefOrdersReplies.dc.html"
+    "ChefOrdersReplies.dc.html",
+    "ChefOrdersRecipeLink.dc.html",
+    "ChefRecipeView.dc.html"
   ],
   "pages": [],
   "title": "家裡點餐 UI 設計稿",
