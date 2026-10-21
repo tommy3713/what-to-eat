@@ -90,6 +90,18 @@ export type RecipeDraftContextValue = {
   ingredientsById: ReadonlyMap<string, Ingredient>
   inventory: InventoryItem[]
   today: string
+  /** 返回、存檔、停用後回到哪裡（預設食譜列表；從唯讀頁進來則回唯讀頁） */
+  returnTo: string
+}
+
+/** 進入編輯頁時帶的 location.state：返回與存檔後回到哪一頁 */
+export type EditReturnState = { returnTo: string }
+
+const RECIPES_PATH = '/chef/recipes'
+
+export function returnPathFrom(state: unknown): string {
+  if (typeof state !== 'object' || state === null || !('returnTo' in state)) return RECIPES_PATH
+  return typeof state.returnTo === 'string' && state.returnTo.startsWith('/chef/') ? state.returnTo : RECIPES_PATH
 }
 
 export const RecipeDraftContext = createContext<RecipeDraftContextValue | null>(null)

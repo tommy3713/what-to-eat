@@ -12,21 +12,13 @@ import { RecipeFeedbackBanner } from '../feedback/RecipeFeedbackBanner'
 import { formatQuantity, parseQuantity } from '../../lib/quantity'
 import { draftToInput, useRecipeDraft } from './recipe-draft'
 import { RecipeVideoField } from './RecipeVideoField'
+import { SectionTitle } from './SectionTitle'
 import { SelectedTags } from './SelectedTags'
 import { StepsEditor } from './StepsEditor'
 import { useSaveRecipe, useSetRecipeActive } from './use-recipes'
 
 const LABEL = 'text-[13px] font-medium text-muted'
 const TEXT_INPUT = 'h-12 rounded-xl border border-border bg-surface px-3.5 text-base outline-none focus:border-primary'
-
-function SectionTitle({ title, note }: { title: string; note: string }) {
-  return (
-    <div className="mx-5 mt-[22px] flex items-baseline justify-between">
-      <span className="text-[13px] font-bold text-muted">{title}</span>
-      <span className="text-xs text-muted">{note}</span>
-    </div>
-  )
-}
 
 function PickerLink({ to, children }: { to: string; children: ReactNode }) {
   return (
@@ -42,7 +34,7 @@ function PickerLink({ to, children }: { to: string; children: ReactNode }) {
 
 /** /chef/recipes/new、/chef/recipes/:id：食譜編輯 */
 export function RecipeEditPage() {
-  const { draft, update, recipe, ingredientsById } = useRecipeDraft()
+  const { draft, update, recipe, ingredientsById, returnTo } = useRecipeDraft()
   const navigate = useNavigate()
   const save = useSaveRecipe()
   const setActive = useSetRecipeActive()
@@ -56,14 +48,14 @@ export function RecipeEditPage() {
       return
     }
     setValidationError(null)
-    save.mutate({ id: recipe?.id, input: result.input }, { onSuccess: () => navigate('/chef/recipes') })
+    save.mutate({ id: recipe?.id, input: result.input }, { onSuccess: () => navigate(returnTo) })
   }
 
   function toggleActive() {
     if (!recipe) return
     setActive.mutate(
       { id: recipe.id, active: !recipe.is_active },
-      { onSuccess: () => navigate('/chef/recipes') },
+      { onSuccess: () => navigate(returnTo) },
     )
   }
 
@@ -83,8 +75,8 @@ export function RecipeEditPage() {
     <form onSubmit={handleSubmit} className="flex min-h-dvh flex-col pt-safe-top">
       <BackHeader
         title={recipe ? '編輯食譜' : '新增食譜'}
-        to="/chef/recipes"
-        backLabel="返回食譜"
+        to={returnTo}
+        backLabel="返回"
         right={
           recipe && (
             <button

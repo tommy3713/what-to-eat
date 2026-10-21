@@ -61,6 +61,7 @@ export function OrdersTab({ overview }: { overview: OrderOverview }) {
             return (
               <OrderDishCard
                 key={entry.recipe_id}
+                recipeId={entry.recipe_id}
                 name={entry.name}
                 {...detailFor(entry)}
                 missing={done ? null : overview.missingNames(entry)}
@@ -86,6 +87,7 @@ export function OrdersTab({ overview }: { overview: OrderOverview }) {
                 return (
                   <OrderDishCard
                     key={entry.recipe_id}
+                    recipeId={entry.recipe_id}
                     name={entry.name}
                     count={count}
                     detail={entry.chef_pick ? '你原本決定的' : `${detail ?? ''}・家人會看到「這次沒做」`}
@@ -96,7 +98,9 @@ export function OrdersTab({ overview }: { overview: OrderOverview }) {
             </div>
           </>
         )}
-        <p className="mx-5 mt-4 text-[13px] text-muted">點「做好了」會先預填要扣的食材，確認後才扣庫存。</p>
+        <p className="mx-5 mt-4 text-[13px] text-muted">
+          點菜名可以看食譜。點「做好了」會先預填要扣的食材，確認後才扣庫存。
+        </p>
         {/* 只要有一道做好了就不能取消（資料庫 cancel_order 也會擋） */}
         {overview.cookedIds.size === 0 && <CancelOrderButton sessionId={session.id} />}
         {cookingRecipe && (
@@ -133,7 +137,12 @@ export function OrdersTab({ overview }: { overview: OrderOverview }) {
       {session.mode === 'fixed' && (
         <div className="mx-5 mt-3.5 flex flex-col gap-2.5">
           {chefPicks.map((entry) => (
-            <OrderDishCard key={entry.recipe_id} name={entry.name} missing={overview.missingNames(entry)} />
+            <OrderDishCard
+              key={entry.recipe_id}
+              recipeId={entry.recipe_id}
+              name={entry.name}
+              missing={overview.missingNames(entry)}
+            />
           ))}
         </div>
       )}
@@ -148,6 +157,7 @@ export function OrdersTab({ overview }: { overview: OrderOverview }) {
           ordered.map((entry) => (
             <OrderDishCard
               key={entry.recipe_id}
+              recipeId={entry.recipe_id}
               name={entry.name}
               {...detailFor(entry)}
               missing={overview.missingNames(entry)}

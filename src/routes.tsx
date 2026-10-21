@@ -18,6 +18,7 @@ import { IngredientPickerPage } from './features/recipes/IngredientPickerPage'
 import { RecipeDraftLayout } from './features/recipes/RecipeDraftLayout'
 import { RecipeEditPage } from './features/recipes/RecipeEditPage'
 import { RecipesPage } from './features/recipes/RecipesPage'
+import { RecipeViewPage } from './features/recipes/RecipeViewPage'
 import { SeasoningPickerPage } from './features/recipes/SeasoningPickerPage'
 import { EnablePushPage } from './features/push/EnablePushPage'
 import { InstallPage } from './features/push/InstallPage'
@@ -75,6 +76,7 @@ export const router = createBrowserRouter([
           { path: 'inventory/:id', element: <InventoryEditPage /> },
           { path: 'recipes/new', element: <RecipeDraftLayout />, children: RECIPE_EDIT_CHILDREN },
           { path: 'recipes/:id', element: <RecipeDraftLayout />, children: RECIPE_EDIT_CHILDREN },
+          { path: 'orders/recipes/:id', element: <RecipeViewPage /> },
         ],
       },
     ],

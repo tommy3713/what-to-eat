@@ -1,5 +1,5 @@
-import { CirclePlay } from 'lucide-react'
 import { parseVideoUrl } from '../../lib/video-url'
+import { VideoLinkButton } from './VideoLinkButton'
 
 type Props = {
   value: string
@@ -13,17 +13,7 @@ export function RecipeVideoField({ value, onChange }: Props) {
 
   return (
     <div className="mx-5 mt-2 flex flex-col gap-3 rounded-2xl border border-border bg-surface p-3">
-      {url && (
-        <a
-          href={url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex h-12 items-center justify-center gap-2 rounded-xl bg-primary text-[15px] font-bold text-white active:bg-primary-pressed"
-        >
-          <CirclePlay aria-hidden="true" size={20} strokeWidth={2} />
-          看做菜影片
-        </a>
-      )}
+      {url && <VideoLinkButton url={url} />}
       <label className="flex flex-col gap-1.5">
         <span className="text-[13px] font-medium text-muted">影片連結</span>
         <input
