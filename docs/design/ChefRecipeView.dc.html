@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>看食譜（唯讀）</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+body{margin:0;font-family:'Noto Sans TC',system-ui,sans-serif}
+</style>
+</helmet>
+<div style="width:390px;height:1560px;box-sizing:border-box;background:#F4F6F1;color:#1B2421;display:flex;flex-direction:column;overflow:hidden;padding-bottom:32px">
+<div style="padding:20px 8px 0;display:flex;align-items:center;gap:4px">
+<a href="ChefOrdersRecipeLink.dc.html" aria-label="返回訂單" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1B2421" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+<h1 style="margin:0;font-size:20px;font-weight:700;flex-grow:1">食譜</h1>
+<a href="ChefRecipeEdit.dc.html" style="height:44px;padding:0 12px;display:flex;align-items:center;gap:4px;text-decoration:none;color:#2F5D50;font-size:14px;font-weight:700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2F5D50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>編輯</a>
+</div>
+
+<div style="margin:10px 20px 0;display:flex;flex-direction:column;gap:8px">
+<h2 style="margin:0;font-size:24px;font-weight:700">三杯雞胸肉</h2>
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+<span style="font-size:12px;font-weight:700;background:#F0F2EC;color:#1B2421;padding:3px 10px;border-radius:999px">肉類</span>
+<span style="font-size:14px;color:#5E6B64">平均評分 <b style="color:#8A4A00">★ 4.5</b>（8 人評分）</span>
+</div>
+<p style="margin:0;font-size:15px;line-height:1.5;color:#5E6B64">薑、九層塔爆香，醬香濃郁</p>
+</div>
+
+<a href="https://www.instagram.com/" style="margin:14px 20px 0;height:48px;border-radius:12px;background:#2F5D50;color:#FFFFFF;text-decoration:none;font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z"/></svg>看做菜影片</a>
+
+<div style="margin:22px 20px 0;display:flex;justify-content:space-between;align-items:baseline">
+<span style="font-size:13px;font-weight:700;color:#5E6B64">主要食材・5 項</span>
+<span style="font-size:12px;color:#5E6B64">依目前庫存，缺的會標出來</span>
+</div>
+<div style="margin:8px 20px 0;background:#FFFFFF;border:1px solid #E4E7E0;border-radius:16px;padding:2px 16px;display:flex;flex-direction:column">
+<div style="min-height:44px;display:flex;align-items:center;gap:10px"><span style="flex-grow:1;font-size:15px;font-weight:500">雞胸肉</span><span style="font-size:12px;font-weight:700;background:#FDECEC;color:#A12626;padding:3px 10px;border-radius:999px">缺 100 g</span><span style="font-size:15px;font-weight:700;min-width:56px;text-align:right">300 g</span></div>
+<div style="min-height:44px;display:flex;align-items:center;gap:10px;border-top:1px solid #EEF0EA"><span style="flex-grow:1;font-size:15px;font-weight:500">九層塔</span><span style="font-size:15px;font-weight:700;min-width:56px;text-align:right">1 把</span></div>
+<div style="min-height:44px;display:flex;align-items:center;gap:10px;border-top:1px solid #EEF0EA"><span style="flex-grow:1;font-size:15px;font-weight:500">大蒜</span><span style="font-size:15px;font-weight:700;min-width:56px;text-align:right">6 瓣</span></div>
+<div style="min-height:44px;display:flex;align-items:center;gap:10px;border-top:1px solid #EEF0EA"><span style="flex-grow:1;font-size:15px;font-weight:500">老薑</span><span style="font-size:15px;font-weight:700;min-width:56px;text-align:right">3 片</span></div>
+<div style="min-height:44px;display:flex;align-items:center;gap:10px;border-top:1px solid #EEF0EA"><span style="flex-grow:1;font-size:15px;font-weight:500">青蔥</span><span style="font-size:15px;font-weight:700;min-width:56px;text-align:right">2 支</span></div>
+</div>
+
+<div style="margin:22px 20px 0;display:flex;justify-content:space-between;align-items:baseline">
+<span style="font-size:13px;font-weight:700;color:#5E6B64">調味料・5 項</span>
+<span style="font-size:12px;color:#5E6B64">只看有沒有</span>
+</div>
+<div style="margin:8px 20px 0;background:#FFFFFF;border:1px solid #E4E7E0;border-radius:16px;padding:12px;display:flex;flex-wrap:wrap;gap:6px">
+<span style="height:32px;padding:0 12px;border-radius:16px;background:#F0F2EC;font-size:13px;font-weight:500;display:flex;align-items:center">醬油</span>
+<span style="height:32px;padding:0 12px;border-radius:16px;background:#F0F2EC;font-size:13px;font-weight:500;display:flex;align-items:center">米酒</span>
+<span style="height:32px;padding:0 12px;border-radius:16px;background:#F0F2EC;font-size:13px;font-weight:500;display:flex;align-items:center">麻油</span>
+<span style="height:32px;padding:0 12px;border-radius:16px;background:#F0F2EC;font-size:13px;font-weight:500;display:flex;align-items:center">冰糖</span>
+<span style="height:32px;padding:0 12px;border-radius:16px;background:#FDECEC;color:#A12626;font-size:13px;font-weight:700;display:flex;align-items:center">黑胡椒・沒有</span>
+</div>
+
+<div style="margin:22px 20px 0;display:flex;justify-content:space-between;align-items:baseline">
+<span style="font-size:13px;font-weight:700;color:#5E6B64">備料・共 2 步</span>
+<span style="font-size:12px;color:#5E6B64">洗、切、醃</span>
+</div>
+<ol style="margin:8px 20px 0;padding:4px 16px;list-style:none;background:#FFFFFF;border:1px solid #E4E7E0;border-radius:16px;display:flex;flex-direction:column">
+<li style="padding:10px 0;display:flex;gap:10px;align-items:flex-start"><span style="width:26px;height:26px;border-radius:50%;background:#2F5D50;color:#FFFFFF;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">1</span><span style="font-size:15px;line-height:1.6">雞胸肉切塊，用醬油、米酒抓醃 15 分鐘。</span></li>
+<li style="padding:10px 0;display:flex;gap:10px;align-items:flex-start;border-top:1px solid #EEF0EA"><span style="width:26px;height:26px;border-radius:50%;background:#2F5D50;color:#FFFFFF;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">2</span><span style="font-size:15px;line-height:1.6">老薑切片、大蒜拍碎，九層塔摘葉洗淨瀝乾。</span></li>
+</ol>
+
+<div style="margin:22px 20px 0;display:flex;justify-content:space-between;align-items:baseline">
+<span style="font-size:13px;font-weight:700;color:#5E6B64">做法・共 4 步</span>
+<span style="font-size:12px;color:#5E6B64">開火之後</span>
+</div>
+<ol style="margin:8px 20px 0;padding:4px 16px;list-style:none;background:#FFFFFF;border:1px solid #E4E7E0;border-radius:16px;display:flex;flex-direction:column">
+<li style="padding:10px 0;display:flex;gap:10px;align-items:flex-start"><span style="width:26px;height:26px;border-radius:50%;background:#2F5D50;color:#FFFFFF;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">1</span><span style="font-size:15px;line-height:1.6">冷鍋倒麻油，放入薑片，小火煸到邊緣微捲。</span></li>
+<li style="padding:10px 0;display:flex;gap:10px;align-items:flex-start;border-top:1px solid #EEF0EA"><span style="width:26px;height:26px;border-radius:50%;background:#2F5D50;color:#FFFFFF;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">2</span><span style="font-size:15px;line-height:1.6">放入雞胸肉，中火煎到表面上色，不用急著翻動，約 2 分鐘一面。</span></li>
+<li style="padding:10px 0;display:flex;gap:10px;align-items:flex-start;border-top:1px solid #EEF0EA"><span style="width:26px;height:26px;border-radius:50%;background:#2F5D50;color:#FFFFFF;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">3</span><span style="font-size:15px;line-height:1.6">倒入醬油、米酒、冰糖與少許水，蓋鍋蓋小火燜 5 分鐘。</span></li>
+<li style="padding:10px 0;display:flex;gap:10px;align-items:flex-start;border-top:1px solid #EEF0EA"><span style="width:26px;height:26px;border-radius:50%;background:#2F5D50;color:#FFFFFF;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">4</span><span style="font-size:15px;line-height:1.6">開大火收汁，關火前拌入九層塔。</span></li>
+</ol>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1560}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>

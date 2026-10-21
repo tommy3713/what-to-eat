@@ -56,6 +56,13 @@ UI 設計稿的匯出。每個 `*.dc.html` 是一張 390 寬的畫板（手機�
 | DinerSkipWait | `/order`：選了這餐不點後的等待畫面（「我想點餐」可回菜單） |
 | ChefOrdersReplies | `/chef/orders`（讓家人點，確認前）：「家人回覆」卡片＋候選菜 |
 
+### 追加 G：訂單頁看食譜（SPEC D21）
+
+| 畫板 | 路由／用途 |
+|---|---|
+| ChefOrdersRecipeLink | `/chef/orders`（已確認）：菜名區可點、菜名旁「›」，和「做好了」按鈕分開 |
+| ChefRecipeView | `/chef/orders/recipes/:id`：唯讀食譜，缺的食材標「缺 N」、沒有的調味料標「沒有」，右上「編輯」 |
+
 ## 注意
 
 - 畫板上的資料（菜名、人名、數量）都是示意。

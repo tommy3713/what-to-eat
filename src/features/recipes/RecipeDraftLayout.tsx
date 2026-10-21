@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Outlet, useParams } from 'react-router'
+import { Outlet, useLocation, useParams } from 'react-router'
 import { BackHeader } from '../../components/ui/BackHeader'
 import { FullScreenStatus } from '../../components/ui/FullScreenStatus'
 import { InlineStatus } from '../../components/ui/InlineStatus'
@@ -9,7 +9,7 @@ import type { InventoryItem } from '../inventory/use-inventory'
 import { useInventory } from '../inventory/use-inventory'
 import { useToday } from '../inventory/use-today'
 import type { RecipeDraft } from './recipe-draft'
-import { RecipeDraftContext, draftFromRecipe } from './recipe-draft'
+import { RecipeDraftContext, draftFromRecipe, returnPathFrom } from './recipe-draft'
 import type { Recipe } from './use-recipes'
 import { useRecipe } from './use-recipes'
 
@@ -17,7 +17,10 @@ type ProviderProps = { recipe: Recipe | null; ingredients: Ingredient[]; invento
 
 function DraftProvider({ recipe, ingredients, inventory }: ProviderProps) {
   const today = useToday()
+  const location = useLocation()
   const [draft, setDraft] = useState<RecipeDraft>(() => draftFromRecipe(recipe))
+  // 只看進入時的 state：切到選擇頁再回來時 state 已經不在了
+  const [returnTo] = useState(() => returnPathFrom(location.state))
   const ingredientsById = useMemo(() => new Map(ingredients.map((i) => [i.id, i])), [ingredients])
 
   const value = useMemo(
@@ -29,8 +32,9 @@ function DraftProvider({ recipe, ingredients, inventory }: ProviderProps) {
       ingredientsById,
       inventory,
       today,
+      returnTo,
     }),
-    [draft, recipe, ingredients, ingredientsById, inventory, today],
+    [draft, recipe, ingredients, ingredientsById, inventory, today, returnTo],
   )
 
   return (
