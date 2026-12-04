@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5E6B64"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="675" fill="#F4F6F1"/>
+
+  <text x="60" y="68" font-size="30" font-weight="700" fill="#1B2421">What to Eat: system architecture</text>
+  <text x="60" y="102" font-size="18" fill="#5E6B64">A family meal-ordering and fridge-inventory PWA</text>
+
+  <!-- Users -->
+  <g>
+    <rect x="60" y="150" width="250" height="150" rx="16" fill="#FFFFFF" stroke="#E4E7E0" stroke-width="2"/>
+    <text x="84" y="188" font-size="20" font-weight="700" fill="#1B2421">Chef</text>
+    <text x="84" y="216" font-size="15" fill="#5E6B64">Desktop or phone browser</text>
+    <text x="84" y="246" font-size="15" fill="#1B2421">Inventory, recipes,</text>
+    <text x="84" y="268" font-size="15" fill="#1B2421">open order, confirm menu</text>
+
+    <rect x="60" y="420" width="250" height="150" rx="16" fill="#FFFFFF" stroke="#E4E7E0" stroke-width="2"/>
+    <text x="84" y="458" font-size="20" font-weight="700" fill="#1B2421">Family (diners)</text>
+    <text x="84" y="486" font-size="15" fill="#5E6B64">iPhone home-screen app</text>
+    <text x="84" y="516" font-size="15" fill="#1B2421">Get a push, pick dishes,</text>
+    <text x="84" y="538" font-size="15" fill="#1B2421">rate and leave feedback</text>
+  </g>
+
+  <!-- Frontend -->
+  <g>
+    <rect x="390" y="150" width="330" height="420" rx="16" fill="#FFFFFF" stroke="#2F5D50" stroke-width="2"/>
+    <rect x="390" y="150" width="330" height="52" rx="16" fill="#2F5D50"/>
+    <rect x="390" y="180" width="330" height="22" fill="#2F5D50"/>
+    <text x="414" y="184" font-size="19" font-weight="700" fill="#FFFFFF">PWA frontend · Vercel</text>
+    <text x="414" y="236" font-size="15" fill="#1B2421">React 19 + TypeScript (strict)</text>
+    <text x="414" y="260" font-size="15" fill="#1B2421">Tailwind · React Router · TanStack Query</text>
+
+    <rect x="410" y="284" width="290" height="140" rx="12" fill="#E3ECE8"/>
+    <text x="428" y="312" font-size="15" font-weight="700" fill="#2F5D50">Business logic as pure functions</text>
+    <text x="428" y="338" font-size="14" fill="#1B2421">expiry · makeable · FEFO · shopping list</text>
+    <text x="428" y="362" font-size="14" fill="#1B2421">No React, no DB, no Date.now()</text>
+    <text x="428" y="386" font-size="14" fill="#1B2421">96 Vitest unit tests</text>
+    <text x="428" y="410" font-size="14" fill="#5E6B64">Dates passed in, Asia/Taipei</text>
+
+    <rect x="410" y="440" width="290" height="110" rx="12" fill="#F0F2EC"/>
+    <text x="428" y="468" font-size="15" font-weight="700" fill="#1B2421">Service worker</text>
+    <text x="428" y="494" font-size="14" fill="#1B2421">Precaches static assets only</text>
+    <text x="428" y="518" font-size="14" fill="#1B2421">Every push shows a notification</text>
+    <text x="428" y="540" font-size="14" fill="#5E6B64">(iOS revokes permission otherwise)</text>
+  </g>
+
+  <!-- Supabase -->
+  <g>
+    <rect x="800" y="150" width="340" height="420" rx="16" fill="#FFFFFF" stroke="#2F5D50" stroke-width="2"/>
+    <rect x="800" y="150" width="340" height="52" rx="16" fill="#2F5D50"/>
+    <rect x="800" y="180" width="340" height="22" fill="#2F5D50"/>
+    <text x="824" y="184" font-size="19" font-weight="700" fill="#FFFFFF">Supabase backend</text>
+
+    <rect x="820" y="220" width="300" height="104" rx="12" fill="#E3ECE8"/>
+    <text x="838" y="248" font-size="15" font-weight="700" fill="#2F5D50">Postgres</text>
+    <text x="838" y="272" font-size="14" fill="#1B2421">Row Level Security per role</text>
+    <text x="838" y="294" font-size="14" fill="#1B2421">Transactional RPCs (confirm cook)</text>
+    <text x="838" y="316" font-size="14" fill="#5E6B64">12 versioned migrations</text>
+
+    <rect x="820" y="336" width="300" height="56" rx="12" fill="#F0F2EC"/>
+    <text x="838" y="360" font-size="15" font-weight="700" fill="#1B2421">Auth: email OTP</text>
+    <text x="838" y="381" font-size="14" fill="#5E6B64">Allow-listed family emails</text>
+
+    <rect x="820" y="404" width="300" height="56" rx="12" fill="#F0F2EC"/>
+    <text x="838" y="428" font-size="15" font-weight="700" fill="#1B2421">Realtime</text>
+    <text x="838" y="449" font-size="14" fill="#5E6B64">Live order board for the chef</text>
+
+    <rect x="820" y="472" width="300" height="80" rx="12" fill="#FFF1DF"/>
+    <text x="838" y="498" font-size="15" font-weight="700" fill="#8A4A00">Edge Functions (Deno)</text>
+    <text x="838" y="520" font-size="14" fill="#1B2421">open-order · cancel-order · notify-chef</text>
+    <text x="838" y="541" font-size="14" fill="#1B2421">Web Push with VAPID keys</text>
+  </g>
+
+  <!-- Arrows -->
+  <line x1="310" y1="225" x2="384" y2="225" stroke="#5E6B64" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="310" y1="495" x2="384" y2="495" stroke="#5E6B64" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <line x1="720" y1="260" x2="794" y2="260" stroke="#5E6B64" stroke-width="2.5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="757" y="246" font-size="13" fill="#5E6B64" text-anchor="middle">anon key</text>
+  <text x="757" y="286" font-size="13" fill="#5E6B64" text-anchor="middle">+ RLS</text>
+
+  <!-- Push path -->
+  <path d="M970,570 L970,622 L185,622 L185,576" fill="none" stroke="#D9731A" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#arrow)"/>
+  <text x="580" y="612" font-size="15" fill="#8A4A00" text-anchor="middle">Web Push: "What do you want for dinner?"</text>
+
+  <text x="1140" y="655" font-size="13" fill="#5E6B64" text-anchor="end">Deploy: GitHub main → Vercel · Supabase CLI migrations + function deploys</text>
+</svg>
